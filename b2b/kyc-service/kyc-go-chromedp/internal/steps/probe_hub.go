@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"regexp"
 	"strings"
 	"time"
@@ -31,6 +32,7 @@ func ProbeHub(ctx context.Context, rc RuntimeConfig, v *vault.Vault, tenant, app
 	if err != nil {
 		return "", err
 	}
+	label := probeHubLabel()
 	tab, err := rc.Pool.Acquire(ctx, "cdc-probe-hub", 10*time.Minute)
 	if err != nil {
 		return "", errors.New("browser unavailable")
@@ -57,7 +59,7 @@ func ProbeHub(ctx context.Context, rc RuntimeConfig, v *vault.Vault, tenant, app
 		return "", errors.New("the hub did not open")
 	}
 	var before string
-	if err := chromedp.Run(browser, chromex.Evaluate(fmt.Sprintf(probeHubJS, cgp.HubForwardLabel), &before)); err != nil {
+	if err := chromedp.Run(browser, chromex.Evaluate(fmt.Sprintf(probeHubJS, label), &before)); err != nil {
 		return "", errors.New("hub read failed")
 	}
 	s.mu.Lock()
@@ -65,7 +67,7 @@ func ProbeHub(ctx context.Context, rc RuntimeConfig, v *vault.Vault, tenant, app
 	s.mu.Unlock()
 	var start, clicked string
 	_ = chromedp.Run(browser, chromex.Evaluate(`location.pathname`, &start))
-	_ = chromedp.Run(browser, chromex.Evaluate(fmt.Sprintf(probeHubPressJS, cgp.HubForwardLabel), &clicked))
+	_ = chromedp.Run(browser, chromex.Evaluate(fmt.Sprintf(probeHubPressJS, label), &clicked))
 	landed, after := "", ""
 	for i := 0; i < 40 && browser.Err() == nil; i++ {
 		cgp.SleepCtx(browser, 500*time.Millisecond)
@@ -88,10 +90,26 @@ func ProbeHub(ctx context.Context, rc RuntimeConfig, v *vault.Vault, tenant, app
 	if _, err := s.Get(ctx, c.WithStep(cgp.StepIBAN).URL()); err == nil {
 		_ = chromedp.Run(browser, chromex.Evaluate(`(function(){function t(id){var e=document.getElementById(id);if(!e)return null;var d=document.createElement('div');d.innerHTML=e.value||e.textContent||'';var img=[...d.querySelectorAll('img')].map(function(i){return (i.getAttribute('src')||'').split('/').pop()});return {shown:!!(e.offsetParent||e.getClientRects().length),text:(d.innerText||'').replace(/\s+/g,' ').trim().slice(0,300),images:img}}return JSON.stringify({step:(location.search.match(/p50_current_step=([^&]*)/i)||[])[1]||'',status:t('P50_IBAN_STATUS'),not_verified:t('P50_IBAN_STATUS_NON_VER'),raast_check:(document.getElementById('P50_RAAST_CHECK')||{}).value||null})})()`, &iban))
 	}
-	out := fmt.Sprintf(`{"hub":%s,"press":%q,"landed":%q,"refused_requests":%q,"after":%s,"page50_iban":%s}`, before, clicked, landed, strings.Join(blocked, " ; "), orNull(after), orNull(iban))
+	cnic4 := cgp.Digits(app.CNIC)
+	if len(cnic4) > 4 {
+		cnic4 = cnic4[len(cnic4)-4:]
+	}
+	out := fmt.Sprintf(`{"label":%q,"cnic_last4":%q,"hub":%s,"press":%q,"landed":%q,"refused_requests":%q,"after":%s,"page50_iban":%s}`, label, cnic4, before, clicked, landed, strings.Join(blocked, " ; "), orNull(after), orNull(iban))
 	out = regexp.MustCompile(`\d{5,}`).ReplaceAllString(out, "#")
 	out = regexp.MustCompile(`[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`).ReplaceAllString(out, "<email>")
 	return out, nil
+}
+
+// probeHubLabel is the hub button ProbeHub presses: PROBE_HUB_LABEL, else "Submit Asset
+// Class". Owner, 2026-12-09: learn what the hub's "Submit Update" does on a Discrepant
+// profile (test account CNIC …7009, label request-sent-needs-fix) before corrections are
+// sent from pyPSX (ERRATA E5, roadmap Step 6). Still read only: the session refuses every
+// request but GETs, so the press can only render pages.
+func probeHubLabel() string {
+	if l := strings.TrimSpace(os.Getenv("PROBE_HUB_LABEL")); l != "" {
+		return l
+	}
+	return cgp.HubForwardLabel
 }
 
 func orNull(s string) string {
