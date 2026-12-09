@@ -207,7 +207,8 @@ func run() string {
 		if *probeChange {
 			probe = steps.ProbeMobileChange
 		}
-		// PROBE_HUB=1: the document hub's "Submit Asset Class" instead, read only
+		// PROBE_HUB=1: the document hub's "Submit Asset Class" (or PROBE_HUB_LABEL, e.g.
+		// "Submit Update" on a Discrepant profile, owner 2026-12-09) instead, read only
 		// (known-issues #453, owner's permission for 10bcfca1, 2026-11-22).
 		if os.Getenv("PROBE_HUB") == "1" {
 			probe = steps.ProbeHub
