@@ -190,8 +190,11 @@ curl -s -X POST https://brokerapi.pypsx.com/v1/kyc/applications \
    `{"source":"cdc","section":"Personal Information","field":"Father's/Husband's Name","note":"Pls
    write correct name as per cnic"}`. A correction CDC lists is open even while CDC's status still
    says "Approval Pending at Intermediary"; `history` `true` marks a remark CDC no longer asks
-   about (the application was approved or rejected with it). Send the user back through a new
-   handoff link; the page opens on the corrections.
+   about (the application was approved or rejected with it); without `history` the correction is
+   open. A handoff link shows the user CDC's notes on the onboarding page. Sending corrections
+   from pyPSX is not open yet (the journey's `submit_corrections` stays off, and a try answers
+   `409` `PYPSX-2425` `corrections_protected`): for now the user makes them on CDC's portal, and
+   the application moves on when CDC's next reading no longer lists them.
 
    An application started in pyPSX's secure fields (before 2026-12-08) is read in a masked view:
    `status` is then one of `in_progress`, `submitting`, `submitted`, `under_review`,
@@ -441,7 +444,7 @@ counted; `verification.notice` is the sentence to show beside the button while C
 | `document_slots` | every document the user may give, required and optional: `kind`, `label`, `required`, `optional`, and the rule as data (`always`, or `required_when`: groups of `{key, in, not_in}` over the answers, any group holding; `required_label`, the name when required). Show the required ones first and the optional ones (address proofs, other documents) under "Add more documents (Optional)", and decide again while the user types |
 | `can_submit`, `submit_blockers` | whether submit can go now, and what stops it: `gate:<key>`, `section:<key>`, `document:<kind>`, `stage:<stage>`, `not_signed_in_on_cdc`, `nadra_not_read` (pyPSX has not read the user's details from CDC yet; it does so by itself after the checks) |
 | `warnings` | does not stop submit: `iban_not_verified` (CDC has not confirmed the bank account yet), `account_type_differs_from_cdc` |
-| `remarks` | when CDC returns the application for correction: the `step`, `section` and `field` to fix, and CDC's `note` with digits and emails hidden |
+| `remarks` | when CDC asks for corrections (also while its status says "Approval Pending at Intermediary"): the `step`, `section` and `field` to fix, and CDC's `note` with digits and emails hidden |
 | `actions` | what can be done now: `submit`, `submit_corrections`, `upload_documents` (enabled while `form_open` is), `verify_biometric`, `switch_account_type` (with `choices`, `current`, and `confirm.NOR`: the words to show, with Continue and Cancel, before switching to Normal), each with `enabled` and, when it is not, a `reason` in plain words |
 | `checking_cdc` | pyPSX is reading the user's CDC account. When `next` is `checking_cdc` (with `action: wait`), the user has signed in on CDC and pyPSX is reading which check comes next: show a wait, not a step |
 
@@ -555,7 +558,7 @@ gives one application's errors (`?since=` an RFC 3339 time, `?limit=` up to 5000
 | `cdc_unavailable` | CDC did not answer; tried again by itself (with `outcome: failed`, the last try: the user submits again) |
 | `iban_not_verified` | CDC did not take the application because it has not verified the bank account; the user checks the IBAN, or submits again later |
 | `cdc_held` | CDC did not take the application yet, for a reason it does not show; nothing was sent, the user submits again later |
-| `cdc_correction` | CDC asked for corrections; the user makes them on the onboarding page |
+| `cdc_correction` | CDC asked for corrections; the user sees CDC's notes on the onboarding page and, for now, makes them on CDC's portal |
 | `cdc_rejected` | CDC rejected the application |
 | `pypsx_fault` | the step could not finish; safe to try again. Also when CDC refuses a question the user never answers (one filled for them, such as the province); `field` names it |
 
