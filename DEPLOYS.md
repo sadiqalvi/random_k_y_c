@@ -26,10 +26,23 @@ shards, `rehearsal-ok`). By `DEPLOY_SINGAPORE.md` "Every KYC deploy":
 | checks a-c | both on `167985474bd6`, "same image", worker `init=true`; "CDC map: the shipped map is active" (`d94da6a0e1ce`), daily walk, run-log review and repair agent enabled, no Fatal or panic |
 | live | `/v1/kyc/catalogs` without a key 401, an unknown KYC route `PYPSX-2205`; no `kyc_error_log` row in the 5 minutes after |
 
+**Seen live, 2026-12-09 17:33 PKT (#525):** `b4931fa1` submitted again from test3, form unchanged.
+`derive: 1 of 1 read [P52_CURRENT_MAILING_PROVINCE_CODE] after 6341ms`: CDC took 6.3 s to give the
+province (the old read waited 0.9 s). 52.2's `Proceed_mobile` carried
+`P52_CURRENT_MAILING_PROVINCE_CODE` and CDC took it (`moved=true`, no errors); profession, nominee,
+zakat, FATCA and due diligence then went through.
+
+The same submission then stopped at the documents (17:35:55): CDC refused the CNIC front on page 67,
+"Document is not valid. Country of Stay is other than Pakistan". The CNIC front, CNIC back and
+signature are one 461-byte placeholder image (`submissionImages.png`, uploaded on test3 at 14:13), not
+photographs; the person must upload real ones. Not a code fault. CDC listed the CNIC back as uploaded.
+
+Also at 17:35:32: the status scan of `8b5c97b6` (submitted 2026-11-12) was refused at CDC's sign-in
+("1 error has occurred"). Not the deploy: `10bcfca1`'s scan and `b4931fa1`'s submission signed in
+after it; the same refusal was seen once on 2026-12-08. The next 30-minute scan tries again.
+
 Still to see live (`KYC_MASTER.md` §2): the 04:00 PKT walk on the new image; the next run-log review;
-a 52.2 submit with the worker log line `derive: 1 of 1 read [P52_CURRENT_MAILING_PROVINCE_CODE]`
-(application `b4931fa1`, submitted again from test3 with nothing changed on the form). Then #525
-and #526 are marked ✅.
+#526 (a CDC refusal of a question named in the partner error log) when a step next meets one.
 
 Not served yet: broker.pypsx.com's Documentation page (`documentation.html`, pypsx-cleaned #264,
 merged) needs a go-api redeploy from pypsx-cleaned. docs.pypsx.com was deployed by pypsx-cleaned's
