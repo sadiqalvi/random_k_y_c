@@ -76,24 +76,11 @@ func (s *Server) safeApp(ctx context.Context, a store.Application) map[string]an
 	if ofRecord {
 		email, mobile = "", ""
 	}
-	status := "in_progress"
-	switch a.Status {
-	case "SUBMITTED":
-		status = "submitted"
-	case "COMPLETED":
-		status = "approved"
-	case "REJECTED":
-		status = "rejected"
-	}
-	// Corrections are open while CDC's status says TBR, or CDC gave notes and no
-	// later status. Notes kept after CDC moved on (10bcfca1, 2026-11-29: "Approval
-	// Pending at Intermediary") are history, not a request (owner D9: canonical's
-	// "submitted" is right); remarksOf marks them so.
-	if correctionsOpen(a) {
-		status = "needs_correction"
-	} else if status == "submitted" && a.CDCStatus != "" {
-		status = "under_review"
-	}
+	// One rule with the webhooks' status (store.Application.ReviewStatus): corrections
+	// are open while CDC's status says TBR or its home lists notes (owner, 2026-12-09,
+	// replacing D9; b4931fa1 showed "under review" while CDC asked for the father's
+	// name to be corrected).
+	status := a.ReviewStatus()
 	// The sign-in found the account already opened with this broker: the status
 	// says so, as the journey's cdc_profile does (partner report H29, 2026-11-18:
 	// it stayed "in_progress", "Registering CDC account"). Only this view moves:

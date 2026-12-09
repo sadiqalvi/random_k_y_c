@@ -98,11 +98,19 @@ func (s *Server) retiredRead(w http.ResponseWriter, r *http.Request, p Principal
 		refuseUI(w, 409, "hosted_application", "This application continues on the hosted verification page: read it with the hosted KYC key.", "")
 		return
 	}
+	// Asked by the id the partner made before the CNIC (unboundAlias rewrote the route):
+	// name the earlier application, as getApplication and getJourney do. Without it,
+	// 2026-12-09 (test3, a7941a06 -> b4931fa1, started sealed): the partner got the
+	// earlier application's body under the id it asked for and never learnt the new id.
+	asked := aliasFrom(r.Context())
+	if asked == "" {
+		asked = a.ID // its own id: withResolved adds nothing
+	}
 	switch {
 	case route == "":
-		writeJSON(w, 200, s.safeApp(r.Context(), a))
+		writeJSON(w, 200, withResolved(s.safeApp(r.Context(), a), asked, a.ID))
 	case route == "journey":
-		writeJSON(w, 200, s.safeJourney(r.Context(), a))
+		writeJSON(w, 200, withResolved(s.safeJourney(r.Context(), a), asked, a.ID))
 	case route == "handoff":
 		if s.managed == nil {
 			writeErr(w, 503, "PYPSX-2901", "hosted onboarding is not enabled")

@@ -18,24 +18,16 @@ type Remark struct {
 	Section string `json:"section,omitempty"`
 	Field   string `json:"field,omitempty"`
 	Note    string `json:"note"`
-	// History: a correction CDC asked for earlier, kept for reading, that CDC no
-	// longer asks (its status moved past TBR). Owner D9, 2026-11-29.
+	// History: a note CDC no longer asks about: the application was approved or
+	// rejected with it still listed. Owner D9 (2026-11-29) also called notes history
+	// while CDC's status said anything but TBR; replaced 2026-12-09
+	// (store.Application.CorrectionsOpen): a note CDC lists now is open.
 	History bool `json:"history,omitempty"`
 }
 
-// correctionsOpen: CDC asks for corrections now. Its status says TBR, or it gave
-// correction notes and no status after them.
-func correctionsOpen(a store.Application) bool {
-	if strings.Contains(strings.ToLower(a.CDCStatus), "tbr") {
-		return true
-	}
-	return a.CDCStatus == "" && hasDiscrepancies(a)
-}
-
-func hasDiscrepancies(a store.Application) bool {
-	d := strings.TrimSpace(string(a.Discrepancies))
-	return len(d) > 2 && d != "null" && d != "[]" && d != "{}"
-}
+// correctionsOpen: CDC asks for corrections now (store.Application.CorrectionsOpen,
+// the one rule for this view, the webhooks and the hosted page).
+func correctionsOpen(a store.Application) bool { return a.CorrectionsOpen() }
 
 // remarksOf lists every remark in one place (owner, 2026-10-30: "show the
 // current status of the submission and all remarks, in case there is an issue

@@ -68,7 +68,10 @@ var Disagreements = []Disagreement{
 		"A read of CDC's home is queued: the old path routes on and reports cdc_profile checking; Evaluate waits for the read"},
 	// 10bcfca1 (2026-11-29, live, owner D9): CDC returned it once (TBR), it was sent
 	// again and CDC says "Approval Pending at Intermediary"; the notes stayed in
-	// discrepancies, and the old status read any notes as corrections.
+	// discrepancies, and the old status read any notes as corrections. Since 2026-12-09
+	// (owner, replacing D9) the status reads notes CDC's home lists now as open, as
+	// canonical's home reading does (store.Application.CorrectionsOpen), so this line
+	// now comes only from a canonical truth older than the stored notes.
 	{"corrections_left_after_resubmit", "status", "needs_correction", "submitted", StageSubmitted, "canonical",
 		"CDC's status moved past TBR (Approval Pending); the correction notes kept from before are history (remarks history: true), not a request. The old status read any notes as needs_correction"},
 	{"corrections_left_after_resubmit", "stage_key", "action_required", "submitted", StageSubmitted, "canonical",

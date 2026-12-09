@@ -75,8 +75,11 @@ func PublicStage(canonicalStage string) string {
 	return canonicalStage
 }
 
-// PublicStatus is the application's status as GET /applications/{id} gives it.
-func PublicStatus(a store.Application) string { return strings.ToLower(a.Status) }
+// PublicStatus is the application's status in the masked view's words
+// (store.Application.ReviewStatus). It was the stored status in lower case, so a
+// kyc.application.needs_correction event said "status":"submitted" (b4931fa1,
+// 2026-12-09, read by test3); now the body agrees with its event.
+func PublicStatus(a store.Application) string { return a.ReviewStatus() }
 
 // Emitter queues an event for each change of each application of a partner with an active
 // webhook.
