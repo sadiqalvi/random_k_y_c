@@ -56,8 +56,10 @@ func TestInternal_KeysApplicationsLimits(t *testing.T) {
 		t.Fatalf("partner list: %s", rec.Body)
 	}
 	v := list.Applications[0]
+	// CDC lists a note: corrections are open, so the stage is action_required (owner,
+	// 2026-12-09, #529; it was "form", from the progress marker alone).
 	if v.BrokerName == "" || v.CNICMasked != "42101*******1" || v.AccountLabel != "Normal" || !v.HasDiscrep ||
-		v.LastUpdatedBy != "cdc_check" || v.StageKey != "form" {
+		v.LastUpdatedBy != "cdc_check" || v.StageKey != "action_required" {
 		t.Fatalf("view: %+v", v)
 	}
 	rec = doInternal(t, h, "GET", "/v1/internal/kyc/applications")
