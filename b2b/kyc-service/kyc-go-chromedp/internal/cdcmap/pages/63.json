@@ -1,0 +1,24 @@
+{
+  "id": "63",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/signup-1",
+  "fields": {
+    "P63_EMAIL": {
+      "name": "P63_EMAIL",
+      "kind": "input"
+    },
+    "P63_MOBILE": {
+      "name": "P63_MOBILE",
+      "kind": "input"
+    },
+    "P63_USER": {
+      "name": "P63_USER",
+      "kind": "input"
+    }
+  },
+  "actions": {
+    "Next": {
+      "request": "Next",
+      "redirect": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+*.exe
+*.exe~
+.env
+.env.local
+testdata/test_ids.json
+demo-kyc/logs/
+kyc-go-chromedp/tmp/

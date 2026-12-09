@@ -1,0 +1,13 @@
+{
+  "id": "75",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/upload-business-pmd",
+  "fields": {
+    "P75_FILE_NAME": {
+      "name": "P75_FILE_NAME",
+      "kind": "input"
+    }
+  },
+  "actions": {},
+  "dynamic_url": true,
+  "dynamic_actions": true
+}

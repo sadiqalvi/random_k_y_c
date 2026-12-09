@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-parents="{{PARENTS}}" data-fonts="{{FONTS}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>pyPSX · Branding preview</title>
+<link rel="stylesheet" href="{{CSS}}">
+<!-- The Branding Studio's preview (Stage 3, Step 3a): the hosted page's own stylesheet on
+     fake screens. No session, no API call, no person's data. The dashboard posts a theme;
+     preview.js checks it as the server does and sets the same custom properties. -->
+<main>
+<small id="brandLine">PYPSX · SECURE ONBOARDING</small>
+<img id="brandLogo" alt="" hidden>
+<h1 id="pageTitle">Continue your KYC</h1>
+<p class="muted" id="previewNote">Preview with sample data. Nothing here is sent anywhere.</p>
+
+<section data-screen="intake">
+<form>
+<label for="pvCnic">Your CNIC number</label>
+<input id="pvCnic" value="42101-0000000-0" readonly>
+<fieldset id="typeChoice">
+<legend>Which account do you want?</legend>
+<label class="choice"><input type="radio" name="pvType" checked><span><b>Sahulat account</b><small>Fewer questions and documents. No liveness check.</small></span></label>
+<label class="choice"><input type="radio" name="pvType"><span><b>Normal account</b><small>A liveness check in the CDC Access app and a few more questions.</small></span></label>
+</fieldset>
+<label for="pvEmail">Email</label>
+<input id="pvEmail" type="email" value="sample@example.com" readonly>
+<label for="pvMobile">Mobile number registered to your CNIC</label>
+<input id="pvMobile" value="03000000000" readonly>
+<label class="terms"><input type="checkbox" checked> <span>I agree to the pyPSX and CDC Terms and Conditions</span></label>
+<button>Send verification email</button>
+</form>
+</section>
+
+<section data-screen="form" hidden>
+<div class="step on">
+<h2>Your details</h2>
+<div class="q"><label for="pvName">Full name as on your CNIC</label><input id="pvName" value="Sample Applicant" readonly></div>
+<div class="q"><label for="pvFather">Father's or husband's name</label><input id="pvFather" value="Sample Parent" readonly></div>
+<div class="q bad"><label for="pvOccupation">Occupation</label><select id="pvOccupation"><option>Choose one</option></select><small>CDC needs this answer.</small></div>
+<p id="message" class="error" role="status">One answer is missing.</p>
+<div id="stepNav"><button type="button" id="stepBack">Back</button><button type="button" id="stepNext">Save and continue</button></div>
+</div>
+</section>
+
+<section data-screen="verify" hidden>
+<div id="verifyBar"><button type="button">Verify<span id="verifyBadge">2</span></button></div>
+<dialog id="pvVerify" open aria-labelledby="pvVerifyTitle">
+<h2 id="pvVerifyTitle">Verify your details</h2>
+<p class="muted">CDC checks these while you fill in your form. Do each one when you are ready.</p>
+<ol>
+<li>Email <b class="ok">Verified</b></li>
+<li>Mobile number <button type="button" class="textlink">Verify</button></li>
+<li>Bank account <button type="button" class="textlink">Verify</button></li>
+</ol>
+<label for="pvCode">CDC SMS code</label>
+<input id="pvCode" value="" placeholder="6 digits" readonly>
+<button>Verify phone</button>
+</dialog>
+</section>
+
+<section data-screen="documents" hidden>
+<div class="step on">
+<h2>Documents</h2>
+<p>PDF, PNG or JPEG, up to 2.5 MB each.</p>
+<div class="doc"><b>CNIC front</b><span class="ok">Uploaded</span></div>
+<div class="doc"><b>CNIC back</b><button type="button">Choose file</button></div>
+<div class="doc"><b>Signature</b><button type="button">Choose file</button></div>
+</div>
+</section>
+
+<section data-screen="review" hidden>
+<div id="applicationSummary">
+<h3>Review your application</h3>
+<dl>
+<dt>Account</dt><dd>Sahulat</dd>
+<dt>Name</dt><dd>Sample Applicant</dd>
+<dt>Email</dt><dd>sample@example.com</dd>
+<dt>Bank</dt><dd>PK00 XXXX 0000 0000 0000 0000</dd>
+</dl>
+</div>
+<label class="terms"><input type="checkbox" checked> <span>I confirm these details are correct</span></label>
+<button>Submit to CDC</button>
+</section>
+<p class="muted" id="legalLine">pyPSX verifies your identity and opens your CDC account. Your data is held by pyPSX.</p>
+</main>
+<script src="{{JS}}"></script>

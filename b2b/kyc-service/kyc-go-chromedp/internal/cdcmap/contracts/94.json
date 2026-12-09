@@ -1,0 +1,34 @@
+{
+  "page": "94",
+  "reviewed": "2026-11-26",
+  "note": "Forgot password: one page, two buttons (cgp password_reset.go).",
+  "actions": {
+    "GenerateOTP": {
+      "request": "GenerateOTP",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "codes_sent", "mode": "success_message", "message": "been sent"}]},
+        "NOR": {"all_of": [{"name": "codes_sent", "mode": "success_message", "message": "been sent"}]}
+      },
+      "next_pages": {"on_proven": ["94"]},
+      "why": "CDC answers OTP has been sent to your registered Email and Mobile number and stays on 94 (read 2026-11-13). Unknown CNIC: User Does Not Exist."
+    },
+    "Submit": {
+      "request": "Submit",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "never_rerender": true,
+      "same_session_as": "GenerateOTP",
+      "proof": {
+        "ASN": {"all_of": [{"name": "new_password_signs_in", "mode": "login_probe"}]},
+        "NOR": {"all_of": [{"name": "new_password_signs_in", "mode": "login_probe"}]}
+      },
+      "next_pages": {"on_proven": ["9999"], "on_failure": ["94"]},
+      "why": "Reset runs on the render Generate OTP left: the address carries clear=94, so drawing it again wipes what CDC filled in. Only a sign-in with the new password proves it."
+    }
+  }
+}

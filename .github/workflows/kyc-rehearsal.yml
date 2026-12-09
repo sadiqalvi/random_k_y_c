@@ -1,0 +1,162 @@
+# KYC Tier 2 (KYC overhaul 5.5, owner 2026-11-27): the full rehearsal, the sealed stack
+# and the journeys through nginx, kyc-api, Postgres, kyc-worker (Chromium) and fake-cdc
+# (scripts/rehearse.sh --stack-only; docs/kyc-overhaul/fake-cdc.md). Nothing in it reaches
+# CDC or deploys anything. It runs only:
+#   - on a push to main that touched KYC paths (not Markdown alone), unless the same tree
+#     already passed in another run (a labelled pull request, usually),
+#   - on a pull request labelled run-rehearsal,
+#   - by hand (Actions > KYC rehearsal > Run workflow).
+# Tier 1 (ci.yml, job kyc-service) has already run go test ./..., so --stack-only skips it.
+#
+# Since 2026-12-08 (roadmap §1 item 8, agreed with the owner): four shards at once, each the
+# whole stack and every check with a quarter of the journeys (rehearse.sh --shard=K/4), about
+# 10 to 12 minutes instead of 30. rehearsal-ok is the one check to require: it passes only when
+# all four shards passed, and then marks the tree (artifact rehearsed-tree-<tree>) so the push to
+# main that merges exactly that tree does not rehearse it again.
+name: KYC rehearsal
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'b2b/kyc-service/**'
+      # Markdown under the KYC service is never built or read at run time (checked 2026-12-08:
+      # no go:embed or run-time read of a .md there), so a docs-only merge does not rehearse.
+      - '!b2b/kyc-service/**/*.md'
+      - 'scripts/rehearse.sh'
+      - 'scripts/kyc-rehearsal/**'
+      - 'tools/dev/kyc_parity*.py'
+      - 'b2b/broker-api/deploy/oracle-vm/nginx/pypsx.running.conf'
+      - '.github/workflows/kyc-rehearsal.yml'
+  pull_request:
+    types: [labeled, synchronize]
+  workflow_dispatch:
+
+concurrency:
+  # A new push cancels the rehearsal of the old one. A label other than run-rehearsal gets a group
+  # of its own: before 2026-12-08 adding any label to a pull request cancelled its rehearsal.
+  group: kyc-rehearsal-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'run-rehearsal' && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'run-rehearsal')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # the artifacts list, for the tree lookup on a push to main
+    outputs:
+      run: ${{ steps.tree.outputs.run }}
+      tree: ${{ steps.tree.outputs.tree }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: tree
+        name: this tree, and whether a run already passed it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The tree, not the commit: a pull request's run tests the merge GitHub made for it, and
+          # merging the pull request makes a new commit with that same tree when main has not moved
+          # since. When main has moved, the tree differs and the rehearsal runs.
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          echo "tree=$tree" >>"$GITHUB_OUTPUT"
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            # Artifacts, not actions/cache: a cache a pull request's ref wrote cannot be read from main.
+            # Only a run of this repository counts (not a fork's), and only an artifact not yet expired.
+            if hit="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=rehearsed-tree-$tree&per_page=100" \
+                --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_repository_id == .workflow_run.repository_id)] | first | .workflow_run.id // empty')"; then
+              if [ -n "$hit" ]; then
+                run=false
+                echo "::notice title=Rehearsal not repeated::tree $tree passed all four shards in run $hit: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$hit"
+              fi
+            else
+              echo "::warning::the artifacts list could not be read, so this tree is rehearsed"
+            fi
+          fi
+          echo "run=$run" >>"$GITHUB_OUTPUT"
+          echo "tree $tree, rehearse: $run"
+
+  shard:
+    name: shard ${{ matrix.shard }}/4
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    # 30: a shard takes about 10 to 12 minutes. The whole run had 60 (owner, 2026-11-29) when
+    # journeys 10, 10a and 10b were in it; they went in Step 2b.
+    timeout-minutes: 30
+    strategy:
+      # Every shard finishes, so one failure does not hide another.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: b2b/kyc-service/kyc-go-chromedp/go.mod
+          cache-dependency-path: b2b/kyc-service/kyc-go-chromedp/go.sum
+      - uses: docker/setup-buildx-action@v3
+      # rehearse.sh runs the image tagged with this commit when it exists and the tree is clean, so
+      # it is built here, its layers (Go modules, Debian's Chromium) from the GitHub Actions cache.
+      # Shard 1 alone writes the cache, so four jobs do not race to write the same entries.
+      - id: image
+        run: echo "tag=kyc-rehearsal:$(git rev-parse --short HEAD)" >>"$GITHUB_OUTPUT"
+      - name: the KYC image of this tree
+        uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: false
+        with:
+          context: b2b/kyc-service/kyc-go-chromedp
+          load: true
+          tags: ${{ steps.image.outputs.tag }}
+          cache-from: type=gha,scope=kyc-rehearsal-image
+          cache-to: ${{ matrix.shard == 1 && 'type=gha,scope=kyc-rehearsal-image,mode=max,ignore-error=true' || '' }}
+      - name: the sealed stack, every check, and shard ${{ matrix.shard }}'s journeys
+        run: bash scripts/rehearse.sh --stack-only --shard=${{ matrix.shard }}/4
+      - name: keep the journeys' output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kyc-rehearsal-shard-${{ matrix.shard }}
+          path: |
+            scripts/kyc-rehearsal/journeys-last.txt
+            scripts/kyc-rehearsal/parity-last.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+  rehearsal-ok:
+    needs: [plan, shard]
+    # Skipped with plan (a pull request without the label), which a required check counts as passed.
+    if: always() && needs.plan.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: all four shards passed, or this tree already had
+        env:
+          PLAN: ${{ needs.plan.result }}
+          REHEARSE: ${{ needs.plan.outputs.run }}
+          SHARDS: ${{ needs.shard.result }}
+          TREE: ${{ needs.plan.outputs.tree }}
+        run: |
+          echo "plan $PLAN, rehearse $REHEARSE, shards $SHARDS, tree $TREE"
+          [ "$PLAN" = success ] || { echo "::error::the plan job did not pass ($PLAN)"; exit 1; }
+          if [ "$REHEARSE" = false ]; then echo "tree $TREE had already passed all four shards"; exit 0; fi
+          [ "$SHARDS" = success ] || { echo "::error::not every shard passed ($SHARDS)"; exit 1; }
+      - name: mark this tree as rehearsed
+        if: needs.plan.outputs.run == 'true'
+        run: |
+          printf 'tree %s\ncommit %s\nevent %s\nref %s\nrun %s\n' "${{ needs.plan.outputs.tree }}" \
+            "$GITHUB_SHA" "$GITHUB_EVENT_NAME" "$GITHUB_REF" "$GITHUB_RUN_ID" >rehearsed-tree.txt
+          cat rehearsed-tree.txt
+      - if: needs.plan.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rehearsed-tree-${{ needs.plan.outputs.tree }}
+          path: rehearsed-tree.txt
+          retention-days: 30
+          overwrite: true

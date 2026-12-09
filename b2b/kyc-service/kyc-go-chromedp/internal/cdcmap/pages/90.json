@@ -1,0 +1,12 @@
+{
+  "id": "90",
+  "path": "",
+  "fields": {},
+  "actions": {
+    "close": {
+      "request": "close",
+      "redirect": true
+    }
+  },
+  "dynamic_url": true
+}

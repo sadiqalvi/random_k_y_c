@@ -1,0 +1,15 @@
+{
+  "id": "9999",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/login",
+  "fields": {
+    "P9999_PASSWORD": {
+      "name": "P9999_PASSWORD",
+      "kind": "input"
+    },
+    "P9999_USERNAME": {
+      "name": "P9999_USERNAME",
+      "kind": "input"
+    }
+  },
+  "actions": {}
+}

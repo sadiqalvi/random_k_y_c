@@ -1,0 +1,690 @@
+{
+  "id": "52",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/personal-info",
+  "fields": {
+    "P52_ACCOUNT_TYPE": {
+      "name": "P52_ACCOUNT_TYPE",
+      "kind": "input",
+      "variants": {
+        "NOR:52.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_AKSA_BIRTHPLACE": {
+      "name": "P52_AKSA_BIRTHPLACE",
+      "kind": "input",
+      "variants": {
+        "NOR:52.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_AKSA_CURRENT_ADDR": {
+      "name": "P52_AKSA_CURRENT_ADDR",
+      "kind": "input",
+      "variants": {
+        "NOR:52.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_AKSA_FATHER_HUSBAND_NAME": {
+      "name": "P52_AKSA_FATHER_HUSBAND_NAME",
+      "kind": "input",
+      "variants": {
+        "NOR:52.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_AKSA_FULLNAME": {
+      "name": "P52_AKSA_FULLNAME",
+      "kind": "input",
+      "variants": {
+        "NOR:52.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_AKSA_PERM_ADDR": {
+      "name": "P52_AKSA_PERM_ADDR",
+      "kind": "input",
+      "variants": {
+        "NOR:52.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_COUNTRY_OF_BIRTH": {
+      "name": "P52_COUNTRY_OF_BIRTH",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_COUNTRY_OF_BIRTH",
+          "options_digest": "09b5d72742a1648b8ff6040f1e2f7a10b98c38e8bcc7348dcdbc8d36177b71f8"
+        },
+        "NOR:52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "09b5d72742a1648b8ff6040f1e2f7a10b98c38e8bcc7348dcdbc8d36177b71f8"
+        }
+      }
+    },
+    "P52_COUNTRY_OF_BIRTH_1": {
+      "name": "P52_COUNTRY_OF_BIRTH_1",
+      "kind": "state"
+    },
+    "P52_CURRENT_MAILING_ADDRESS": {
+      "name": "P52_CURRENT_MAILING_ADDRESS",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:52.2": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P52_CURRENT_MAILING_CITY": {
+      "name": "P52_CURRENT_MAILING_CITY",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_CURRENT_MAILING_CITY",
+          "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7"
+        },
+        "NOR:52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7"
+        }
+      }
+    },
+    "P52_CURRENT_MAILING_COUNTRY": {
+      "name": "P52_CURRENT_MAILING_COUNTRY",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_CURRENT_MAILING_COUNTRY",
+          "options_digest": "777d6e9250b2daa02e827ae01b51ecdba90e8a15ab544261ed13e0a18fa66683"
+        },
+        "NOR:52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "777d6e9250b2daa02e827ae01b51ecdba90e8a15ab544261ed13e0a18fa66683"
+        }
+      }
+    },
+    "P52_CURRENT_MAILING_COUNTRY_1": {
+      "name": "P52_CURRENT_MAILING_COUNTRY_1",
+      "kind": "state"
+    },
+    "P52_CURRENT_MAILING_PROVINCE": {
+      "name": "P52_CURRENT_MAILING_PROVINCE",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_CURRENT_MAILING_PROVINCE",
+          "options_digest": "4f0c57263eb6a624fd28401ab1f37632bb3d284f4e035458b344731aef02065c"
+        },
+        "NOR:52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "4f0c57263eb6a624fd28401ab1f37632bb3d284f4e035458b344731aef02065c"
+        }
+      }
+    },
+    "P52_CURRENT_MAILING_PROVINCE_1": {
+      "name": "P52_CURRENT_MAILING_PROVINCE_1",
+      "kind": "state"
+    },
+    "P52_CURRENT_MAILING_PROVINCE_CODE": {
+      "name": "P52_CURRENT_MAILING_PROVINCE_CODE",
+      "kind": "input",
+      "variants": {
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_CURRENT_STEP": {
+      "name": "P52_CURRENT_STEP",
+      "kind": "input",
+      "variants": {
+        "NOR:52.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_DATE_OF_BIRTH": {
+      "name": "P52_DATE_OF_BIRTH",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P52_DATE_OF_BIRTH_2": {
+      "name": "P52_DATE_OF_BIRTH_2",
+      "kind": "state"
+    },
+    "P52_FATHER_HUSBAND_NAME": {
+      "name": "P52_FATHER_HUSBAND_NAME",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P52_FATHER_HUSBAND_RELATIONSHIP": {
+      "name": "P52_FATHER_HUSBAND_RELATIONSHIP",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_FATHER_HUSBAND_RELATIONSHIP",
+          "options_digest": "cbb0cf9afe74505b4e76863ac46195ea58e983ed97df569757dad15f30b552b2"
+        }
+      }
+    },
+    "P52_FULL_NAME": {
+      "name": "P52_FULL_NAME",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P52_GENDER": {
+      "name": "P52_GENDER",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_GENDER",
+          "options_digest": "7f3d69f99e57201a737b76ae195b389191b79ad5f904978b93c6b42e706c0947"
+        },
+        "NOR:52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "7f3d69f99e57201a737b76ae195b389191b79ad5f904978b93c6b42e706c0947"
+        }
+      }
+    },
+    "P52_GENDER_1": {
+      "name": "P52_GENDER_1",
+      "kind": "state"
+    },
+    "P52_LANDLINE_OFFICE": {
+      "name": "P52_LANDLINE_OFFICE",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P52_LANDLINE_RESIDENTIAL": {
+      "name": "P52_LANDLINE_RESIDENTIAL",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P52_MARITAL_STATUS": {
+      "name": "P52_MARITAL_STATUS",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": true,
+          "visible": true,
+          "options_source": "P52_MARITAL_STATUS",
+          "options_digest": "e9c9e6c482ef43c7adda9bdd07c2be56a1be2d84b99c68d264679405714af50d"
+        }
+      }
+    },
+    "P52_MOTHER_NAME": {
+      "name": "P52_MOTHER_NAME",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P52_PERMANENT_ADDRESS": {
+      "name": "P52_PERMANENT_ADDRESS",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P52_PERMANENT_CITY": {
+      "name": "P52_PERMANENT_CITY",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_PERMANENT_CITY",
+          "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7"
+        }
+      }
+    },
+    "P52_PERMANENT_COUNTRY": {
+      "name": "P52_PERMANENT_COUNTRY",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_PERMANENT_COUNTRY",
+          "options_digest": "777d6e9250b2daa02e827ae01b51ecdba90e8a15ab544261ed13e0a18fa66683"
+        }
+      }
+    },
+    "P52_PERMANENT_PROVINCE": {
+      "name": "P52_PERMANENT_PROVINCE",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_PERMANENT_PROVINCE",
+          "options_digest": "4f0c57263eb6a624fd28401ab1f37632bb3d284f4e035458b344731aef02065c"
+        }
+      }
+    },
+    "P52_PERMANENT_PROVINCE_1": {
+      "name": "P52_PERMANENT_PROVINCE_1",
+      "kind": "state"
+    },
+    "P52_PERMANENT_PROVINCE_CODE": {
+      "name": "P52_PERMANENT_PROVINCE_CODE",
+      "kind": "input",
+      "variants": {
+        "NOR:52.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P52_PLACE_OF_BIRTH": {
+      "name": "P52_PLACE_OF_BIRTH",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P52_RESIDENT_STATUS": {
+      "name": "P52_RESIDENT_STATUS",
+      "kind": "input",
+      "variants": {
+        "52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_RESIDENT_STATUS",
+          "options_digest": "2aaa0d08e3a122ebeb3a8ad58d25d4f9633aef77be71e5c52780a74cef886d53"
+        },
+        "NOR:52.2": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "2aaa0d08e3a122ebeb3a8ad58d25d4f9633aef77be71e5c52780a74cef886d53"
+        }
+      }
+    },
+    "P52_SALUTATION": {
+      "name": "P52_SALUTATION",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_SALUTATION",
+          "options_digest": "7bf62fab60af617400ce778b478587a910967ac35dcda612b7c84f66c565c480"
+        }
+      }
+    },
+    "P52_UIN": {
+      "name": "P52_UIN",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P52_UIN_DATE_OF_EXPIRY": {
+      "name": "P52_UIN_DATE_OF_EXPIRY",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P52_UIN_DATE_OF_EXPIRY_1": {
+      "name": "P52_UIN_DATE_OF_EXPIRY_1",
+      "kind": "state"
+    },
+    "P52_UIN_DATE_OF_ISSUANCE": {
+      "name": "P52_UIN_DATE_OF_ISSUANCE",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:52.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P52_UIN_DATE_OF_ISSUANCE_1": {
+      "name": "P52_UIN_DATE_OF_ISSUANCE_1",
+      "kind": "state"
+    },
+    "P52_UIN_DOC_TYPE": {
+      "name": "P52_UIN_DOC_TYPE",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_UIN_DOC_TYPE",
+          "options_digest": "2fe7994178e93459ff997452685fd37e3caff295f11cfe99dfd70216b2623247"
+        },
+        "NOR:52.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "2fe7994178e93459ff997452685fd37e3caff295f11cfe99dfd70216b2623247"
+        }
+      }
+    },
+    "P52_UIN_LIFETIME": {
+      "name": "P52_UIN_LIFETIME",
+      "kind": "input",
+      "variants": {
+        "52.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P52_UIN_LIFETIME",
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        },
+        "NOR:52.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        }
+      }
+    }
+  },
+  "actions": {
+    "Next_Personal": {
+      "request": "Next_Personal",
+      "redirect": true
+    },
+    "Proceed_mobile": {
+      "request": "Proceed_mobile",
+      "redirect": true
+    },
+    "Save_as_Draft_Contact": {
+      "request": "Save_as_Draft_Contact",
+      "redirect": true
+    },
+    "Save_as_Draft_Personal": {
+      "request": "Save_as_Draft_Personal",
+      "redirect": true
+    }
+  },
+  "conditions": [
+    {
+      "controller": "P52_UIN",
+      "choice": "cdc_profile_record",
+      "reveals": [
+        "P52_FATHER_HUSBAND_RELATIONSHIP",
+        "P52_MARITAL_STATUS",
+        "P52_PERMANENT_ADDRESS",
+        "P52_PERMANENT_CITY",
+        "P52_PERMANENT_COUNTRY",
+        "P52_PERMANENT_PROVINCE",
+        "P52_PERMANENT_PROVINCE_CODE",
+        "P52_SALUTATION"
+      ]
+    },
+    {
+      "controller": "CDC_READ_ONLY_VIEW",
+      "choice": "submitted",
+      "reveals": [
+        "P52_COUNTRY_OF_BIRTH_1",
+        "P52_DATE_OF_BIRTH_2",
+        "P52_GENDER_1",
+        "P52_UIN_DATE_OF_EXPIRY_1",
+        "P52_UIN_DATE_OF_ISSUANCE_1",
+        "P52_CURRENT_MAILING_COUNTRY_1",
+        "P52_CURRENT_MAILING_PROVINCE_1",
+        "P52_PERMANENT_PROVINCE_1"
+      ],
+      "readonly": [
+        "P52_COUNTRY_OF_BIRTH_1",
+        "P52_DATE_OF_BIRTH_2",
+        "P52_GENDER_1",
+        "P52_UIN_DATE_OF_EXPIRY_1",
+        "P52_UIN_DATE_OF_ISSUANCE_1",
+        "P52_CURRENT_MAILING_COUNTRY_1",
+        "P52_CURRENT_MAILING_PROVINCE_1",
+        "P52_PERMANENT_PROVINCE_1"
+      ]
+    }
+  ]
+}

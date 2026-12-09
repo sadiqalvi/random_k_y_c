@@ -1,0 +1,42 @@
+{
+  "page": "66",
+  "reviewed": "2026-11-26",
+  "note": "Sign-up 3: the two codes and Register. CDC_PROTECTED P6: Register is pressed on the page the browser is on.",
+  "actions": {
+    "OTP": {
+      "request": "OTP",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "codes_sent", "mode": "success_message", "message": "been sent"}]},
+        "NOR": {"all_of": [{"name": "codes_sent", "mode": "success_message", "message": "been sent"}]}
+      },
+      "why": "Resend: it renders 66 again on purpose to send fresh codes, which voids the old ones."
+    },
+    "Register": {
+      "request": "Register",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "never_rerender": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "codes_entered", "value": true, "note": "both codes, the emailed one on P66_OTP and the texted one on P66_OTP_SMS"},
+        {"type": "state_eq", "key": "agreement_ticked", "value": true}
+      ],
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "registered", "mode": "no_refusal"},
+          {"name": "signed_in_home", "mode": "page_opened", "page": "1", "forbidden_items_absent": ["P9999_USERNAME"]}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "registered", "mode": "no_refusal"},
+          {"name": "signed_in_home", "mode": "page_opened", "page": "1", "forbidden_items_absent": ["P9999_USERNAME"]}
+        ]}
+      },
+      "next_pages": {"on_proven": ["1"], "on_failure": ["66"]},
+      "why": "E6: never rendered again (the codes could be stranded), and no login_probe: CDC signs the person in by itself, so the proof reads where CDC's own redirect lands. That landing is not recorded live yet; fake-CDC (Phase 3) must capture it before this proof is enforced."
+    }
+  }
+}

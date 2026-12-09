@@ -1,0 +1,160 @@
+{
+  "page": "50",
+  "reviewed": "2026-11-26",
+  "note": "Identity verification, four sub-steps. Proofs read CDC's own flags, never the redirect alone (#453). Corrected by overhaul ERRATA E1/D5 (step 1) and E2/D4 (the IBAN).",
+  "actions": {
+    "Save_as_Draft": {
+      "request": "Save_as_Draft",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "cdc_profile_exists", "value": true}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "page_reloaded", "mode": "page_opened", "page": "50"}]},
+        "NOR": {"all_of": [{"name": "page_reloaded", "mode": "page_opened", "page": "50"}]}
+      },
+      "why": "cgp drafts.go saves page 50 as a draft; CDC answers by drawing page 50 again with no error."
+    },
+    "next": {
+      "request": "Proceed_Biometric",
+      "alternatives": ["BIO_Next"],
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "cdc_profile_exists", "value": true}
+      ],
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "50", "from_step": "50.1"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "50", "from_step": "50.1"},
+          {"name": "date_locked", "mode": "item_value", "read_page": "50", "read_step": "50.1", "item": "P50_BIO_CHECK_NADRA_TABLE", "expected_values": ["disabled"]},
+          {"name": "liveness_done", "mode": "item_value", "read_page": "50", "read_step": "50.1", "item": "P50_NADRA_VERIFIED_1", "expected_values": ["Y"], "diagnostic_items": ["P50_NADRA_VERIFIED_VAL", "P50_NADRA_VERIFIED1"]}
+        ]}
+      },
+      "next_pages": {"on_proven": ["50.2"], "on_failure": ["50.1"]},
+      "why": "E1/D5: Sahulat step 1 has no flag of its own; only CDC moving the applicant to step 2 proves it (cgp identity_step1.go Step1Cleared). On Normal, P50_BIO_CHECK_NADRA_TABLE = disabled is CDC's lock of the CNIC date (cgp identity.go IssueDateLocked) and P50_NADRA_VERIFIED_1 = Y the liveness check in CDC Access. CDC returns no error for a missing liveness check (live 2026-09-26)."
+    },
+    "send_email": {
+      "request": "EMAIL_OTP",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "cdc_profile_exists", "value": true}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "code_sent", "mode": "success_message", "message": "OTP has been sent"}]},
+        "NOR": {"all_of": [{"name": "code_sent", "mode": "success_message", "message": "OTP has been sent"}]}
+      },
+      "next_pages": {"on_proven": ["50.2"]},
+      "why": "CDC's own message (map Action.Success). Never sent with a test or made-up address: CDC saves it before it refuses (#462)."
+    },
+    "verify_email": {
+      "request": "Proceed_Email_Verification",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "same_session_as": "send_email",
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "verified_message", "mode": "success_message", "message": "Email Address Verified Successfully"},
+          {"name": "email_flag", "mode": "item_value", "read_page": "50", "read_step": "50.2", "item": "P50_EMAIL_VERIFIED", "expected_values": ["Y"], "diagnostic_items": ["P50_EMAIL_STATUS", "P50_EMAIL_STATUS_NON_VER"]}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "verified_message", "mode": "success_message", "message": "Email Address Verified Successfully"},
+          {"name": "email_flag", "mode": "item_value", "read_page": "50", "read_step": "50.2", "item": "P50_EMAIL_VERIFIED", "expected_values": ["Y"], "diagnostic_items": ["P50_EMAIL_STATUS", "P50_EMAIL_STATUS_NON_VER"]}
+        ]}
+      },
+      "next_pages": {"on_proven": ["50.3"], "on_failure": ["50.2"]},
+      "why": "CDC refuses a code from another sign-in (CDC_PROTECTED; code runs wait in the same session). The flag is on every render (cgp identity.go)."
+    },
+    "send_mobile": {
+      "request": "SMS_OTP",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "cdc_profile_exists", "value": true}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "code_sent", "mode": "success_message", "message": "OTP has been sent"}]},
+        "NOR": {"all_of": [{"name": "code_sent", "mode": "success_message", "message": "OTP has been sent"}]}
+      },
+      "next_pages": {"on_proven": ["50.3"]},
+      "why": "CDC draws Generate OTP only after its own change handler on the number has run (CDC_PROTECTED I12). Never sent with a test number (#462)."
+    },
+    "verify_mobile": {
+      "request": "Proceed_Mobile_Verification",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "same_session_as": "send_mobile",
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "verified_message", "mode": "success_message", "message": "Mobile Number Verified Successfully"},
+          {"name": "mobile_flag", "mode": "item_value", "read_page": "50", "read_step": "50.3", "item": "P50_PMD_VERIFIED", "expected_values": ["Y"], "diagnostic_items": ["P50_PMD_STATUS", "P50_PMD_STATUS_NON_VER"]}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "verified_message", "mode": "success_message", "message": "Mobile Number Verified Successfully"},
+          {"name": "mobile_flag", "mode": "item_value", "read_page": "50", "read_step": "50.3", "item": "P50_PMD_VERIFIED", "expected_values": ["Y"], "diagnostic_items": ["P50_PMD_STATUS", "P50_PMD_STATUS_NON_VER"]}
+        ]}
+      },
+      "next_pages": {"on_proven": ["50.4"], "on_failure": ["50.3"]},
+      "why": "The code verify. On Normal, CDC can ask who the SIM belongs to (P50_BELONG_TO, NOR:50.3) and a business owner brings document 75."
+    },
+    "verify_mobile_pmd": {
+      "request": "Proceed_Mobile_Verification",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "mobile_flag", "mode": "item_value", "read_page": "50", "read_step": "50.3", "item": "P50_PMD_VERIFIED", "expected_values": ["Y"], "diagnostic_items": ["P50_PMD_STATUS", "P50_PMD_STATUS_NON_VER"]}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "mobile_flag", "mode": "item_value", "read_page": "50", "read_step": "50.3", "item": "P50_PMD_VERIFIED", "expected_values": ["Y"], "diagnostic_items": ["P50_PMD_STATUS", "P50_PMD_STATUS_NON_VER"]}
+        ]}
+      },
+      "next_pages": {"on_proven": ["50.4"], "on_failure": ["50.3"]},
+      "why": "The same button with no code, on a SIM registered to the CNIC: CDC checks the number itself (CDC_PROTECTED I12) and redirects either way, so only P50_PMD_VERIFIED says it worked."
+    },
+    "verify_iban": {
+      "request": "Proceed_RAAST_Verification",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "cdc_profile_exists", "value": true},
+        {"type": "item_non_empty", "item": "P50_BANK_NAME", "read_page": "50", "read_step": "50.4", "note": "CDC fills the bank name from the IBAN (wwv_flow.ajax); never pressed without it (H38)"}
+      ],
+      "proof": {
+        "ASN": {
+          "all_of": [
+            {"name": "raast_flag", "mode": "item_value", "read_page": "50", "read_step": "50.4", "item": "P50_RAAST_CHECK", "expected_values": ["Y"], "diagnostic_items": ["P50_RAAST_VERIFIED1", "P50_IBAN_STATUS", "P50_IBAN_STATUS_NON_VER", "P50_IBAN_DISABLE_CHECK"]}
+          ],
+          "async_policy": {"check": "raast_flag", "pending_when": "N", "pending_state": "IBAN_PENDING", "blocks_submit": false, "poll_backoff_seconds": [30, 120, 600, 1800], "max_wait_hours": 24}
+        },
+        "NOR": {
+          "all_of": [
+            {"name": "raast_flag", "mode": "item_value", "read_page": "50", "read_step": "50.4", "item": "P50_RAAST_CHECK", "expected_values": ["Y"], "diagnostic_items": ["P50_RAAST_VERIFIED1", "P50_IBAN_STATUS", "P50_IBAN_STATUS_NON_VER", "P50_IBAN_DISABLE_CHECK"]}
+          ],
+          "async_policy": {"check": "raast_flag", "pending_when": "N", "pending_state": "IBAN_PENDING", "blocks_submit": false, "poll_backoff_seconds": [30, 120, 600, 1800], "max_wait_hours": 24}
+        }
+      },
+      "next_pages": {"on_proven": ["52.1"], "on_pending": ["52.1"], "on_failure": ["50.4"]},
+      "why": "P50_RAAST_CHECK decides (2026-11-23: flag, image, words and box agreed on 2009 and 10bcfca1). CDC can answer late (#458). E2/D4: N warns and continues; 10bcfca1 was submitted with N and CDC took it ('Approval Pending at Intermediary')."
+    }
+  }
+}

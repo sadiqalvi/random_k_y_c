@@ -1,0 +1,72 @@
+{
+  "page": "55",
+  "reviewed": "2026-11-26",
+  "note": "FATCA (55.1) and due diligence (55.2). A submitted application draws both read-only (#465).",
+  "actions": {
+    "Save_as_Draft_fatca": {
+      "request": "Save_as_Draft_fatca",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "55", "read_step": "55.1"}]},
+        "NOR": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "55", "read_step": "55.1"}]}
+      },
+      "why": "The FATCA step's draft; a US person Yes brings document 76."
+    },
+    "Next_FATCA": {
+      "request": "Next_FATCA",
+      "alternatives": ["Proceed_mobile_FATCA"],
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "55", "from_step": "55.1"},
+          {"name": "saved", "mode": "readback_match", "read_page": "55", "read_step": "55.1"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "55", "from_step": "55.1"},
+          {"name": "saved", "mode": "readback_match", "read_page": "55", "read_step": "55.1"}
+        ]}
+      },
+      "next_pages": {"on_proven": ["55.2"], "on_failure": ["55.1"]},
+      "why": "CDC names the button either way (map alternatives); the press sends whichever the page draws."
+    },
+    "Save_as_Draft_sdd": {
+      "request": "Save_as_Draft_sdd",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "55", "read_step": "55.2"}]},
+        "NOR": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "55", "read_step": "55.2"}]}
+      },
+      "why": "The due-diligence step's draft."
+    },
+    "Proceed_mobile": {
+      "request": "Proceed_mobile",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "hub_opened", "mode": "page_opened", "page": "56"},
+          {"name": "saved", "mode": "readback_match", "read_page": "55", "read_step": "55.2"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "hub_opened", "mode": "page_opened", "page": "56"},
+          {"name": "saved", "mode": "readback_match", "read_page": "55", "read_step": "55.2"}
+        ]}
+      },
+      "next_pages": {"on_proven": ["56"], "on_failure": ["55.2"]},
+      "why": "The form's last press opens the document hub."
+    }
+  }
+}

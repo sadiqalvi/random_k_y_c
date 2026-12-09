@@ -1,0 +1,155 @@
+# The KYC rehearsal stack (scripts/rehearse.sh): Postgres, kyc-api, kyc-worker, fake-cdc and nginx with
+# the repo's copy of the live nginx file, on one network with no way out: nothing here can reach CDC
+# or the internet.
+#
+# kyc-worker joined in Phase 3 (owner, 2026-11-27, ERRATA G3e): the image of this commit (the real
+# Dockerfile, Chromium included), pointed at fake-cdc by both locks of cgp.CDCBaseURL (ERRATA E20).
+# scripts/rehearse.sh proves it can neither resolve nor reach anything outside before any journey runs.
+name: kyc-rehearsal
+
+x-sealed: &sealed
+  networks: [sealed]
+  # Docker's own resolver asks this dead address for any name that is not a container's, and CDC's
+  # names point at the container itself: two belts beside the sealed network.
+  dns: ["127.0.0.1"]
+  extra_hosts:
+    - "www.asaanconnect.com:127.0.0.1"
+    - "asaanconnect.com:127.0.0.1"
+
+x-api: &api
+  <<: *sealed
+  image: alpine:3.20
+  command: ["/app/server"]
+  volumes:
+    - ./.run/server:/app/server:ro
+  depends_on:
+    db: { condition: service_healthy }
+  healthcheck:
+    test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8088/readyz"]
+    interval: 1s
+    timeout: 3s
+    retries: 60
+
+x-nginx: &nginx
+  <<: *sealed
+  image: ${REHEARSAL_NGINX:-nginx:1.31-alpine}
+  depends_on:
+    kyc-api: { condition: service_healthy }
+    kyc-api-direct: { condition: service_healthy }
+
+services:
+  db:
+    <<: *sealed
+    image: postgres:16
+    # A rehearsal's database is thrown away at the end (compose down -v) and never restarted during
+    # the run, so it lives in memory and skips the disk syncs (owner, 2026-12-07: a faster gate). The
+    # tests and journeys ask the same of it as before; production's Postgres is not this.
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
+    tmpfs:
+      - /var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: kyc_rehearsal
+      POSTGRES_USER: kyc
+      POSTGRES_PASSWORD: ${REHEARSAL_DB_PASSWORD:?run scripts/rehearse.sh}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U kyc -d kyc_rehearsal"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  # As production: the hosted page, the sealed partner UI and the vault are on.
+  kyc-api:
+    <<: *api
+    env_file: [.run/kyc.env]
+
+  # The same binary without the hosted page, so a partner key may store a document directly: the
+  # whole path of an upload, nginx to Postgres.
+  kyc-api-direct:
+    <<: *api
+    env_file: [.run/kyc.env, .run/direct.env]
+    # After kyc-api, as production starts its two processes: both run every migration at start, and two
+    # at once on an empty database fail ("duplicate key ... pg_type_typname_nsp_index", #470).
+    depends_on:
+      kyc-api: { condition: service_healthy }
+
+  # The repo's copy of the live file, unchanged. /etc/ssl/cloudflare holds kyc.pypsx.com's certificate
+  # (production: the Cloudflare Origin certificate, 2026-12-08; here: rehearse.sh's throwaway pair).
+  nginx:
+    <<: *nginx
+    volumes:
+      - ../../b2b/broker-api/deploy/oracle-vm/nginx/pypsx.running.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./.run/certs:/etc/nginx/certs:ro
+      - ./.run/cloudflare:/etc/ssl/cloudflare:ro
+      - ./.run/bodies:/bodies:ro
+
+  # The same file, its KYC upstream named kyc-api-direct.
+  nginx-direct:
+    <<: *nginx
+    volumes:
+      - ./.run/nginx-direct.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./.run/certs:/etc/nginx/certs:ro
+      - ./.run/cloudflare:/etc/ssl/cloudflare:ro
+      - ./.run/bodies:/bodies:ro
+
+  # As nginx-direct with nginx's default 1 MB body: the upload test must fail here (#447), or it
+  # proves nothing.
+  nginx-447:
+    <<: *nginx
+    volumes:
+      - ./.run/nginx-447.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./.run/certs:/etc/nginx/certs:ro
+      - ./.run/cloudflare:/etc/ssl/cloudflare:ro
+      - ./.run/bodies:/bodies:ro
+
+  # A stand-in for CDC's portal (internal/fakecdc), the binary of this commit.
+  fake-cdc:
+    <<: *sealed
+    image: alpine:3.20
+    command: ["/app/fake-cdc", "-addr", ":8080"]
+    volumes:
+      - ./.run/fake-cdc:/app/fake-cdc:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  # The worker as production runs it (the KYC image of this commit, --init), with CDC's address
+  # replaced by fake-cdc's: KYC_CDC_BASE_URL alone would stop it at start (E20).
+  kyc-worker:
+    <<: *sealed
+    image: ${REHEARSAL_KYC_IMAGE:?run scripts/rehearse.sh}
+    entrypoint: ["/usr/local/bin/worker"]
+    init: true
+    env_file: [.run/kyc.env, .run/worker.env]
+    depends_on:
+      db: { condition: service_healthy }
+      fake-cdc: { condition: service_healthy }
+      kyc-api-direct: { condition: service_healthy }
+
+  # The seven journeys (e2e/rehearsal, built by rehearse.sh), run with "compose run": inside the
+  # sealed network, they reach nginx-direct, fake-cdc's admin and Postgres, nothing else.
+  journeys:
+    <<: *sealed
+    image: alpine:3.20
+    profiles: ["journeys"]
+    entrypoint: ["/app/journeys"]
+    env_file: [.run/journeys.env]
+    volumes:
+      - ./.run/journeys:/app/journeys:ro
+
+  # The journeys in Chromium (11 to 14): the same binary in the KYC image, for its Chromium;
+  # a partner's page is served by the test itself on https://partner.test:8443.
+  journeys-browser:
+    <<: *sealed
+    image: ${REHEARSAL_KYC_IMAGE:?run scripts/rehearse.sh}
+    profiles: ["journeys"]
+    entrypoint: ["/app/journeys"]
+    init: true
+    env_file: [.run/journeys.env]
+    volumes:
+      - ./.run/journeys:/app/journeys:ro
+
+networks:
+  sealed:
+    internal: true

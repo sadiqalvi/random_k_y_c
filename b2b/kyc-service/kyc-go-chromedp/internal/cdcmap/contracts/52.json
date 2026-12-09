@@ -1,0 +1,71 @@
+{
+  "page": "52",
+  "reviewed": "2026-11-26",
+  "note": "Personal (52.1) and address (52.2). Items CDC locks with NADRA's values (P52_UIN, P52_MOTHER_NAME, a locked name or date) are never sent and not compared.",
+  "actions": {
+    "Save_as_Draft_Personal": {
+      "request": "Save_as_Draft_Personal",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "52", "read_step": "52.1"}]},
+        "NOR": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "52", "read_step": "52.1"}]}
+      },
+      "why": "A draft save redirects whether or not CDC kept every answer; only reading 52.1 back proves it."
+    },
+    "Next_Personal": {
+      "request": "Next_Personal",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "52", "from_step": "52.1"},
+          {"name": "saved", "mode": "readback_match", "read_page": "52", "read_step": "52.1"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "52", "from_step": "52.1"},
+          {"name": "saved", "mode": "readback_match", "read_page": "52", "read_step": "52.1"}
+        ]}
+      },
+      "next_pages": {"on_proven": ["52.2"], "on_failure": ["52.1"]},
+      "why": "CDC moves to 52.2 when it takes the section; the answers are read back because CDC can move on and keep its own value for a locked one."
+    },
+    "Save_as_Draft_Contact": {
+      "request": "Save_as_Draft_Contact",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "52", "read_step": "52.2"}]},
+        "NOR": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "52", "read_step": "52.2"}]}
+      },
+      "why": "As the personal draft, for the address step."
+    },
+    "Proceed_mobile": {
+      "request": "Proceed_mobile",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "occupation_opened", "mode": "page_opened", "page": "54"},
+          {"name": "saved", "mode": "readback_match", "read_page": "52", "read_step": "52.2"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "occupation_opened", "mode": "page_opened", "page": "54"},
+          {"name": "saved", "mode": "readback_match", "read_page": "52", "read_step": "52.2"}
+        ]}
+      },
+      "next_pages": {"on_proven": ["54.1"], "on_failure": ["52.2"]},
+      "why": "The address step's forward press opens page 54. A submitted application draws 52 read-only (#465): nothing is pressed there."
+    }
+  }
+}

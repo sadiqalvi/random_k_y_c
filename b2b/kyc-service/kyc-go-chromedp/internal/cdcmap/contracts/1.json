@@ -1,0 +1,26 @@
+{
+  "page": "1",
+  "reviewed": "2026-11-26",
+  "note": "Home. Create Profile is pressed by reviewed Go on a new CDC account only.",
+  "actions": {
+    "create_profile": {
+      "request": "Sahulat",
+      "alternatives": ["Normal", "Sahulat_1", "Normal_1"],
+      "source": "go",
+      "go_ref": "cgp.ProfileStartFlow.StartProfile (profile_start.go AccountTypeRequest)",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "signed_in", "value": true},
+        {"type": "state_eq", "key": "cdc_profile_exists", "value": false, "note": "home offers Create Profile only while no profile exists"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "start_dialog", "mode": "page_opened", "page": "139"}]},
+        "NOR": {"all_of": [{"name": "start_dialog", "mode": "page_opened", "page": "139"}]}
+      },
+      "next_pages": {"on_proven": ["139"]},
+      "why": "Sahulat or Normal by the type (CDC's request names, with a _1 twin on some renders). CDC answers with page 139's signed dialog address, read from the redirect, never built."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "page": "139",
+  "reviewed": "2026-11-26",
+  "note": "Profile start dialog. CDC names its button per render (Start_*); the map has no items for the page (first_reading).",
+  "actions": {
+    "start": {
+      "request_pattern": "Start_*",
+      "source": "go",
+      "go_ref": "cgp.ProfileStartFlow.StartProfile (profile_start.go startRequest)",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "signed_in", "value": true}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "identity_opened", "mode": "page_opened", "page": "50", "required_items_present": ["P50_UIN"]}]},
+        "NOR": {"all_of": [{"name": "identity_opened", "mode": "page_opened", "page": "50", "required_items_present": ["P50_UIN"]}]}
+      },
+      "next_pages": {"on_proven": ["50.1"]},
+      "why": "The dialog address is single-use (dialogCs); the request is read from it (for example Start_NorWeb). The profile exists once page 50 draws the CNIC."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "71",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/upload-nom-cnic-front",
+  "fields": {
+    "P71_FILE_NAME": {
+      "name": "P71_FILE_NAME",
+      "kind": "input"
+    }
+  },
+  "actions": {},
+  "dynamic_url": true,
+  "dynamic_actions": true
+}

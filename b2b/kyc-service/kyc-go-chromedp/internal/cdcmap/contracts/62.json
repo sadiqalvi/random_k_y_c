@@ -1,0 +1,51 @@
+{
+  "page": "62",
+  "reviewed": "2026-11-26",
+  "note": "Broker request (cgp-asset-class). As a new applicant sees it from the hub (62.1), and read-only once CDC has recorded a request (CDC_REQUEST_VIEW: P62_STATUS, P62_REJECT_REMARKS, P62_IS_EDIT; A6 builds Phase 3's TBR fixtures from it).",
+  "actions": {
+    "Draft": {
+      "request": "Draft",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "62", "read_step": "62.1"}]},
+        "NOR": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "62", "read_step": "62.1"}]}
+      },
+      "why": "The broker page's draft; nothing is sent to the broker."
+    },
+    "Submit": {
+      "request": "Submit",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "no_active_submission", "value": true, "note": "home read first: a submitted application that is not returned for correction is never sent again"},
+        {"type": "state_eq", "key": "hub_button_enabled", "value": true, "note": "62.1 is reached from the hub's Submit Asset Class"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "declaration_opened", "mode": "page_opened", "page": "86"}]},
+        "NOR": {"all_of": [{"name": "declaration_opened", "mode": "page_opened", "page": "86"}]}
+      },
+      "next_pages": {"on_proven": ["86"], "on_failure": ["62.1"]},
+      "why": "Submit Profile sends the asset class, broker, risk answers and consents in one submit and opens the declaration (since 2026-10-30, #252, #258). Not the final submit: that is 86."
+    },
+    "Submit_Update": {
+      "request": "Submit_Update",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "protected": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "declaration_opened", "mode": "page_opened", "page": "86"}]},
+        "NOR": {"all_of": [{"name": "declaration_opened", "mode": "page_opened", "page": "86"}]}
+      },
+      "next_pages": {"on_proven": ["86"]},
+      "why": "Protected, never pressed (#258, ERRATA E5, A6). On an opened account the hub draws Submit Update in place of Submit Asset Class (read 2026-11-24). The proof is documented for fake-CDC and for the day a real TBR is read."
+    }
+  }
+}

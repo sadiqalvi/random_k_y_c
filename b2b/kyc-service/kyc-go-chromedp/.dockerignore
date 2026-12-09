@@ -1,0 +1,6 @@
+*.exe
+tmp/
+logs/
+.env
+.env.local
+testdata/test_ids.json

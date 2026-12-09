@@ -1,0 +1,32 @@
+{
+  "page": "86",
+  "reviewed": "2026-11-26",
+  "note": "Declaration (dialog info). The final submit. ERRATA E12: the action is Submit, with the alternative Update.",
+  "actions": {
+    "Submit": {
+      "request": "Submit",
+      "alternatives": ["Update"],
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "is_final_submit": true,
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "no_active_submission", "value": true, "note": "home read first; a retry never sends a second application"},
+        {"type": "state_eq", "key": "dialog_link_from_page", "value": true, "note": "86's address is minted per render (R3), never built"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "congratulation_opened", "mode": "page_opened", "page": "87"},
+          {"name": "submitted_on_home", "mode": "home_row_status", "expected_statuses": ["pending", "review", "submitted"], "require_transaction_id": true}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "congratulation_opened", "mode": "page_opened", "page": "87"},
+          {"name": "submitted_on_home", "mode": "home_row_status", "expected_statuses": ["pending", "review", "submitted"], "require_transaction_id": true}
+        ]}
+      },
+      "next_pages": {"on_proven": ["87"], "on_failure": ["86"]},
+      "why": "P86_DECLARATION Y, P86_NAME, P86_DOCS_CHECK TRUE (cgp declaration.go). The redirect must name congratulation, and home must then show the application with its reference."
+    }
+  }
+}

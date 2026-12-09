@@ -1,0 +1,23 @@
+# Line endings (2026-11-08). Text files are stored and checked out with LF everywhere. A git archive
+# of a subfolder (HEAD:b2b/kyc-service) does not read this file, so on Windows with core.autocrlf=true
+# it still wrote CRLF: deploy copies use `git -c core.autocrlf=false archive` (known-issues #427,
+# 2026-11-19). Before 2026-11-08, files deployed from Windows arrived with CRLF.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary, never converted.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.saz binary
+*.docx binary
+*.xlsx binary
+*.parquet binary

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pyPSX · Verify and continue</title>
+<link rel="stylesheet" href="{{CSS}}">
+<main>
+<small id="brandLine">PYPSX · SECURE ONBOARDING</small>
+<h1 id="pageTitle">Continue your KYC</h1>
+<p id="message" role="status">
+</p>
+<form id="entry" hidden>
+<label for="cnic">Your CNIC number</label>
+<input id="cnic" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="42101-1234567-1" required>
+<label for="path">Which describes you?</label>
+<!-- The paths and the boxes each asks come from the server (kycstate.EntryFor, owner
+     2026-12-01; Elements reads the same with kyc.entry()). These two are the start. -->
+<select id="path">
+<option value="new">I am new to CDC</option>
+<option value="existing">I already have a CDC account</option>
+</select>
+<fieldset id="typeChoice">
+<legend>Which account do you want?</legend>
+<label class="choice"><input type="radio" name="accountType" value="ASN" checked><span><b>Sahulat account</b><small>Fewer questions and documents. No liveness check.</small></span></label>
+<label class="choice"><input type="radio" name="accountType" value="NOR"><span><b>Normal account</b><small>A liveness check in the CDC Access app, a few more questions, and proof of your profession or retirement.</small></span></label>
+</fieldset>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" required>
+<label for="mobile">Mobile number registered to your CNIC</label>
+<input id="mobile" type="tel" autocomplete="tel" placeholder="03XXXXXXXXX" required>
+<!-- The intake (Phase B1, owner 2026-11-30): the five things asked up front, so the
+     form opens at once and CDC's checks run while it is filled. -->
+<label for="intakeIssueDate">Date of issue on your CNIC</label>
+<input id="intakeIssueDate" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" required>
+<label for="intakeIBAN">Bank IBAN in your name</label>
+<input id="intakeIBAN" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="29" placeholder="PK00XXXX0000000000000000" required>
+<small id="returnHint">Coming back? Use the email and mobile number you gave on your CDC account application.</small>
+<label class="terms"><input id="consent" type="checkbox" required> <span>I agree to the <a href="/kyc/legal/terms-of-service" target="_blank" rel="noopener noreferrer">pyPSX</a> and <a href="/kyc/terms/cdc/66" target="_blank" rel="noopener noreferrer">CDC</a> Terms and Conditions</span></label>
+<button>Send verification email</button>
+</form>
+<form id="verification" hidden>
+<label for="code">Code from pyPSX email</label>
+<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+<button>Verify and continue</button>
+</form>
+<section id="work" hidden>
+<!-- The header (Step 1b, owner 2026-12-04, issues #4 and #5): the Verify button and the one
+     account type pill. The verification statuses live in the Verify panel only. -->
+<div id="verifyBar" role="region" aria-label="Verification" data-count="0" hidden><button type="button" id="verifyOpen">Verify<span id="verifyBadge">0</span></button><small id="verifyNotice" role="status"></small><div id="accountType" role="group" aria-label="Account type" hidden></div></div>
+<!-- What CDC asks the person to change (its remarks): the one thing kept on the canvas. -->
+<div id="urgent" role="alert" hidden></div>
+<dialog id="verifyPanel" aria-labelledby="verifyTitle"><h2 id="verifyTitle">Verify your details</h2><p class="muted">CDC checks these while you fill in your form. Do each one when you are ready.</p><ol id="verifyItems"></ol><div id="drawer" role="region" aria-label="What CDC needs" hidden></div><div id="verifySteps"></div><button type="button" id="verifyClose" class="secondary">Close</button></dialog>
+<dialog id="typeConfirm" aria-labelledby="typeConfirmTitle"><h2 id="typeConfirmTitle">Change to a Normal account?</h2><p id="typeConfirmText"></p><div class="actions"><button id="typeConfirmGo" type="button">Continue</button> <button id="typeConfirmCancel" type="button" class="secondary">Cancel</button></div></dialog>
+<p id="route">
+</p>
+<!-- One page at a time, in CDC's order (owner, 2026-10-27). The wizard script at
+the end shows the current step only; ids are unchanged so every call is the same. -->
+<ol id="steps"></ol>
+<p id="cdcVerified" hidden></p>
+<p id="kycContact" hidden></p>
+<div class="step" data-step="account">
+<h2 id="accountTitle">Your CDC account</h2>
+<div id="registration" hidden>
+<div id="kycContactFields">
+<p id="kycContactIntro">The email and mobile number for your CDC KYC application. CDC sends a code to each. CDC and your broker will contact you there, and you use them to come back to pyPSX. Use ones you will keep.</p>
+<label for="kycEmail">Your email</label>
+<input id="kycEmail" type="email" autocomplete="email">
+<label for="kycMobile">Mobile number registered to your CNIC</label>
+<input id="kycMobile" type="tel" inputmode="tel" placeholder="03XXXXXXXXX" autocomplete="tel">
+</div>
+<button id="identity">Start CDC registration securely</button>
+<button id="password">Continue registration securely</button>
+</div>
+<div id="existing" hidden>
+<!-- pyPSX holds the sign-in (it registered the person, or a proven one is kept): it signs in by
+     itself and none of the buttons below shows (owner, 2026-12-06). -->
+<p id="autoSignIn" class="muted" hidden></p>
+<button id="reuse">Continue using saved sign-in</button>
+<form id="login">
+<label for="cdcPassword">Current CDC password</label>
+<input id="cdcPassword" type="password" autocomplete="current-password">
+<button>Reconnect CDC account</button>
+</form>
+<button id="recover">I forgot my CDC password</button>
+<button type="button" id="existingBack" class="back">Back</button>
+</div>
+<form id="codes">
+<p id="codesIntro">CDC sends one code to your email and one to your mobile.</p>
+<!-- Password recovery (owner, 2026-12-07): its own view of the Verify panel, not a scroll below the sign-in. -->
+<p id="recoverIntro" class="muted" hidden>CDC is sending one code to the email and one to the mobile number on your CDC account. Enter both here. pyPSX then sets a new CDC password and keeps it for you, so you never need to type it.</p>
+<!-- pyPSX is registering in the background (codes_coming): the boxes are open before the codes arrive. -->
+<p id="codesComing" class="muted" hidden>pyPSX is asking CDC to send them now. They can take a few minutes to arrive.</p>
+<label for="emailOTP">CDC email code</label>
+<input id="emailOTP" autocomplete="off">
+<label for="smsOTP">CDC SMS code</label>
+<input id="smsOTP" autocomplete="one-time-code">
+<button id="register">Complete CDC registration</button>
+<button type="button" id="reset">Complete CDC password recovery</button>
+<!-- When the codes end and when new ones may be asked for: the server's (state.codes). -->
+<p id="codeTimer" class="muted" hidden></p>
+<button type="button" id="resendCodes" class="textlink" hidden>Resend codes</button>
+<button type="button" id="recoverBack" class="back" hidden>Back to sign in</button>
+</form>
+</div>
+<div class="step" data-step="issue">
+<h2>CNIC issue date</h2>
+<form id="date">
+<label for="issueDate">The date printed on the front of your current CNIC</label>
+<input id="issueDate" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off">
+<button>Continue</button>
+</form>
+</div>
+<div class="step" data-step="biometric">
+<h2>Liveness check in CDC Access</h2>
+<!-- Owner, 2026-11-13: a Normal account was sent back to the date screen instead
+     of here. CDC does this check only in its own app; nothing on this page can do it. -->
+<p>CDC has checked your CNIC. A Normal account also needs a liveness check, which you do in CDC's own app, <b>CDC Access</b>. Your email, mobile number and bank account come after it.</p>
+<ol class="howto">
+<li>Install <b>CDC Access</b> on your phone from Google Play or the App Store.</li>
+<li>Open the app and enter your CNIC. CDC Access asks for no password.</li>
+<li>Do the liveness (biometric) check the app asks for.</li>
+<li>Come back to this page and press the button below.</li>
+</ol>
+<small>Your application is saved. You can close this page and come back later with a new link from your app.</small>
+<button id="biometric">I have done the liveness check</button>
+</div>
+<div class="step" data-step="email">
+<h2>Email</h2>
+<form id="verifyEmail">
+<label for="identityEmail">Your email for the KYC application</label>
+<input id="identityEmail" type="email" autocomplete="email">
+<small>CDC sends its code here. CDC and your broker will contact you there, and you use it to come back to pyPSX.</small>
+<button type="button" id="sendEmail">Send CDC email verification code</button>
+<label for="identityEmailCode">CDC email code</label>
+<input id="identityEmailCode" autocomplete="off" required>
+<button>Verify email</button>
+</form>
+</div>
+<div class="step" data-step="mobile">
+<h2>Mobile number</h2>
+<form id="verifyMobile">
+<label for="verifyPhone">Mobile number for your KYC application</label>
+<input id="verifyPhone" type="tel" inputmode="tel" placeholder="03XXXXXXXXX" required>
+<label for="belongsTo">Number belongs to</label>
+<select id="belongsTo">
+<option value="Self">Myself</option>
+<option>Father</option>
+<option>Husband</option>
+<option>Mother</option>
+<option>Son</option>
+<option>Daughter</option>
+<option>Business</option>
+</select>
+<div id="familyFields" hidden>
+<label for="relativeName" id="relativeNameLabel">Family member name</label>
+<input id="relativeName">
+<label for="relativeCNIC" id="relativeCNICLabel">Family member CNIC</label>
+<input id="relativeCNIC" autocomplete="off">
+</div>
+<small>CDC checks the number against the SIMs registered to your CNIC. It sends an SMS code only if it needs one.</small>
+<button>Verify with CDC</button>
+</form>
+<form id="verifySMS">
+<label for="identitySMSCode">CDC SMS code</label>
+<input id="identitySMSCode" required autocomplete="one-time-code">
+<!-- Owner, 2026-11-13: "there should be an option to resend the OTP, a small line
+     under the code". Sends the mobile step again, which asks CDC for a new code. -->
+<button type="button" id="resendSMS" class="textlink">Didn't get the code? Send a new one</button>
+<button>Verify phone</button>
+</form>
+</div>
+<div class="step" data-step="bank">
+<h2>Bank account</h2>
+<form id="bank">
+<label for="iban">Bank IBAN in your name</label>
+<input id="iban" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="29" placeholder="PK00XXXX0000000000000000">
+<button>Verify bank account</button>
+</form>
+</div>
+<section id="downstream">
+<div class="step" data-step="profile">
+<h2 id="profileTitle">Your details</h2>
+<button id="prefill" hidden></button>
+<p id="loading" hidden><i></i><span>Getting your form ready…</span></p>
+<div id="profileForms">
+</div>
+</div>
+<div class="step" data-step="extra">
+<h2>Other questions</h2>
+<p>CDC asked for these. Answer them to continue.</p>
+<div id="requirements">
+</div>
+</div>
+<div class="step" data-step="documents">
+<h2>Documents</h2>
+<p>These are the documents your application needs. PDF, PNG or JPEG, up to 2.5 MB each (CNIC, signature and address proofs as PNG or JPEG; zakat forms as a PDF of up to 600 KB).</p>
+<div id="requiredDocs">
+</div>
+<details id="optionalDocsBox" hidden><summary>Add more documents (Optional)</summary>
+<div id="optionalDocs">
+</div>
+</details>
+<details><summary>Upload another document</summary>
+<button id="readDocuments" type="button">Check CDC's document list</button>
+<div id="savedDocuments">
+</div>
+<form id="uploadDocument">
+<label for="documentKind">Document</label>
+<select id="documentKind" required>
+</select>
+<label for="documentFile">PDF, PNG or JPEG, up to 2.5 MB</label>
+<input id="documentFile" type="file" accept="application/pdf,image/png,image/jpeg" required>
+<button id="saveDocument" disabled>Save document</button>
+</form>
+</details>
+</div>
+<div class="step" data-step="review">
+<h2>Review and submit</h2>
+<p id="correctionNotes">
+</p>
+<div id="todo" hidden></div>
+<button id="reviewApplication" type="button" class="secondary">Review my application</button>
+<div id="applicationSummary" hidden></div>
+<!-- The declaration opens from its link (owner, 2026-10-29); the text is kept for
+the version accepted. -->
+<pre id="declarationText" hidden>
+</pre>
+<label hidden><input id="declarationAccepted" type="checkbox"> CDC declaration</label>
+<label class="terms"><input id="finalAccepted" type="checkbox" disabled> I accept <a href="/kyc/terms/cdc/86" target="_blank" rel="noopener">CDC's declaration</a></label><p id="finalNote" class="muted"></p>
+<button id="submitProfile">Submit my application</button>
+<div id="reviewStatus" class="status-panel" hidden></div>
+<button id="submitCorrection" hidden>Submit requested corrections</button>
+</div>
+<div class="step" data-step="sent">
+<h2>Application sent</h2>
+<p>Thank you. Your application is being submitted to CDC. CDC usually reviews it within half a working day and will contact you by email or SMS. You can close this page.</p>
+<p id="sentStatus" class="muted"></p>
+<div id="cdcStatus" class="status-panel" hidden></div>
+</div>
+<!-- Already with CDC, waiting on CDC or the broker (owner, 2026-11-12: "what screen do
+we show to someone who is waiting"). -->
+<div class="step" data-step="status">
+<h2 id="statusTitle">Your application is with CDC</h2>
+<p id="statusLead">Nothing more is needed from you right now. pyPSX checks with CDC every 30 minutes on weekdays, and CDC or your broker will contact you by email or SMS. You can close this page.</p>
+<div id="waitingStatus" class="status-panel" hidden></div>
+</div>
+<div class="step" data-step="broker">
+<h2>Broker connection</h2>
+<p>Your investment profile answers from the form are sent to CDC for the broker's account. Your broker's terms were accepted at sign-up.</p>
+<button id="loadRisk">Load the broker's questions</button>
+<div id="riskQuestions" hidden>
+</div>
+<button id="linkBroker">Connect to the broker</button>
+</div>
+<div id="stepNav"><button type="button" id="stepBack">Back</button><button type="button" id="stepNext">Next</button></div>
+<p id="progress" role="status">
+</p>
+<!-- Covered by the sign-up tick (owner, 2026-10-27); kept hidden because older
+script paths still reference these ids. -->
+<div hidden><button type="button" id="loadAgreement"></button><pre id="agreementText"></pre><input id="agreement" type="checkbox"><button type="button" id="loadMobileDeclaration"></button><pre id="mobileDeclaration"></pre><input id="mobileAcceptance" type="checkbox"><button id="loadBroker"></button><pre id="brokerText"></pre><input id="termsAccepted" type="checkbox"><input id="shareAccepted" type="checkbox"><input id="docsAccepted" type="checkbox"></div>
+</section>
+<p id="deviceNote" class="muted"><a href="#" id="forgetDevice">Sign out</a></p>
+</section>
+<section id="reviewReturn" hidden><button id="finishReview">Save and return to your app</button></section>
+<!-- The partner's registered return address from the handoff (owner D8, 2026-11-29): the way back to its app at any step. -->
+<section id="appReturn" hidden><button type="button" id="backToApp" class="secondary">Return to your app</button></section>
+<div id="wait" role="status" aria-live="polite" hidden><div class="ring"></div><h2 id="waitTitle">Working with CDC</h2><p id="waitLine"></p><div id="waitBar"><i></i></div><p id="waitNote">Keep this page open.</p></div>
+</main>
+<script src="{{REGISTRATION_JS}}"></script>
+<script src="{{JS}}"></script>
+</html>

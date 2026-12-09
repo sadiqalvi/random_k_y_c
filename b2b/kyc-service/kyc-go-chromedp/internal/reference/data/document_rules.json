@@ -1,0 +1,286 @@
+{
+  "_blind_spots": {
+    "narrow_occupation_coverage": {
+      "fund_provider": [
+        "P015"
+      ]
+    },
+    "rendered_in_every_state_required_in_none": [
+      "mailing_address_proof",
+      "other1",
+      "other2",
+      "other3",
+      "other4",
+      "other5",
+      "permanent_address_proof"
+    ],
+    "single_valued_axes": [
+      "mobile_owner"
+    ]
+  },
+  "_schema": 1,
+  "_source": "document_matrix_2026-08-29.json",
+  "key_fields": [
+    "account_type",
+    "occupation",
+    "other_source",
+    "zakat",
+    "fatca",
+    "screening",
+    "mobile_owner"
+  ],
+  "rules": {
+    "[\"ASN\", \"\", \"\", \"\", false, true, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"\", \"\", \"\", true, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "fatca_w9",
+      "signature"
+    ],
+    "[\"ASN\", \"\", \"\", \"5\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"\", \"\", \"6\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature",
+      "zakat_cz50"
+    ],
+    "[\"ASN\", \"\", \"\", \"7\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature",
+      "zakat_declaration"
+    ],
+    "[\"ASN\", \"\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P001\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P002\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P003\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P005\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P006\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P007\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P012\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P013\", \"\", \"7\", true, true, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "fatca_w9",
+      "signature",
+      "zakat_declaration"
+    ],
+    "[\"ASN\", \"P013\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P014\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P015\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"ASN\", \"P019\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"NOR\", \"\", \"\", \"\", false, true, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"NOR\", \"\", \"\", \"\", true, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "fatca_w9",
+      "signature"
+    ],
+    "[\"NOR\", \"\", \"\", \"5\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"NOR\", \"\", \"\", \"6\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature",
+      "zakat_cz50"
+    ],
+    "[\"NOR\", \"\", \"\", \"7\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature",
+      "zakat_declaration"
+    ],
+    "[\"NOR\", \"\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"NOR\", \"P001\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P002\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P003\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P005\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P006\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P007\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P012\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P013\", \"\", \"7\", true, true, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "fatca_w9",
+      "retirement_proof",
+      "signature",
+      "zakat_declaration"
+    ],
+    "[\"NOR\", \"P013\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "retirement_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P014\", \"\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P014\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P015\", \"\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "signature"
+    ],
+    "[\"NOR\", \"P015\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ],
+    "[\"NOR\", \"P019\", \"NA\", \"\", false, false, \"Business\"]": [
+      "business_pmd_letter",
+      "cnic_back",
+      "cnic_front",
+      "profession_income_proof",
+      "signature"
+    ]
+  }
+}

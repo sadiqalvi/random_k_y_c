@@ -1,0 +1,43 @@
+{
+  "what": "CDC's page 62 request view and home for application 8b5c97b6, as live CDC drew them on 2026-11-30 at 14:34 PKT. Masked: no CNIC, name, email, phone, IBAN or run of 4 or more digits.",
+  "how": "Read only. Harvested from the production worker's own 30-minute status read (status_scan, recordBrokerRequest: sign-in, home, then page 62 by the application row's link; nothing typed or pressed) in its log, and the two status words stored on the application (read with default_transaction_read_only=on). No new CDC contact was made for this capture (owner approval Q8, 2026-11-30).",
+  "application": "8b5c97b6",
+  "home": {
+    "read_at": "2026-11-30T12:13:17+05:00",
+    "account_type": "ASN",
+    "applications": [
+      {"broker": "ALPHA CAPITAL (PRIVATE) LIMITED", "status": "Approval Pending at Intermediary", "submitted": true},
+      {"broker": "ALPHA CAPITAL (PRIVATE) LIMITED", "status": "Approval Pending at Intermediary", "submitted": true}
+    ],
+    "profile_drafts": ["Discrepant"],
+    "discrepancy_flag": true,
+    "discrepancies": 1,
+    "discrepancy_sections": ["Personal Information"],
+    "links": ["50", "52", "54", "55", "67"]
+  },
+  "page62": {
+    "read_at": "2026-11-30T14:34:17+05:00",
+    "path": "/cdc/cgp/r/centralized-gateway-portal/cgp-asset-class",
+    "reached_from": "the application row's reference link",
+    "buttons": [
+      {"id": "t_Button_navControl", "shown": true},
+      {"id": "L<digits>", "shown": true},
+      {"id": "CancelBtn", "label": "Cancel", "shown": true},
+      {"id": "Button1S", "label": "Submit Update Request", "request": "Submit_Update", "shown": false}
+    ],
+    "requests_in_page": ["STATIC_ASSIGNMENT", "Submit_Update"]
+  },
+  "stored": {
+    "cdc_status": "Approval Pending at Intermediary",
+    "broker_request_status": "Approval Pending at Intermediary",
+    "broker_request_remarks": false,
+    "cdc_remarks": false,
+    "ledger_status": "SUBMITTED",
+    "onboarding_mode": "sealed"
+  },
+  "findings": [
+    "The journey's needs_correction (cdc_truth profile_status TBR) comes from home's discrepancy flag on a Discrepant profile draft, not from a TBR status: both broker application rows say Approval Pending at Intermediary.",
+    "While the request is pending, page 62 carries Submit_Update but draws its button hidden; only Cancel shows. Fake-CDC draws Submit Update Request shown on its request view.",
+    "A page 62 in TBR (status TBR with reject remarks) has still never been read live: Submit_Update stays protected (E5)."
+  ]
+}

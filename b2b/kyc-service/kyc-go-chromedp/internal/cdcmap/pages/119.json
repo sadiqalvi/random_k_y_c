@@ -1,0 +1,13 @@
+{
+  "id": "119",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/upload-other4",
+  "fields": {
+    "P119_FILE_NAME": {
+      "name": "P119_FILE_NAME",
+      "kind": "input"
+    }
+  },
+  "actions": {},
+  "dynamic_url": true,
+  "dynamic_actions": true
+}

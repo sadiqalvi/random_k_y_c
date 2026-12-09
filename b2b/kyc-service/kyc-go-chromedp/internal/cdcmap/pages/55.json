@@ -1,0 +1,678 @@
+{
+  "id": "55",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/risk-profiling",
+  "fields": {
+    "P55_ACCOUNT_OPEN_REFUSED": {
+      "name": "P55_ACCOUNT_OPEN_REFUSED",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_ACCOUNT_OPEN_REFUSED",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_ACCOUNT_OPEN_REFUSED_0": {
+      "name": "P55_ACCOUNT_OPEN_REFUSED_0",
+      "kind": "state"
+    },
+    "P55_ACCOUNT_OPEN_REFUSED_1": {
+      "name": "P55_ACCOUNT_OPEN_REFUSED_1",
+      "kind": "state"
+    },
+    "P55_ACCOUNT_OPEN_REFUSED_HIDDENVALUE": {
+      "name": "P55_ACCOUNT_OPEN_REFUSED_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_ACCOUNT_OPEN_REFUSED_REASON": {
+      "name": "P55_ACCOUNT_OPEN_REFUSED_REASON",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:55.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P55_COUNTRY_NATIONALITY2": {
+      "name": "P55_COUNTRY_NATIONALITY2",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_source": "P55_COUNTRY_NATIONALITY2",
+          "options_digest": "234b36364c6bd135365c159d6d503343a4914f4189be917f50065e43095dbd69"
+        },
+        "NOR:55.2": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_digest": "234b36364c6bd135365c159d6d503343a4914f4189be917f50065e43095dbd69"
+        }
+      }
+    },
+    "P55_CURRENT_STEP": {
+      "name": "P55_CURRENT_STEP",
+      "kind": "input",
+      "variants": {
+        "NOR:55.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:55.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P55_DEAL_PRECIOUS_ITEMS": {
+      "name": "P55_DEAL_PRECIOUS_ITEMS",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_DEAL_PRECIOUS_ITEMS",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_DEAL_PRECIOUS_ITEMS_0": {
+      "name": "P55_DEAL_PRECIOUS_ITEMS_0",
+      "kind": "state"
+    },
+    "P55_DEAL_PRECIOUS_ITEMS_1": {
+      "name": "P55_DEAL_PRECIOUS_ITEMS_1",
+      "kind": "state"
+    },
+    "P55_DEAL_PRECIOUS_ITEMS_HIDDENVALUE": {
+      "name": "P55_DEAL_PRECIOUS_ITEMS_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_DEAL_PRECIOUS_ITEMS_REASON": {
+      "name": "P55_DEAL_PRECIOUS_ITEMS_REASON",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:55.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P55_DUAL_NATIONAL": {
+      "name": "P55_DUAL_NATIONAL",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_DUAL_NATIONAL",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_DUAL_NATIONAL_0": {
+      "name": "P55_DUAL_NATIONAL_0",
+      "kind": "state"
+    },
+    "P55_DUAL_NATIONAL_1": {
+      "name": "P55_DUAL_NATIONAL_1",
+      "kind": "state"
+    },
+    "P55_DUAL_NATIONAL_HIDDENVALUE": {
+      "name": "P55_DUAL_NATIONAL_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_LINK_OFFSHORE_TAX_COUNTRIES": {
+      "name": "P55_LINK_OFFSHORE_TAX_COUNTRIES",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_LINK_OFFSHORE_TAX_COUNTRIES",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_LINK_OFFSHORE_TAX_COUNTRIES_0": {
+      "name": "P55_LINK_OFFSHORE_TAX_COUNTRIES_0",
+      "kind": "state"
+    },
+    "P55_LINK_OFFSHORE_TAX_COUNTRIES_1": {
+      "name": "P55_LINK_OFFSHORE_TAX_COUNTRIES_1",
+      "kind": "state"
+    },
+    "P55_LINK_OFFSHORE_TAX_COUNTRIES_HIDDENVALUE": {
+      "name": "P55_LINK_OFFSHORE_TAX_COUNTRIES_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_LINK_OFFSHORE_TAX_REASON": {
+      "name": "P55_LINK_OFFSHORE_TAX_REASON",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:55.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P55_PEP": {
+      "name": "P55_PEP",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_PEP",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.2": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_PEP_0": {
+      "name": "P55_PEP_0",
+      "kind": "state"
+    },
+    "P55_PEP_1": {
+      "name": "P55_PEP_1",
+      "kind": "state"
+    },
+    "P55_PEP_HIDDENVALUE": {
+      "name": "P55_PEP_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_PEP_YES_REASON": {
+      "name": "P55_PEP_YES_REASON",
+      "kind": "input",
+      "variants": {
+        "55.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:55.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P55_TAX_RESIDENCE_COUNTRY": {
+      "name": "P55_TAX_RESIDENCE_COUNTRY",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_TAX_RESIDENCE_COUNTRY",
+          "options_digest": "ddb7399b0dafbdbc5d630427bfe71a63b888ac02eaffbe26fffe0a95700d1b66"
+        },
+        "NOR:55.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ddb7399b0dafbdbc5d630427bfe71a63b888ac02eaffbe26fffe0a95700d1b66"
+        }
+      }
+    },
+    "P55_TIN": {
+      "name": "P55_TIN",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:55.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P55_USA_ADDRESS": {
+      "name": "P55_USA_ADDRESS",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_USA_ADDRESS",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_USA_ADDRESS_0": {
+      "name": "P55_USA_ADDRESS_0",
+      "kind": "state"
+    },
+    "P55_USA_ADDRESS_1": {
+      "name": "P55_USA_ADDRESS_1",
+      "kind": "state"
+    },
+    "P55_USA_ADDRESS_HIDDENVALUE": {
+      "name": "P55_USA_ADDRESS_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_USA_BIRTH": {
+      "name": "P55_USA_BIRTH",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_USA_BIRTH",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_USA_BIRTH_0": {
+      "name": "P55_USA_BIRTH_0",
+      "kind": "state"
+    },
+    "P55_USA_BIRTH_1": {
+      "name": "P55_USA_BIRTH_1",
+      "kind": "state"
+    },
+    "P55_USA_BIRTH_HIDDENVALUE": {
+      "name": "P55_USA_BIRTH_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_USA_MAIL_ADDRESS": {
+      "name": "P55_USA_MAIL_ADDRESS",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_USA_MAIL_ADDRESS",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_USA_MAIL_ADDRESS_0": {
+      "name": "P55_USA_MAIL_ADDRESS_0",
+      "kind": "state"
+    },
+    "P55_USA_MAIL_ADDRESS_1": {
+      "name": "P55_USA_MAIL_ADDRESS_1",
+      "kind": "state"
+    },
+    "P55_USA_MAIL_ADDRESS_HIDDENVALUE": {
+      "name": "P55_USA_MAIL_ADDRESS_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_USA_PASSPORT_NUMBER": {
+      "name": "P55_USA_PASSPORT_NUMBER",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:55.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P55_USA_PERSON": {
+      "name": "P55_USA_PERSON",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_USA_PERSON",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_USA_PERSON_0": {
+      "name": "P55_USA_PERSON_0",
+      "kind": "state"
+    },
+    "P55_USA_PERSON_1": {
+      "name": "P55_USA_PERSON_1",
+      "kind": "state"
+    },
+    "P55_USA_PERSON_HIDDENVALUE": {
+      "name": "P55_USA_PERSON_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_USA_TELEPHONE_NUMBER": {
+      "name": "P55_USA_TELEPHONE_NUMBER",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P55_USA_TELEPHONE_NUMBER",
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        },
+        "NOR:55.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861"
+        }
+      }
+    },
+    "P55_USA_TELEPHONE_NUMBER_0": {
+      "name": "P55_USA_TELEPHONE_NUMBER_0",
+      "kind": "state"
+    },
+    "P55_USA_TELEPHONE_NUMBER_1": {
+      "name": "P55_USA_TELEPHONE_NUMBER_1",
+      "kind": "state"
+    },
+    "P55_USA_TELEPHONE_NUMBER_HIDDENVALUE": {
+      "name": "P55_USA_TELEPHONE_NUMBER_HIDDENVALUE",
+      "kind": "state"
+    },
+    "P55_USA_TIN": {
+      "name": "P55_USA_TIN",
+      "kind": "input",
+      "variants": {
+        "55.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:55.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    }
+  },
+  "actions": {
+    "Next_FATCA": {
+      "request": "Next_FATCA",
+      "alternatives": [
+        "Proceed_mobile_FATCA"
+      ],
+      "redirect": true
+    },
+    "Proceed_mobile": {
+      "request": "Proceed_mobile",
+      "redirect": true
+    },
+    "Save_as_Draft_fatca": {
+      "request": "Save_as_Draft_fatca",
+      "redirect": true
+    },
+    "Save_as_Draft_sdd": {
+      "request": "Save_as_Draft_sdd",
+      "redirect": true
+    }
+  },
+  "conditions": [
+    {
+      "controller": "P55_USA_ADDRESS",
+      "choice": "Y",
+      "reveals": [
+        "P55_TAX_RESIDENCE_COUNTRY",
+        "P55_TIN",
+        "P55_USA_ADDRESS",
+        "P55_USA_BIRTH",
+        "P55_USA_MAIL_ADDRESS",
+        "P55_USA_PERSON",
+        "P55_USA_TELEPHONE_NUMBER"
+      ]
+    },
+    {
+      "controller": "P55_USA_BIRTH",
+      "choice": "Y",
+      "reveals": [
+        "P55_TAX_RESIDENCE_COUNTRY",
+        "P55_TIN",
+        "P55_USA_ADDRESS",
+        "P55_USA_BIRTH",
+        "P55_USA_MAIL_ADDRESS",
+        "P55_USA_PERSON",
+        "P55_USA_TELEPHONE_NUMBER"
+      ]
+    },
+    {
+      "controller": "P55_USA_MAIL_ADDRESS",
+      "choice": "Y",
+      "reveals": [
+        "P55_TAX_RESIDENCE_COUNTRY",
+        "P55_TIN",
+        "P55_USA_ADDRESS",
+        "P55_USA_BIRTH",
+        "P55_USA_MAIL_ADDRESS",
+        "P55_USA_PERSON",
+        "P55_USA_TELEPHONE_NUMBER"
+      ]
+    },
+    {
+      "controller": "P55_USA_PERSON",
+      "choice": "Y",
+      "reveals": [
+        "P55_USA_ADDRESS",
+        "P55_USA_BIRTH",
+        "P55_USA_MAIL_ADDRESS",
+        "P55_USA_PASSPORT_NUMBER",
+        "P55_USA_PERSON",
+        "P55_USA_TELEPHONE_NUMBER",
+        "P55_USA_TIN"
+      ]
+    },
+    {
+      "controller": "P55_USA_TELEPHONE_NUMBER",
+      "choice": "Y",
+      "reveals": [
+        "P55_TAX_RESIDENCE_COUNTRY",
+        "P55_TIN",
+        "P55_USA_ADDRESS",
+        "P55_USA_BIRTH",
+        "P55_USA_MAIL_ADDRESS",
+        "P55_USA_PERSON",
+        "P55_USA_TELEPHONE_NUMBER"
+      ]
+    },
+    {
+      "controller": "CDC_READ_ONLY_VIEW",
+      "choice": "submitted",
+      "reveals": [
+        "P55_USA_ADDRESS_0",
+        "P55_USA_ADDRESS_1",
+        "P55_USA_ADDRESS_HIDDENVALUE",
+        "P55_USA_BIRTH_0",
+        "P55_USA_BIRTH_1",
+        "P55_USA_BIRTH_HIDDENVALUE",
+        "P55_USA_MAIL_ADDRESS_0",
+        "P55_USA_MAIL_ADDRESS_1",
+        "P55_USA_MAIL_ADDRESS_HIDDENVALUE",
+        "P55_USA_PERSON_0",
+        "P55_USA_PERSON_1",
+        "P55_USA_PERSON_HIDDENVALUE",
+        "P55_USA_TELEPHONE_NUMBER_0",
+        "P55_USA_TELEPHONE_NUMBER_1",
+        "P55_USA_TELEPHONE_NUMBER_HIDDENVALUE",
+        "P55_ACCOUNT_OPEN_REFUSED_0",
+        "P55_ACCOUNT_OPEN_REFUSED_1",
+        "P55_ACCOUNT_OPEN_REFUSED_HIDDENVALUE",
+        "P55_DEAL_PRECIOUS_ITEMS_0",
+        "P55_DEAL_PRECIOUS_ITEMS_1",
+        "P55_DEAL_PRECIOUS_ITEMS_HIDDENVALUE",
+        "P55_DUAL_NATIONAL_0",
+        "P55_DUAL_NATIONAL_1",
+        "P55_DUAL_NATIONAL_HIDDENVALUE",
+        "P55_LINK_OFFSHORE_TAX_COUNTRIES_0",
+        "P55_LINK_OFFSHORE_TAX_COUNTRIES_1",
+        "P55_LINK_OFFSHORE_TAX_COUNTRIES_HIDDENVALUE",
+        "P55_PEP_0",
+        "P55_PEP_1",
+        "P55_PEP_HIDDENVALUE"
+      ],
+      "readonly": [
+        "P55_USA_ADDRESS_0",
+        "P55_USA_ADDRESS_1",
+        "P55_USA_ADDRESS_HIDDENVALUE",
+        "P55_USA_BIRTH_0",
+        "P55_USA_BIRTH_1",
+        "P55_USA_BIRTH_HIDDENVALUE",
+        "P55_USA_MAIL_ADDRESS_0",
+        "P55_USA_MAIL_ADDRESS_1",
+        "P55_USA_MAIL_ADDRESS_HIDDENVALUE",
+        "P55_USA_PERSON_0",
+        "P55_USA_PERSON_1",
+        "P55_USA_PERSON_HIDDENVALUE",
+        "P55_USA_TELEPHONE_NUMBER_0",
+        "P55_USA_TELEPHONE_NUMBER_1",
+        "P55_USA_TELEPHONE_NUMBER_HIDDENVALUE",
+        "P55_ACCOUNT_OPEN_REFUSED_0",
+        "P55_ACCOUNT_OPEN_REFUSED_1",
+        "P55_ACCOUNT_OPEN_REFUSED_HIDDENVALUE",
+        "P55_DEAL_PRECIOUS_ITEMS_0",
+        "P55_DEAL_PRECIOUS_ITEMS_1",
+        "P55_DEAL_PRECIOUS_ITEMS_HIDDENVALUE",
+        "P55_DUAL_NATIONAL_0",
+        "P55_DUAL_NATIONAL_1",
+        "P55_DUAL_NATIONAL_HIDDENVALUE",
+        "P55_LINK_OFFSHORE_TAX_COUNTRIES_0",
+        "P55_LINK_OFFSHORE_TAX_COUNTRIES_1",
+        "P55_LINK_OFFSHORE_TAX_COUNTRIES_HIDDENVALUE",
+        "P55_PEP_0",
+        "P55_PEP_1",
+        "P55_PEP_HIDDENVALUE"
+      ]
+    }
+  ]
+}

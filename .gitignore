@@ -1,0 +1,54 @@
+# Repo-wide ignores. Each product folder also has its own .gitignore.
+
+# Secrets: real values belong in docs/SECRETS.md and the VM env files, never in a .env in git.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Dependencies and build output
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+.output/
+/bin/
+
+# Network captures and big binaries (keep evidence out of git; see docs/engineering/sop.md §3)
+*.pcap
+*.pcapng
+*.saz
+*.saz.zip
+*.apk
+*.msi
+*.dump
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# tools/dev/setup.sh
+.venvs/
+
+# A local copy of a vendor key (the value lives in docs/SECRETS.md §5.11). Never commit.
+lemonsqueezybrokerapikey.txt
+# A local copy of the Singapore VM's SSH key (the key lives in docs/SECRETS.md §3.2). Never commit.
+singaporevmkey.txt
+
+# Local scratch directory
+scratch/
+
+# Machine-local output that stays out of git (the weekly search report: tools/growth/search_report.py)
+.local/

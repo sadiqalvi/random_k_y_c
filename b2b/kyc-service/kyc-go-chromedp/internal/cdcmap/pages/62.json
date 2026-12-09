@@ -1,0 +1,1144 @@
+{
+  "id": "62",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/cgp-asset-class",
+  "fields": {
+    "P62_ACCEPTANCE": {
+      "name": "P62_ACCEPTANCE",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P62_ACCEPTANCE",
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        },
+        "NOR:62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        }
+      }
+    },
+    "P62_ACCEPTANCE2_1": {
+      "name": "P62_ACCEPTANCE2_1",
+      "kind": "state"
+    },
+    "P62_ACCEPTANCE_HIDDENVALUE": {
+      "name": "P62_ACCEPTANCE_HIDDENVALUE",
+      "kind": "state",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_ACCEPTANCE_IPS": {
+      "name": "P62_ACCEPTANCE_IPS",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        }
+      }
+    },
+    "P62_ACCEPTANCE_IPS_HIDDENVALUE": {
+      "name": "P62_ACCEPTANCE_IPS_HIDDENVALUE",
+      "kind": "state",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_ACCOUNT_NUMBER": {
+      "name": "P62_ACCOUNT_NUMBER",
+      "kind": "state"
+    },
+    "P62_ACCOUNT_TYPE": {
+      "name": "P62_ACCOUNT_TYPE",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_AGE_BRACKET": {
+      "name": "P62_AGE_BRACKET",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "3cc19e370a6671b60f17396fd032ed6593aa1547f8af80d6ab8d949018911b5e"
+        }
+      }
+    },
+    "P62_ASSET_CLASS": {
+      "name": "P62_ASSET_CLASS",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P62_ASSET_CLASS",
+          "options_digest": "9307d17edc4bca6de5e00abddea8691c7bdd88022fb15755e14b8076a0aacc3c"
+        },
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "9307d17edc4bca6de5e00abddea8691c7bdd88022fb15755e14b8076a0aacc3c"
+        }
+      }
+    },
+    "P62_ASSET_ELEMENTID": {
+      "name": "P62_ASSET_ELEMENTID",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_BOTH_SAHULAT_TXT": {
+      "name": "P62_BOTH_SAHULAT_TXT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_BROKER_CLASSIFICATION": {
+      "name": "P62_BROKER_CLASSIFICATION",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_CDS_ACCOUNT_TYPE": {
+      "name": "P62_CDS_ACCOUNT_TYPE",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_CDS_NORMAL_CGP_SAHULAT": {
+      "name": "P62_CDS_NORMAL_CGP_SAHULAT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_CDS_NORMAL_CGP_SAHULAT_BROKERFLOW": {
+      "name": "P62_CDS_NORMAL_CGP_SAHULAT_BROKERFLOW",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_CDS_SAHULAT_CGP_NORMAL": {
+      "name": "P62_CDS_SAHULAT_CGP_NORMAL",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_CLIENT_CODE": {
+      "name": "P62_CLIENT_CODE",
+      "kind": "state"
+    },
+    "P62_CODE": {
+      "name": "P62_CODE",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_CONSENT": {
+      "name": "P62_CONSENT",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P62_CONSENT",
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        },
+        "NOR:62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        }
+      }
+    },
+    "P62_CONSENT2": {
+      "name": "P62_CONSENT2",
+      "kind": "state"
+    },
+    "P62_CONSENT_HIDDENVALUE": {
+      "name": "P62_CONSENT_HIDDENVALUE",
+      "kind": "state",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_CONTACT_PERSON": {
+      "name": "P62_CONTACT_PERSON",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_source": "P62_CONTACT_PERSON",
+          "options_digest": "545e117c4d497c078f68711031650307309474ce5908d92a3c0ce6a87a00c9d1"
+        },
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_digest": "545e117c4d497c078f68711031650307309474ce5908d92a3c0ce6a87a00c9d1"
+        }
+      }
+    },
+    "P62_CONTACT_PERSON2": {
+      "name": "P62_CONTACT_PERSON2",
+      "kind": "state"
+    },
+    "P62_DISABLE": {
+      "name": "P62_DISABLE",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_DISABLED": {
+      "name": "P62_DISABLED",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_DOC1_VER_ENHCMT3": {
+      "name": "P62_DOC1_VER_ENHCMT3",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_DOC2_VER_ENHCMT3": {
+      "name": "P62_DOC2_VER_ENHCMT3",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_DOC3_VER_ENHCMT3": {
+      "name": "P62_DOC3_VER_ENHCMT3",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_DOC4_VER_ENHCMT3": {
+      "name": "P62_DOC4_VER_ENHCMT3",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_DOCS_UPLOADED": {
+      "name": "P62_DOCS_UPLOADED",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_DOC_COUNT_ENHANCEMENT3": {
+      "name": "P62_DOC_COUNT_ENHANCEMENT3",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_EXPERIENCE_MATTERS_INVESTMENT": {
+      "name": "P62_EXPERIENCE_MATTERS_INVESTMENT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "51247bbaa5b4e54f213e8c8d62896eb320bf4bafb4c503e7c09d7302db3ceb61"
+        }
+      }
+    },
+    "P62_INTDOC": {
+      "name": "P62_INTDOC",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P62_INTDOC",
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        },
+        "NOR:62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        }
+      }
+    },
+    "P62_INTDOC_1": {
+      "name": "P62_INTDOC_1",
+      "kind": "state"
+    },
+    "P62_INTDOC_1_1": {
+      "name": "P62_INTDOC_1_1",
+      "kind": "state"
+    },
+    "P62_INTDOC_HIDDENVALUE": {
+      "name": "P62_INTDOC_HIDDENVALUE",
+      "kind": "state",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_INTERMEDIARY_CATEGORY": {
+      "name": "P62_INTERMEDIARY_CATEGORY",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "radio",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "d75c9147fc0b8d867d53d18472bdea704c57b4ccd59d75995f2f91d90a8b55df"
+        }
+      }
+    },
+    "P62_INTERMEDIARY_CATEGORY_STP": {
+      "name": "P62_INTERMEDIARY_CATEGORY_STP",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "radio",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P62_INTERMEDIARY_CATEGORY_STP",
+          "options_digest": "fa76f377f2c7571d722b80ca936c3d90bc756391937fd858f9c47bf857ef97b9"
+        }
+      }
+    },
+    "P62_INTERMEDIARY_NAME": {
+      "name": "P62_INTERMEDIARY_NAME",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "b796fae1a15ac92bcb284528f595b732ac5829ea3f02ea78e5a1b1eefcfd1caa"
+        }
+      }
+    },
+    "P62_INVESTMENT_AMOUNT": {
+      "name": "P62_INVESTMENT_AMOUNT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "f020916999eb4ee9380318d25e806f09e95c6095eeff587e59c63c0e0724cf40"
+        }
+      }
+    },
+    "P62_INV_ACCOUNT": {
+      "name": "P62_INV_ACCOUNT",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_source": "P62_INV_ACCOUNT",
+          "options_digest": "d97417c1a7315acd6ba79e44e3472ff4fd362798e5d2ebb8997e15b5b00bb7b8"
+        },
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_digest": "d97417c1a7315acd6ba79e44e3472ff4fd362798e5d2ebb8997e15b5b00bb7b8"
+        }
+      }
+    },
+    "P62_IS_EDIT": {
+      "name": "P62_IS_EDIT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_IS_JOINT": {
+      "name": "P62_IS_JOINT",
+      "kind": "state"
+    },
+    "P62_IS_NEW": {
+      "name": "P62_IS_NEW",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_JH1_CONSENT": {
+      "name": "P62_JH1_CONSENT",
+      "kind": "state"
+    },
+    "P62_JH1_UIN": {
+      "name": "P62_JH1_UIN",
+      "kind": "state"
+    },
+    "P62_JH2_CONSENT": {
+      "name": "P62_JH2_CONSENT",
+      "kind": "state"
+    },
+    "P62_JH2_UIN": {
+      "name": "P62_JH2_UIN",
+      "kind": "state"
+    },
+    "P62_JH3_CONSENT": {
+      "name": "P62_JH3_CONSENT",
+      "kind": "state"
+    },
+    "P62_JH3_UIN": {
+      "name": "P62_JH3_UIN",
+      "kind": "state"
+    },
+    "P62_JH_1": {
+      "name": "P62_JH_1",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_JH_2": {
+      "name": "P62_JH_2",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_JH_3": {
+      "name": "P62_JH_3",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_JOINT_ACC": {
+      "name": "P62_JOINT_ACC",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_source": "P62_JOINT_ACC",
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        },
+        "NOR:62.1": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        }
+      }
+    },
+    "P62_JOINT_ACC_HIDDENVALUE": {
+      "name": "P62_JOINT_ACC_HIDDENVALUE",
+      "kind": "state",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_MONTHLY_INCOME_PROPORTION": {
+      "name": "P62_MONTHLY_INCOME_PROPORTION",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "3cc19e370a6671b60f17396fd032ed6593aa1547f8af80d6ab8d949018911b5e"
+        }
+      }
+    },
+    "P62_NAME": {
+      "name": "P62_NAME",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NAMEE_VALUE": {
+      "name": "P62_NAMEE_VALUE",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NEW_1": {
+      "name": "P62_NEW_1",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NEW_2": {
+      "name": "P62_NEW_2",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NEXT_PROCESS_1": {
+      "name": "P62_NEXT_PROCESS_1",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NEXT_PROCESS_2": {
+      "name": "P62_NEXT_PROCESS_2",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NEXT_PROCESS_3": {
+      "name": "P62_NEXT_PROCESS_3",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NEXT_PROCESS_4": {
+      "name": "P62_NEXT_PROCESS_4",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NEXT_PROCESS_5": {
+      "name": "P62_NEXT_PROCESS_5",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NOR_MF": {
+      "name": "P62_NOR_MF",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_NO_OF_ACCOUNT": {
+      "name": "P62_NO_OF_ACCOUNT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "a40e1be81d29ae164ca2e5e6e3af5ad388f72167a7b16811460c33b983708a7c"
+        }
+      }
+    },
+    "P62_NO_OF_TRADE": {
+      "name": "P62_NO_OF_TRADE",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "a40e1be81d29ae164ca2e5e6e3af5ad388f72167a7b16811460c33b983708a7c"
+        }
+      }
+    },
+    "P62_OPERATION_OF_ACCOUNT": {
+      "name": "P62_OPERATION_OF_ACCOUNT",
+      "kind": "state"
+    },
+    "P62_OPERATION_OF_ACCOUNT_OTHER": {
+      "name": "P62_OPERATION_OF_ACCOUNT_OTHER",
+      "kind": "state"
+    },
+    "P62_OPERATION_OF_TRADE": {
+      "name": "P62_OPERATION_OF_TRADE",
+      "kind": "state"
+    },
+    "P62_OPERATION_OF_TRADE_OTHER": {
+      "name": "P62_OPERATION_OF_TRADE_OTHER",
+      "kind": "state"
+    },
+    "P62_PRIMARY_OBJECTIVE_INVESTMENT": {
+      "name": "P62_PRIMARY_OBJECTIVE_INVESTMENT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "afedcbd3863d1f69b649203402edbeb0f5649ea7d8ece487f747444a0a322ab2"
+        }
+      }
+    },
+    "P62_PROFILE": {
+      "name": "P62_PROFILE",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P62_PROFILE",
+          "options_digest": "d3856f2097d6236982f8a6f12551aef888368da9b27cf16a2c7ed2be7e0ead4e"
+        },
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "d3856f2097d6236982f8a6f12551aef888368da9b27cf16a2c7ed2be7e0ead4e"
+        }
+      }
+    },
+    "P62_PROFILE2": {
+      "name": "P62_PROFILE2",
+      "kind": "state"
+    },
+    "P62_PROFILE_INITIAL_SUBMIT": {
+      "name": "P62_PROFILE_INITIAL_SUBMIT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_PROFILE_STATUS": {
+      "name": "P62_PROFILE_STATUS",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_PROFIT_SHARING_NARRATION_EXISTS": {
+      "name": "P62_PROFIT_SHARING_NARRATION_EXISTS",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_RECORD_CREATION_DATE": {
+      "name": "P62_RECORD_CREATION_DATE",
+      "kind": "state"
+    },
+    "P62_REJECT_REMARKS": {
+      "name": "P62_REJECT_REMARKS",
+      "kind": "state"
+    },
+    "P62_RISK_APPETITE": {
+      "name": "P62_RISK_APPETITE",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "6df6a9970970210531e053a5cc1b24d3d82baf1cebd4a35e657f89d7473fc5d1"
+        }
+      }
+    },
+    "P62_STATUS": {
+      "name": "P62_STATUS",
+      "kind": "state"
+    },
+    "P62_STATUS_DATE": {
+      "name": "P62_STATUS_DATE",
+      "kind": "state"
+    },
+    "P62_STOCK_BROKER_LIST": {
+      "name": "P62_STOCK_BROKER_LIST",
+      "kind": "state",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_TIME_HORIZON_INVESTMENT": {
+      "name": "P62_TIME_HORIZON_INVESTMENT",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "51247bbaa5b4e54f213e8c8d62896eb320bf4bafb4c503e7c09d7302db3ceb61"
+        }
+      }
+    },
+    "P62_TRADING": {
+      "name": "P62_TRADING",
+      "kind": "input",
+      "variants": {
+        "62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_source": "P62_TRADING",
+          "options_digest": "d97417c1a7315acd6ba79e44e3472ff4fd362798e5d2ebb8997e15b5b00bb7b8"
+        },
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_digest": "d97417c1a7315acd6ba79e44e3472ff4fd362798e5d2ebb8997e15b5b00bb7b8"
+        }
+      }
+    },
+    "P62_TRANSACTION_ID": {
+      "name": "P62_TRANSACTION_ID",
+      "kind": "state"
+    },
+    "P62_TRANSACTION_ID_2": {
+      "name": "P62_TRANSACTION_ID_2",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_TRANSACTION_YEAR": {
+      "name": "P62_TRANSACTION_YEAR",
+      "kind": "state"
+    },
+    "P62_TRANSACTION_YEAR_2": {
+      "name": "P62_TRANSACTION_YEAR_2",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_UPDATE_CHECK": {
+      "name": "P62_UPDATE_CHECK",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P62_YOUR_INVESTMENT_BASED_ON": {
+      "name": "P62_YOUR_INVESTMENT_BASED_ON",
+      "kind": "input",
+      "variants": {
+        "NOR:62.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_digest": "e5f0d74852591c241ceb65811b192550c26fce8cd2226f77b6a6a34170cbbad4"
+        }
+      }
+    }
+  },
+  "actions": {
+    "Draft": {
+      "request": "Draft",
+      "redirect": true
+    },
+    "Submit": {
+      "request": "Submit",
+      "redirect": true
+    },
+    "Submit_Update": {
+      "request": "Submit_Update",
+      "redirect": true
+    }
+  },
+  "conditions": [
+    {
+      "controller": "CDC_REQUEST_VIEW",
+      "choice": "recorded",
+      "reveals": [
+        "P62_CLIENT_CODE",
+        "P62_TRANSACTION_YEAR",
+        "P62_TRANSACTION_ID",
+        "P62_STATUS",
+        "P62_REJECT_REMARKS",
+        "P62_RECORD_CREATION_DATE",
+        "P62_STATUS_DATE",
+        "P62_PROFILE2",
+        "P62_ACCOUNT_NUMBER",
+        "P62_IS_JOINT",
+        "P62_JH1_UIN",
+        "P62_JH2_UIN",
+        "P62_JH3_UIN",
+        "P62_JH1_CONSENT",
+        "P62_JH2_CONSENT",
+        "P62_JH3_CONSENT",
+        "P62_CONTACT_PERSON2",
+        "P62_OPERATION_OF_ACCOUNT",
+        "P62_OPERATION_OF_TRADE",
+        "P62_OPERATION_OF_ACCOUNT_OTHER",
+        "P62_OPERATION_OF_TRADE_OTHER",
+        "P62_CONSENT2",
+        "P62_ACCEPTANCE2_1",
+        "P62_INTDOC_1",
+        "P62_INTDOC_1_1"
+      ],
+      "readonly": [
+        "P62_CLIENT_CODE",
+        "P62_TRANSACTION_YEAR",
+        "P62_TRANSACTION_ID",
+        "P62_STATUS",
+        "P62_REJECT_REMARKS",
+        "P62_RECORD_CREATION_DATE",
+        "P62_STATUS_DATE",
+        "P62_PROFILE2",
+        "P62_ACCOUNT_NUMBER",
+        "P62_IS_JOINT",
+        "P62_JH1_UIN",
+        "P62_JH2_UIN",
+        "P62_JH3_UIN",
+        "P62_JH1_CONSENT",
+        "P62_JH2_CONSENT",
+        "P62_JH3_CONSENT",
+        "P62_CONTACT_PERSON2",
+        "P62_OPERATION_OF_ACCOUNT",
+        "P62_OPERATION_OF_TRADE",
+        "P62_OPERATION_OF_ACCOUNT_OTHER",
+        "P62_OPERATION_OF_TRADE_OTHER",
+        "P62_CONSENT2",
+        "P62_ACCEPTANCE2_1",
+        "P62_INTDOC_1",
+        "P62_INTDOC_1_1"
+      ]
+    },
+    {
+      "controller": "CDC_REQUEST_VIEW",
+      "choice": "sent",
+      "reveals": [
+        "P62_CLIENT_CODE",
+        "P62_TRANSACTION_YEAR",
+        "P62_TRANSACTION_ID",
+        "P62_STATUS",
+        "P62_REJECT_REMARKS",
+        "P62_RECORD_CREATION_DATE",
+        "P62_STATUS_DATE",
+        "P62_PROFILE2",
+        "P62_ACCOUNT_NUMBER",
+        "P62_IS_JOINT",
+        "P62_JH1_UIN",
+        "P62_JH2_UIN",
+        "P62_JH3_UIN",
+        "P62_JH1_CONSENT",
+        "P62_JH2_CONSENT",
+        "P62_JH3_CONSENT",
+        "P62_CONTACT_PERSON2",
+        "P62_OPERATION_OF_ACCOUNT",
+        "P62_OPERATION_OF_TRADE",
+        "P62_OPERATION_OF_ACCOUNT_OTHER",
+        "P62_OPERATION_OF_TRADE_OTHER",
+        "P62_CONSENT2",
+        "P62_ACCEPTANCE2_1",
+        "P62_INTDOC_1",
+        "P62_INTDOC_1_1"
+      ],
+      "readonly": [
+        "P62_CLIENT_CODE",
+        "P62_TRANSACTION_YEAR",
+        "P62_TRANSACTION_ID",
+        "P62_STATUS",
+        "P62_REJECT_REMARKS",
+        "P62_RECORD_CREATION_DATE",
+        "P62_STATUS_DATE",
+        "P62_PROFILE2",
+        "P62_ACCOUNT_NUMBER",
+        "P62_IS_JOINT",
+        "P62_JH1_UIN",
+        "P62_JH2_UIN",
+        "P62_JH3_UIN",
+        "P62_JH1_CONSENT",
+        "P62_JH2_CONSENT",
+        "P62_JH3_CONSENT",
+        "P62_CONTACT_PERSON2",
+        "P62_OPERATION_OF_ACCOUNT",
+        "P62_OPERATION_OF_TRADE",
+        "P62_OPERATION_OF_ACCOUNT_OTHER",
+        "P62_OPERATION_OF_TRADE_OTHER",
+        "P62_CONSENT2",
+        "P62_ACCEPTANCE2_1",
+        "P62_INTDOC_1",
+        "P62_INTDOC_1_1"
+      ]
+    }
+  ]
+}

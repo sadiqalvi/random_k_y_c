@@ -1,0 +1,18 @@
+{
+  "page": "90",
+  "reviewed": "2026-11-26",
+  "note": "Review dialog, opened from 86. Read-only.",
+  "actions": {
+    "close": {
+      "request": "close",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "proof": {
+        "ASN": {"all_of": [{"name": "back_on_declaration", "mode": "page_opened", "page": "86"}]},
+        "NOR": {"all_of": [{"name": "back_on_declaration", "mode": "page_opened", "page": "86"}]}
+      },
+      "why": "Closing it is its only action and sends no answers (cgp review.go); the dialog it came from is drawn again."
+    }
+  }
+}

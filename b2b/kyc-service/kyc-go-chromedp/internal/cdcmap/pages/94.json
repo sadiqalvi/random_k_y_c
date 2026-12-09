@@ -1,0 +1,36 @@
+{
+  "id": "94",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/cgp-reset-password",
+  "fields": {
+    "P94_EMAIL_OTP": {
+      "name": "P94_EMAIL_OTP",
+      "kind": "input"
+    },
+    "P94_PWD": {
+      "name": "P94_PWD",
+      "kind": "input"
+    },
+    "P94_PWD_2": {
+      "name": "P94_PWD_2",
+      "kind": "input"
+    },
+    "P94_SMS_OTP": {
+      "name": "P94_SMS_OTP",
+      "kind": "input"
+    },
+    "P94_USER": {
+      "name": "P94_USER",
+      "kind": "input"
+    }
+  },
+  "actions": {
+    "GenerateOTP": {
+      "request": "GenerateOTP",
+      "redirect": true
+    },
+    "Submit": {
+      "request": "Submit",
+      "redirect": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "page": "87",
+  "reviewed": "2026-11-26",
+  "off_map": true,
+  "path": "/cdc/cgp/r/centralized-gateway-portal/congratulation",
+  "note": "CDC's congratulation dialog after the declaration (86). Not in the map: no walk reaches it and nothing is pressed on it.",
+  "actions": {
+    "congratulation": {
+      "source": "go",
+      "go_ref": "cgp.DeclarationFlow.Submit (declaration.go: the redirect must name congratulation)",
+      "method": "GET",
+      "account_types": ["ASN", "NOR"],
+      "preconditions": [
+        {"type": "state_eq", "key": "declaration_submitted", "value": true, "note": "opened by CDC's redirect after 86's Submit, never by pyPSX"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "submitted_on_home", "mode": "home_row_status", "page": "87", "expected_statuses": ["pending", "review", "submitted"], "require_transaction_id": true}]},
+        "NOR": {"all_of": [{"name": "submitted_on_home", "mode": "home_row_status", "page": "87", "expected_statuses": ["pending", "review", "submitted"], "require_transaction_id": true}]}
+      },
+      "why": "The dialog alone is not the submission: home must show a row past draft with its reference (cgp home.go ApplicationRow). 10bcfca1 read Approval Pending at Intermediary on 2026-11-23."
+    }
+  }
+}

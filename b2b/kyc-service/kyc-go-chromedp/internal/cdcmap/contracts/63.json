@@ -1,0 +1,20 @@
+{
+  "page": "63",
+  "reviewed": "2026-11-26",
+  "note": "Sign-up 1: CNIC, email and mobile.",
+  "actions": {
+    "Next": {
+      "request": "Next",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "password_step", "mode": "page_opened", "page": "65"}]},
+        "NOR": {"all_of": [{"name": "password_step", "mode": "page_opened", "page": "65"}]}
+      },
+      "next_pages": {"on_proven": ["65"], "on_failure": ["63"]},
+      "why": "cgp signup.go requireSlug(signup-2): any other redirect carries CDC's reason (User Already Exist is the existing-account path, #437). The account type is chosen later; the proof is the same for both."
+    }
+  }
+}

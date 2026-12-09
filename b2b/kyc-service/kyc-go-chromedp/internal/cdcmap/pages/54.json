@@ -1,0 +1,884 @@
+{
+  "id": "54",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/other-details",
+  "fields": {
+    "P54_ACCEPTANCE": {
+      "name": "P54_ACCEPTANCE",
+      "kind": "input"
+    },
+    "P54_BENEFICIAL_OWNERSHIP_OF_FUNDS": {
+      "name": "P54_BENEFICIAL_OWNERSHIP_OF_FUNDS",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_ADDRESS": {
+      "name": "P54_BENEFICIARY_ADDRESS",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_ADDR_CITY": {
+      "name": "P54_BENEFICIARY_ADDR_CITY",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_ADDR_COUNTRY": {
+      "name": "P54_BENEFICIARY_ADDR_COUNTRY",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_NAME": {
+      "name": "P54_BENEFICIARY_NAME",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_NATIONALITY": {
+      "name": "P54_BENEFICIARY_NATIONALITY",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_RELATION": {
+      "name": "P54_BENEFICIARY_RELATION",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_RESIDENT_STATUS": {
+      "name": "P54_BENEFICIARY_RESIDENT_STATUS",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_SOURCE_OF_FUNDS": {
+      "name": "P54_BENEFICIARY_SOURCE_OF_FUNDS",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_UIN": {
+      "name": "P54_BENEFICIARY_UIN",
+      "kind": "input"
+    },
+    "P54_BENEFICIARY_UIN_DOC_TYPE": {
+      "name": "P54_BENEFICIARY_UIN_DOC_TYPE",
+      "kind": "input"
+    },
+    "P54_CURRENT_STEP": {
+      "name": "P54_CURRENT_STEP",
+      "kind": "input",
+      "variants": {
+        "NOR:54.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:54.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:54.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P54_DEPARTMENT": {
+      "name": "P54_DEPARTMENT",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P54_EMPLOYER_ADDRESS": {
+      "name": "P54_EMPLOYER_ADDRESS",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P54_EMPLOYER_CITY": {
+      "name": "P54_EMPLOYER_CITY",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": false,
+          "options_source": "P54_EMPLOYER_CITY",
+          "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7"
+        }
+      }
+    },
+    "P54_EMPLOYER_COUNTRY": {
+      "name": "P54_EMPLOYER_COUNTRY",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": false,
+          "options_source": "P54_EMPLOYER_COUNTRY",
+          "options_digest": "8b27b91f0a448ce2185844192079f3b43c56a8723937811e01bc22f6dd61f45c"
+        }
+      }
+    },
+    "P54_FUND_PROVIDER": {
+      "name": "P54_FUND_PROVIDER",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": false,
+          "options_source": "P54_FUND_PROVIDER",
+          "options_digest": "786e951d9351cbe6c9178a55e095dcae5afbaffe62e494b39d14de06abb7df02"
+        },
+        "NOR:54.1": {
+          "kind": "select",
+          "required": false,
+          "readonly": true,
+          "visible": true,
+          "options_digest": "786e951d9351cbe6c9178a55e095dcae5afbaffe62e494b39d14de06abb7df02"
+        }
+      }
+    },
+    "P54_GROSS_ANNUAL_INCOME": {
+      "name": "P54_GROSS_ANNUAL_INCOME",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P54_GROSS_ANNUAL_INCOME",
+          "options_digest": "e8c640661b74757281ab0ae3c328bee4a241588b9b861c15e4174032bcb004ee"
+        },
+        "NOR:54.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "39fa904c619aae0258e0b37746f94a556d74b82cafd80f48cd968ea14e205e2d"
+        }
+      }
+    },
+    "P54_INDUSTRY_OTHER": {
+      "name": "P54_INDUSTRY_OTHER",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:54.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P54_JOB_TITLE": {
+      "name": "P54_JOB_TITLE",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P54_NAME_OF_EMPLOYER_BUSINESS": {
+      "name": "P54_NAME_OF_EMPLOYER_BUSINESS",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:54.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P54_NOMINEE": {
+      "name": "P54_NOMINEE",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P54_NOMINEE",
+          "options_digest": "de98c36bcefd5b7998dbc146121762d40acb3df89bc9314c819e2c6741508a60"
+        },
+        "NOR:54.3": {
+          "kind": "select",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "de98c36bcefd5b7998dbc146121762d40acb3df89bc9314c819e2c6741508a60"
+        }
+      }
+    },
+    "P54_NOMINEE_NAME": {
+      "name": "P54_NOMINEE_NAME",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P54_NOMINEE_NIC": {
+      "name": "P54_NOMINEE_NIC",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P54_NOM_CONTACT_NO": {
+      "name": "P54_NOM_CONTACT_NO",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P54_NOM_DOC_TYPE": {
+      "name": "P54_NOM_DOC_TYPE",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": false,
+          "options_source": "P54_NOM_DOC_TYPE",
+          "options_digest": "1618ef082b17b6920b56212b055f9fca210a0dc1f08027f0281464d5b8d6f6ad"
+        },
+        "NOR:54.3": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "1618ef082b17b6920b56212b055f9fca210a0dc1f08027f0281464d5b8d6f6ad"
+        }
+      }
+    },
+    "P54_NOM_EXPIRY_DATE": {
+      "name": "P54_NOM_EXPIRY_DATE",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P54_NOM_ISSUE_DATE": {
+      "name": "P54_NOM_ISSUE_DATE",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P54_NOM_LIFETIME": {
+      "name": "P54_NOM_LIFETIME",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": false,
+          "options_source": "P54_NOM_LIFETIME",
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        },
+        "NOR:54.3": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        }
+      }
+    },
+    "P54_NOM_PLACE_ISSUE": {
+      "name": "P54_NOM_PLACE_ISSUE",
+      "kind": "input",
+      "variants": {
+        "54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:54.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P54_OTHER_BENEFICIARY_ADDR_CITY": {
+      "name": "P54_OTHER_BENEFICIARY_ADDR_CITY",
+      "kind": "input"
+    },
+    "P54_OTHER_SOURCE_EARNING_INCOME": {
+      "name": "P54_OTHER_SOURCE_EARNING_INCOME",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:54.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "P54_PROFESSION_OCCUPATION_INDUSTRY": {
+      "name": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": false,
+          "options_source": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+          "options_digest": "f4cb3099facacea6fb0c5adcae0acf0e8a28a58b3781ea292dfcb8d4135235bb"
+        },
+        "NOR:54.1": {
+          "kind": "radio",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "f4cb3099facacea6fb0c5adcae0acf0e8a28a58b3781ea292dfcb8d4135235bb"
+        }
+      }
+    },
+    "P54_SOURCE_EARNING_INCOME": {
+      "name": "P54_SOURCE_EARNING_INCOME",
+      "kind": "input",
+      "variants": {
+        "54.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P54_SOURCE_EARNING_INCOME",
+          "options_digest": "76b7428b91a9afbe561afd12ff69b14cb546cafd46974b1903e3a337951b4409"
+        },
+        "NOR:54.1": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "76b7428b91a9afbe561afd12ff69b14cb546cafd46974b1903e3a337951b4409"
+        }
+      }
+    },
+    "P54_ZAKAT_DECLARATION_DATE": {
+      "name": "P54_ZAKAT_DECLARATION_DATE",
+      "kind": "input",
+      "variants": {
+        "54.4": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:54.4": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "P54_ZAKAT_RELIGION": {
+      "name": "P54_ZAKAT_RELIGION",
+      "kind": "input",
+      "variants": {
+        "54.4": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:54.4": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "P54_ZAKAT_STATUS": {
+      "name": "P54_ZAKAT_STATUS",
+      "kind": "input",
+      "variants": {
+        "54.4": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_source": "P54_ZAKAT_STATUS",
+          "options_digest": "f282178c294e68471f6af6a2595ff674d7c963531a7baacba7a77231a9164f38"
+        },
+        "NOR:54.4": {
+          "kind": "select",
+          "required": true,
+          "readonly": false,
+          "visible": true,
+          "options_digest": "f282178c294e68471f6af6a2595ff674d7c963531a7baacba7a77231a9164f38"
+        }
+      }
+    }
+  },
+  "actions": {
+    "Next_nominee": {
+      "request": "Next_nominee",
+      "redirect": true
+    },
+    "Next_profession": {
+      "request": "Next_profession",
+      "redirect": true
+    },
+    "Proceed_mobile": {
+      "request": "Proceed_mobile",
+      "redirect": true
+    },
+    "Save_as_Draft_nominee": {
+      "request": "Save_as_Draft_nominee",
+      "redirect": true
+    },
+    "Save_as_Draft_profession": {
+      "request": "Save_as_Draft_profession",
+      "redirect": true
+    },
+    "Save_as_Draft_zakat": {
+      "request": "Save_as_Draft_zakat",
+      "redirect": true
+    }
+  },
+  "conditions": [
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P001",
+      "reveals": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_INDUSTRY_OTHER",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER",
+        "P54_INDUSTRY_OTHER",
+        "P54_OTHER_SOURCE_EARNING_INCOME"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P002",
+      "reveals": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_INDUSTRY_OTHER",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER",
+        "P54_INDUSTRY_OTHER",
+        "P54_OTHER_SOURCE_EARNING_INCOME"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P003",
+      "reveals": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_INDUSTRY_OTHER",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER",
+        "P54_INDUSTRY_OTHER",
+        "P54_OTHER_SOURCE_EARNING_INCOME"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P005",
+      "reveals": [
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P006",
+      "reveals": [
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P007",
+      "reveals": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_INDUSTRY_OTHER",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER",
+        "P54_INDUSTRY_OTHER",
+        "P54_OTHER_SOURCE_EARNING_INCOME"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P012",
+      "reveals": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_INDUSTRY_OTHER",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER",
+        "P54_INDUSTRY_OTHER",
+        "P54_OTHER_SOURCE_EARNING_INCOME"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P013",
+      "reveals": [
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_SOURCE_EARNING_INCOME"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P014",
+      "reveals": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_INDUSTRY_OTHER",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER",
+        "P54_INDUSTRY_OTHER",
+        "P54_OTHER_SOURCE_EARNING_INCOME"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P015",
+      "reveals": [
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER"
+      ]
+    },
+    {
+      "controller": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+      "choice": "P019",
+      "reveals": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_FUND_PROVIDER",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_INDUSTRY_OTHER",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_OTHER_SOURCE_EARNING_INCOME",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "required": [
+        "P54_DEPARTMENT",
+        "P54_EMPLOYER_ADDRESS",
+        "P54_EMPLOYER_CITY",
+        "P54_EMPLOYER_COUNTRY",
+        "P54_GROSS_ANNUAL_INCOME",
+        "P54_JOB_TITLE",
+        "P54_NAME_OF_EMPLOYER_BUSINESS",
+        "P54_PROFESSION_OCCUPATION_INDUSTRY",
+        "P54_SOURCE_EARNING_INCOME"
+      ],
+      "readonly": [
+        "P54_FUND_PROVIDER",
+        "P54_INDUSTRY_OTHER",
+        "P54_OTHER_SOURCE_EARNING_INCOME"
+      ]
+    },
+    {
+      "controller": "P54_ZAKAT_STATUS",
+      "choice": "5",
+      "reveals": [
+        "P54_ZAKAT_STATUS"
+      ],
+      "required": [
+        "P54_ZAKAT_STATUS"
+      ]
+    },
+    {
+      "controller": "P54_ZAKAT_STATUS",
+      "choice": "6",
+      "reveals": [
+        "P54_ZAKAT_DECLARATION_DATE",
+        "P54_ZAKAT_STATUS"
+      ],
+      "required": [
+        "P54_ZAKAT_DECLARATION_DATE",
+        "P54_ZAKAT_STATUS"
+      ]
+    },
+    {
+      "controller": "P54_ZAKAT_STATUS",
+      "choice": "7",
+      "reveals": [
+        "P54_ZAKAT_STATUS"
+      ],
+      "required": [
+        "P54_ZAKAT_STATUS"
+      ]
+    },
+    {
+      "controller": "P54_ZAKAT_STATUS",
+      "choice": "7_affidavit",
+      "reveals": [
+        "P54_ZAKAT_RELIGION"
+      ],
+      "required": [
+        "P54_ZAKAT_RELIGION"
+      ]
+    }
+  ]
+}

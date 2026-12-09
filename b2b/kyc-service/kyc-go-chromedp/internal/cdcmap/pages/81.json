@@ -1,0 +1,13 @@
+{
+  "id": "81",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/upload-zakat-declaration",
+  "fields": {
+    "P81_FILE_NAME": {
+      "name": "P81_FILE_NAME",
+      "kind": "input"
+    }
+  },
+  "actions": {},
+  "dynamic_url": true,
+  "dynamic_actions": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "66",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/signup-3",
+  "fields": {
+    "P66_AGREEMENT": {
+      "name": "P66_AGREEMENT",
+      "kind": "input"
+    },
+    "P66_AGREEMENT_HIDDENVALUE": {
+      "name": "P66_AGREEMENT_HIDDENVALUE",
+      "kind": "input"
+    },
+    "P66_OTP": {
+      "name": "P66_OTP",
+      "kind": "input"
+    },
+    "P66_OTP_SMS": {
+      "name": "P66_OTP_SMS",
+      "kind": "input"
+    }
+  },
+  "actions": {
+    "OTP": {
+      "request": "OTP",
+      "success": "been sent"
+    },
+    "Register": {
+      "request": "Register",
+      "redirect": true
+    }
+  }
+}

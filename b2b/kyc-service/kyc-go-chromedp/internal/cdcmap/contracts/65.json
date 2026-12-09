@@ -1,0 +1,26 @@
+{
+  "page": "65",
+  "reviewed": "2026-11-26",
+  "note": "Sign-up 2: the password. Arriving at 66 sends both codes.",
+  "actions": {
+    "Next": {
+      "request": "Next",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "codes_sent", "mode": "success_message", "message": "been sent"},
+          {"name": "codes_step", "mode": "page_opened", "page": "66"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "codes_sent", "mode": "success_message", "message": "been sent"},
+          {"name": "codes_step", "mode": "page_opened", "page": "66"}
+        ]}
+      },
+      "next_pages": {"on_proven": ["66"], "on_failure": ["65"]},
+      "why": "CDC says OTP has been sent (or OTPs have been sent, both seen live) on this redirect (cgp signup.go SubmitPassword)."
+    }
+  }
+}

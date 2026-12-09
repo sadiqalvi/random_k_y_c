@@ -1,0 +1,297 @@
+{
+  "id": "56",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/investor-documents",
+  "fields": {
+    "P56_NEW_1": {
+      "name": "P56_NEW_1",
+      "kind": "state"
+    }
+  },
+  "actions": {},
+  "dynamic_actions": true,
+  "documents": {
+    "116": {
+      "kind": "other1",
+      "sahulat": "optional",
+      "normal": "optional",
+      "label": "Other document 1",
+      "normal_required_when": [
+        [
+          {
+            "key": "profession.answers.SourceOfIncome",
+            "in": [
+              "P015",
+              "P006",
+              "P005"
+            ]
+          },
+          {
+            "key": "profession.answers.FundProvider",
+            "not_in": [
+              ""
+            ]
+          }
+        ]
+      ],
+      "required_label": "Fund provider's CNIC, front"
+    },
+    "117": {
+      "kind": "other2",
+      "sahulat": "optional",
+      "normal": "optional",
+      "label": "Other document 2",
+      "normal_required_when": [
+        [
+          {
+            "key": "profession.answers.SourceOfIncome",
+            "in": [
+              "P015",
+              "P006",
+              "P005"
+            ]
+          },
+          {
+            "key": "profession.answers.FundProvider",
+            "not_in": [
+              ""
+            ]
+          }
+        ]
+      ],
+      "required_label": "Fund provider's CNIC, back"
+    },
+    "118": {
+      "kind": "other3",
+      "sahulat": "optional",
+      "normal": "optional",
+      "label": "Other document 3",
+      "normal_required_when": [
+        [
+          {
+            "key": "profession.answers.SourceOfIncome",
+            "in": [
+              "P015",
+              "P006",
+              "P005"
+            ]
+          },
+          {
+            "key": "profession.answers.FundProvider",
+            "not_in": [
+              ""
+            ]
+          }
+        ]
+      ],
+      "required_label": "Fund provider's proof of profession"
+    },
+    "119": {
+      "kind": "other4",
+      "sahulat": "optional",
+      "normal": "optional",
+      "label": "Other document 4",
+      "normal_required_when": [
+        [
+          {
+            "key": "profession.answers.SourceOfIncome",
+            "in": [
+              "P015"
+            ]
+          }
+        ]
+      ],
+      "required_label": "Student card"
+    },
+    "120": {
+      "kind": "other5",
+      "sahulat": "optional",
+      "normal": "optional",
+      "label": "Other document 5"
+    },
+    "67": {
+      "kind": "cnic_front",
+      "sahulat": "required",
+      "normal": "required",
+      "label": "CNIC, front"
+    },
+    "69": {
+      "kind": "cnic_back",
+      "sahulat": "required",
+      "normal": "required",
+      "label": "CNIC, back"
+    },
+    "70": {
+      "kind": "signature",
+      "normal": "required",
+      "when": "always; on Sahulat read optional on an account with page 50 done and no form answers (2009, 2026-12-03), required on one with them (9899)",
+      "label": "Your signature",
+      "ask": "required"
+    },
+    "71": {
+      "kind": "nominee_cnic_front",
+      "sahulat": "required",
+      "normal": "required",
+      "when": "a nominee is saved",
+      "label": "Nominee's CNIC, front",
+      "required_when": [
+        [
+          {
+            "key": "nominee.answers.Name",
+            "not_in": [
+              ""
+            ]
+          }
+        ]
+      ]
+    },
+    "72": {
+      "kind": "nominee_cnic_back",
+      "sahulat": "required",
+      "normal": "required",
+      "when": "a nominee is saved",
+      "label": "Nominee's CNIC, back",
+      "required_when": [
+        [
+          {
+            "key": "nominee.answers.Name",
+            "not_in": [
+              ""
+            ]
+          }
+        ]
+      ]
+    },
+    "73": {
+      "kind": "profession_income_proof",
+      "sahulat": "absent",
+      "normal": "required",
+      "when": "the occupation needs proof (read on business, not on retired)",
+      "label": "Proof of profession or income",
+      "required_when": [
+        [
+          {
+            "key": "profession.answers.SourceOfIncome",
+            "not_in": [
+              "",
+              "P005",
+              "P006",
+              "P013",
+              "P015"
+            ]
+          }
+        ],
+        [
+          {
+            "key": "profession.answers.SourceOfIncome",
+            "not_in": [
+              ""
+            ]
+          },
+          {
+            "key": "profession.answers.OtherSource",
+            "not_in": [
+              ""
+            ]
+          }
+        ]
+      ]
+    },
+    "74": {
+      "kind": "retirement_proof",
+      "sahulat": "absent",
+      "normal": "required",
+      "when": "retired",
+      "label": "Proof of retirement",
+      "required_when": [
+        [
+          {
+            "key": "profession.answers.SourceOfIncome",
+            "in": [
+              "P013"
+            ]
+          }
+        ]
+      ]
+    },
+    "75": {
+      "kind": "business_pmd_letter",
+      "sahulat": "required",
+      "normal": "required",
+      "when": "the mobile belongs to a business",
+      "label": "Company letter for the mobile number",
+      "required_when": [
+        [
+          {
+            "key": "mobile_owner.belongs_to",
+            "in": [
+              "Business"
+            ]
+          }
+        ]
+      ]
+    },
+    "76": {
+      "kind": "fatca_w9",
+      "sahulat": "required",
+      "normal": "required",
+      "when": "FATCA US person Yes (read 2026-11-07 on both types); not for the US telephone Yes",
+      "label": "FATCA Form W-9",
+      "required_when": [
+        [
+          {
+            "key": "fatca.answers.IsUSAPerson",
+            "in": [
+              "true"
+            ]
+          }
+        ]
+      ]
+    },
+    "79": {
+      "kind": "mailing_address_proof",
+      "sahulat": "optional",
+      "normal": "optional",
+      "label": "Proof of mailing address"
+    },
+    "80": {
+      "kind": "permanent_address_proof",
+      "sahulat": "optional",
+      "normal": "optional",
+      "label": "Proof of permanent address"
+    },
+    "81": {
+      "kind": "zakat_cz50",
+      "sahulat": "required",
+      "normal": "required",
+      "when": "zakat non-deductible",
+      "label": "Zakat declaration (CZ-50 form)",
+      "required_when": [
+        [
+          {
+            "key": "zakat.answers.Status",
+            "in": [
+              "6"
+            ]
+          }
+        ]
+      ]
+    },
+    "82": {
+      "kind": "zakat_declaration",
+      "sahulat": "required",
+      "normal": "required",
+      "when": "zakat not applicable",
+      "label": "Affidavit / solemn affirmation (zakat)",
+      "required_when": [
+        [
+          {
+            "key": "zakat.answers.Status",
+            "in": [
+              "7"
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}

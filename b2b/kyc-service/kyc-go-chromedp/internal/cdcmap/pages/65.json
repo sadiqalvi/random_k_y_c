@@ -1,0 +1,20 @@
+{
+  "id": "65",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/signup-2",
+  "fields": {
+    "P65_PWD": {
+      "name": "P65_PWD",
+      "kind": "input"
+    },
+    "P65_PWD_2": {
+      "name": "P65_PWD_2",
+      "kind": "input"
+    }
+  },
+  "actions": {
+    "Next": {
+      "request": "Next",
+      "success": "been sent"
+    }
+  }
+}

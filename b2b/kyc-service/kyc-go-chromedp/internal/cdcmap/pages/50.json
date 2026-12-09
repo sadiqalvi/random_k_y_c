@@ -1,0 +1,747 @@
+{
+  "id": "50",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/profile-validation",
+  "fields": {
+    "acc_type_code": {
+      "name": "P50_ACC_TYPE_CODE",
+      "kind": "state",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "account_type_code": {
+      "name": "P50_ACCOUNT_TYPE_CODE",
+      "kind": "state",
+      "variants": {
+        "50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "bank_name": {
+      "name": "P50_BANK_NAME",
+      "kind": "input",
+      "variants": {
+        "50.4": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:50.4": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "bank_name_1": {
+      "name": "P50_BANK_NAME_1",
+      "kind": "input",
+      "variants": {
+        "NOR:50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "belong_to": {
+      "name": "P50_BELONG_TO",
+      "kind": "input",
+      "variants": {
+        "NOR:50.3": {
+          "kind": "hidden",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "bio_check_nadra_table": {
+      "name": "P50_BIO_CHECK_NADRA_TABLE",
+      "kind": "state",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "declaration": {
+      "name": "P50_DECLARATION",
+      "kind": "input",
+      "variants": {
+        "NOR:50.3": {
+          "kind": "checkbox",
+          "required": false,
+          "readonly": true,
+          "visible": false,
+          "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45"
+        }
+      }
+    },
+    "email_address": {
+      "name": "P50_EMAIL_ADDRESS",
+      "kind": "input",
+      "variants": {
+        "50.2": {
+          "kind": "text",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "email_otp": {
+      "name": "P50_EMAIL_OTP",
+      "kind": "input"
+    },
+    "email_status": {
+      "name": "P50_EMAIL_STATUS",
+      "kind": "state",
+      "variants": {
+        "50.2": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "email_status_non_ver": {
+      "name": "P50_EMAIL_STATUS_NON_VER",
+      "kind": "state",
+      "variants": {
+        "50.2": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        }
+      }
+    },
+    "email_verified": {
+      "name": "P50_EMAIL_VERIFIED",
+      "kind": "state",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "email_verified1": {
+      "name": "P50_EMAIL_VERIFIED1",
+      "kind": "image",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "email_verified_val": {
+      "name": "P50_EMAIL_VERIFIED_VAL",
+      "kind": "state",
+      "variants": {
+        "50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "emal_verified1": {
+      "name": "P50_EMAL_VERIFIED1",
+      "kind": "image",
+      "variants": {
+        "50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "iban": {
+      "name": "P50_IBAN",
+      "kind": "input",
+      "variants": {
+        "50.4": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        },
+        "NOR:50.4": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "iban_disable_check": {
+      "name": "P50_IBAN_DISABLE_CHECK",
+      "kind": "state",
+      "variants": {
+        "50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "iban_status": {
+      "name": "P50_IBAN_STATUS",
+      "kind": "state",
+      "variants": {
+        "50.4": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:50.4": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "iban_status_non_ver": {
+      "name": "P50_IBAN_STATUS_NON_VER",
+      "kind": "state",
+      "variants": {
+        "50.4": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        },
+        "NOR:50.4": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        }
+      }
+    },
+    "mobile_number": {
+      "name": "P50_MOBILE_NUMBER",
+      "kind": "input",
+      "variants": {
+        "50.3": {
+          "kind": "text",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.3": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    },
+    "nadra_status": {
+      "name": "P50_NADRA_STATUS",
+      "kind": "state"
+    },
+    "nadra_status_non_ver": {
+      "name": "P50_NADRA_STATUS_NON_VER",
+      "kind": "state"
+    },
+    "nadra_verified1": {
+      "name": "P50_NADRA_VERIFIED1",
+      "kind": "image",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "nadra_verified_1": {
+      "name": "P50_NADRA_VERIFIED_1",
+      "kind": "state",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "nadra_verified_val": {
+      "name": "P50_NADRA_VERIFIED_VAL",
+      "kind": "state",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "pmd_status": {
+      "name": "P50_PMD_STATUS",
+      "kind": "state",
+      "variants": {
+        "50.3": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:50.3": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "pmd_status_non_ver": {
+      "name": "P50_PMD_STATUS_NON_VER",
+      "kind": "state",
+      "variants": {
+        "50.3": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:50.3": {
+          "kind": "textarea",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        }
+      }
+    },
+    "pmd_verified": {
+      "name": "P50_PMD_VERIFIED",
+      "kind": "state",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.2": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "pmd_verified1": {
+      "name": "P50_PMD_VERIFIED1",
+      "kind": "image",
+      "variants": {
+        "50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.3": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "pmd_verified11": {
+      "name": "P50_PMD_VERIFIED11",
+      "kind": "image",
+      "variants": {
+        "50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "raast_check": {
+      "name": "P50_RAAST_CHECK",
+      "kind": "state",
+      "variants": {
+        "50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "raast_verified1": {
+      "name": "P50_RAAST_VERIFIED1",
+      "kind": "image",
+      "variants": {
+        "50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.4": {
+          "kind": "hidden",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "relative_cnic": {
+      "name": "P50_RELATIVE_CNIC",
+      "kind": "input",
+      "variants": {
+        "NOR:50.3": {
+          "kind": "hidden",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "relative_name_company_name": {
+      "name": "P50_RELATIVE_NAME_COMPANY_NAME",
+      "kind": "input",
+      "variants": {
+        "NOR:50.3": {
+          "kind": "hidden",
+          "required": true,
+          "readonly": false,
+          "visible": false
+        }
+      }
+    },
+    "sms_otp": {
+      "name": "P50_SMS_OTP",
+      "kind": "input"
+    },
+    "uin": {
+      "name": "P50_UIN",
+      "kind": "input",
+      "variants": {
+        "50.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": true,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": true,
+          "visible": true
+        }
+      }
+    },
+    "uin_date_of_issue": {
+      "name": "P50_UIN_DATE_OF_ISSUE",
+      "kind": "input",
+      "variants": {
+        "50.1": {
+          "kind": "text",
+          "required": false,
+          "readonly": false,
+          "visible": false
+        },
+        "NOR:50.1": {
+          "kind": "text",
+          "required": true,
+          "readonly": false,
+          "visible": true
+        }
+      }
+    }
+  },
+  "actions": {
+    "Save_as_Draft": {
+      "request": "Save_as_Draft",
+      "redirect": true
+    },
+    "next": {
+      "request": "Proceed_Biometric",
+      "alternatives": [
+        "BIO_Next"
+      ],
+      "redirect": true
+    },
+    "send_email": {
+      "request": "EMAIL_OTP",
+      "success": "OTP has been sent"
+    },
+    "send_mobile": {
+      "request": "SMS_OTP",
+      "success": "OTP has been sent"
+    },
+    "verify_email": {
+      "request": "Proceed_Email_Verification",
+      "success": "Email Address Verified Successfully"
+    },
+    "verify_iban": {
+      "request": "Proceed_RAAST_Verification",
+      "redirect": true
+    },
+    "verify_mobile": {
+      "request": "Proceed_Mobile_Verification",
+      "success": "Mobile Number Verified Successfully"
+    },
+    "verify_mobile_pmd": {
+      "request": "Proceed_Mobile_Verification",
+      "redirect": true
+    }
+  },
+  "prerequisites": [
+    "cdc_profile_exists"
+  ]
+}

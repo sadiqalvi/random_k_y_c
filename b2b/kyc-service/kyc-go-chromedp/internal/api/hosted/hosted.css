@@ -1,0 +1,1027 @@
+/* pyPSX look, from the broker desk (brokerportal/frontend/src/index.css): light by
+   default, dark when the device asks; brand orange for actions (owner, 2026-10-28). */
+/* pyPSX's font, as on pypsx.com (owner, Stage 3 hardening, 2026-12-05): self-hosted
+   (font-src 'self'), the site's own file (website/site/public/fonts/, SIL OFL). */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('/kyc/hosted/assets/fonts/schibsted-grotesk-latin-var.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --brand: #ff5100;
+  --brand-hover: #f77e0d;
+  --brand-ink: #fff;
+  --bg: #f5f5f3;
+  --surface: #fff;
+  --inset: #f0efec;
+  --border: #e4e3df;
+  --border-strong: #d2d0ca;
+  --text: #16150f;
+  --text-2: #55534c;
+  --text-3: #85837a;
+  --ok: #2f7d4f;
+  --ok-bg: #e7f3ec;
+  --bad: #b42318;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0e;
+    --surface: #181816;
+    --inset: #1f1f1c;
+    --border: #2a2a26;
+    --border-strong: #3a3a35;
+    --text: #f4f3ef;
+    --text-2: #b9b7ae;
+    --text-3: #8a887f;
+    --ok: #7fc79a;
+    --ok-bg: rgba(127, 199, 154, 0.12);
+    --bad: #f97066;
+    color-scheme: dark;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* --font and the --card-*, --btn-*, --btn2-*, --input-*, --err-*, --choice-* and --focus
+     properties are a partner's theme (theme.css, branding.Theme.CSS); each falls back to
+     pyPSX's own look, so a theme that sets none of them changes nothing. */
+  font: 14px/1.5 var(--font, 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+}
+main {
+  max-width: 620px;
+  margin: 40px auto;
+  padding: 28px 28px 24px;
+  background: var(--surface);
+  border: var(--card-border-width, 1px) solid var(--border);
+  border-radius: var(--card-radius, 10px);
+  box-shadow: var(--card-shadow, none);
+}
+@media (max-width: 680px) {
+  main {
+    margin: 0;
+    border-radius: 0;
+    border-width: 0 0 1px;
+    padding: 20px 16px;
+  }
+}
+main > small:first-child {
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  font-weight: 600;
+}
+h1 {
+  font-size: 22px;
+  margin: 6px 0 4px;
+}
+h2 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+label {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--text-2);
+  font-weight: 500;
+}
+input,
+select {
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--input-border, var(--border-strong));
+  border-radius: var(--input-radius, 6px);
+  background: var(--input-bg, var(--surface));
+  color: var(--text);
+}
+input::placeholder {
+  color: var(--input-placeholder, var(--text-3));
+  opacity: 1;
+}
+input:focus,
+select:focus {
+  outline: 2px solid var(--focus, var(--brand));
+  outline-offset: -1px;
+  border-color: var(--focus, var(--brand));
+}
+input[type='checkbox'] {
+  width: auto;
+  accent-color: var(--brand);
+}
+button {
+  font: inherit;
+  font-weight: var(--btn-weight, 600);
+  cursor: pointer;
+  border-radius: var(--btn-radius, 6px);
+  padding: 0.55rem 1.1rem;
+  margin-top: 14px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+button:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button[type='button'],
+details button {
+  background: var(--btn2-bg, transparent);
+  color: var(--btn2-ink, var(--text));
+  border-color: var(--btn2-border, var(--border-strong));
+}
+button[type='button']:hover,
+details button:hover {
+  background: var(--btn2-hover, var(--inset));
+}
+form {
+  display: flex;
+  flex-direction: column;
+}
+form > button {
+  align-self: flex-end;
+}
+form > button[type='button'] {
+  align-self: flex-start;
+}
+small,
+.muted {
+  color: var(--text-3);
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.5 inherit;
+  background: var(--inset);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+pre:empty {
+  display: none;
+}
+#message {
+  color: var(--text-2);
+  min-height: 1.5em;
+  margin: 6px 0 0;
+}
+/* The error line; a partner's error_background or error_border makes it a banner. */
+#message.error {
+  color: var(--err-text, var(--bad));
+  background: var(--err-bg, transparent);
+  border: var(--err-border-width, 0) solid var(--err-border, transparent);
+  border-radius: var(--input-radius, 6px);
+  padding: var(--err-pad, 0);
+}
+section {
+  margin-top: 18px;
+}
+[hidden] {
+  display: none !important;
+}
+.terms {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 16px 0;
+  color: var(--text);
+}
+.terms input {
+  margin-top: 3px;
+}
+a {
+  color: var(--brand);
+}
+.step {
+  display: none;
+}
+.step.on {
+  display: block;
+}
+#steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+  margin: 12px 0 18px;
+}
+#steps li {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--inset);
+  color: var(--text-3);
+}
+#steps li.on {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+#steps li.go {
+  cursor: pointer;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+#steps li.go:hover {
+  background: var(--surface);
+}
+#steps li.done {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+#steps li.todo {
+  background: #fff4e5;
+  color: #9a5b00;
+  border: 1px solid #f0c27a;
+}
+#steps li.todo::after {
+  content: ' !';
+  font-weight: 700;
+}
+#todo {
+  border: 1px solid #f0c27a;
+  background: #fff8ee;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+#todo[hidden] {
+  display: none;
+}
+#todo b {
+  display: block;
+  margin-bottom: 6px;
+  color: #9a5b00;
+}
+#todo button {
+  display: block;
+  margin: 4px 0;
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  font-weight: 500;
+  background: none;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+@media (prefers-color-scheme: dark) {
+  #steps li.todo {
+    background: rgba(240, 194, 122, 0.12);
+    color: #f0c27a;
+  }
+  #todo {
+    background: rgba(240, 194, 122, 0.08);
+  }
+  #todo b {
+    color: #f0c27a;
+  }
+}
+button.back {
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  padding: 0.3rem 0;
+  font-weight: 500;
+  display: block;
+}
+button.back:hover {
+  background: none;
+  color: var(--text);
+}
+#cdcVerified {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+/* Back: small, left. The step's main action stays on the right. */
+#stepNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+#stepNav button {
+  margin-top: 0;
+}
+#stepNext {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-color: var(--brand);
+  margin-left: auto;
+}
+#stepNext:hover {
+  background: var(--brand-hover);
+}
+#stepBack {
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  padding: 0.3rem 0;
+  font-weight: 500;
+}
+#stepBack:hover {
+  background: none;
+  color: var(--text);
+}
+details {
+  margin-top: 18px;
+  color: var(--text-2);
+}
+summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.q {
+  margin: 0 0 14px;
+}
+.q > label {
+  margin: 0 0 6px;
+}
+.q small {
+  display: block;
+  margin-top: 4px;
+}
+.q.bad input,
+.q.bad select {
+  border-color: var(--bad);
+}
+.tick {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--inset);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0 0 14px;
+  color: var(--text);
+}
+.tick input {
+  margin-top: 3px;
+}
+.locked {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  background: var(--inset);
+  border-radius: 6px;
+  color: var(--text);
+}
+.doc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+}
+.doc b {
+  font-weight: 600;
+}
+.doc .ok {
+  color: var(--ok);
+}
+.doc input[type='file'] {
+  width: auto;
+  flex: 1 1 220px;
+}
+.doc button {
+  margin: 0;
+}
+.combo {
+  position: relative;
+}
+.combo-list {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  margin-top: 2px;
+}
+#applicationSummary {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 4px 12px 10px;
+  margin: 10px 0;
+}
+#applicationSummary h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  font-size: 1rem;
+}
+#applicationSummary h3 button {
+  padding: 0.2rem 0.6rem;
+  font-weight: 500;
+}
+#applicationSummary dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 2px 12px;
+  margin: 0;
+}
+#applicationSummary dt {
+  color: var(--text-3);
+}
+#applicationSummary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  #applicationSummary dl {
+    grid-template-columns: 1fr;
+  }
+  #applicationSummary dd {
+    margin-bottom: 6px;
+  }
+}
+#correctionNotes,
+#finalNote,
+#message,
+#progress {
+  overflow-wrap: anywhere;
+}
+.status-panel {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 4px 12px 10px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.status-panel dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 2px 12px;
+  margin: 8px 0 0;
+}
+.status-panel dt {
+  color: var(--text-3);
+}
+.status-panel dd {
+  margin: 0;
+}
+.status-panel h3 {
+  margin: 12px 0 4px;
+  font-size: 1rem;
+}
+.status-panel ul {
+  margin: 0;
+  padding-left: 18px;
+}
+@media (max-width: 520px) {
+  .status-panel dl {
+    grid-template-columns: 1fr;
+  }
+}
+.combo-item {
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+}
+.combo-item:hover,
+.combo-item.active {
+  background: var(--inset);
+}
+.combo-item.chosen {
+  font-weight: 600;
+}
+.combo-none {
+  padding: 0.45rem 0.7rem;
+  color: var(--text-3);
+}
+#loading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--text-2);
+  margin: 12px 0;
+}
+#loading i {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Account type, chosen by a new CDC applicant (owner, 2026-11-12). */
+#typeChoice {
+  border: 0;
+  padding: 0;
+  margin: 14px 0 0;
+}
+#typeChoice legend {
+  color: var(--text-2);
+  font-weight: 500;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.textlink {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 6px 0 10px;
+  color: var(--brand);
+  font-weight: 500;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.textlink:hover {
+  background: none;
+  color: var(--brand-hover);
+}
+.textlink:disabled {
+  color: var(--text-3);
+  text-decoration: none;
+  cursor: default;
+}
+button.pending {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: progress;
+  transition: opacity 0.2s;
+}
+.verifying button.pending {
+  opacity: 1;
+}
+.verifying .otp {
+  opacity: 0.7;
+}
+.codeError {
+  color: var(--err-text, var(--bad));
+  margin: 8px 0 0;
+}
+.bad .otp input {
+  border-color: var(--bad);
+}
+.howto {
+  margin: 10px 0 14px;
+  padding-left: 20px;
+  color: var(--text);
+}
+.howto li {
+  margin: 0 0 6px;
+}
+.choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0 0 8px;
+  cursor: pointer;
+  color: var(--text);
+}
+.choice input {
+  width: auto;
+  margin-top: 3px;
+  accent-color: var(--choice-border, var(--brand));
+}
+.choice b {
+  display: block;
+}
+.choice small {
+  display: block;
+  margin-top: 2px;
+}
+/* The chosen card: by the class hosted.js and preview.js set as well as by :has(), which some
+   browsers and in-app views lack (there the card fell back to the unchosen look, PR 2). */
+.choice.on,
+.choice:has(input:checked) {
+  border-color: var(--choice-border, var(--brand));
+  background: var(--choice-bg, var(--inset));
+  box-shadow: inset 0 0 0 1px var(--choice-border, var(--brand));
+}
+/* One screen while CDC works (owner, 2026-11-12: "the front end screen still showed
+   the password text box"): covers the card, so nothing can be pressed or flash by. */
+main {
+  position: relative;
+}
+#wait {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px;
+  text-align: center;
+  background: var(--surface);
+  border-radius: inherit;
+}
+#wait[hidden] {
+  display: none !important;
+}
+#wait .ring {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+#wait h2 {
+  margin: 0;
+  font-size: 18px;
+}
+#waitLine {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--text-2);
+  transition: opacity 0.25s;
+}
+#waitLine.fade {
+  opacity: 0;
+}
+#waitBar {
+  width: min(320px, 100%);
+  height: 6px;
+  background: var(--inset);
+  border-radius: 999px;
+  overflow: hidden;
+}
+#waitBar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--brand);
+  border-radius: inherit;
+  transition: width 0.6s ease;
+}
+#waitNote {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-3);
+}
+@media (prefers-reduced-motion: reduce) {
+  #wait .ring {
+    animation: none;
+  }
+  #waitBar i,
+  #waitLine {
+    transition: none;
+  }
+}
+.otp {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin: 0 0 4px;
+}
+/* Six boxes and their gaps fit a 320 px screen. */
+@media (max-width: 380px) {
+  .otp {
+    gap: 6px;
+  }
+  .otp input {
+    height: 44px;
+  }
+}
+.otp input {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 48px;
+  height: 48px;
+  padding: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* What CDC needs, inside the Verify panel (Step 1b, issue #5): no status pills. */
+#drawer {
+  border-top: 1px solid var(--border);
+  padding: 8px 0 0;
+  margin: 0 0 12px;
+}
+#drawer .error {
+  color: var(--err-text, var(--bad));
+}
+/* CDC's remarks: the one notice kept on the form. */
+#urgent {
+  border: 1px solid #f0c27a;
+  background: #fff8ee;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+#urgent ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  #urgent {
+    background: rgba(240, 194, 122, 0.08);
+  }
+}
+/* The account type: one pill in the header (Step 1b, issue #4). */
+#accountType {
+  position: relative;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 13px;
+}
+.type-pill,
+button.type-pill[type='button'] {
+  margin: 0;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--inset);
+  color: var(--text);
+  font-weight: 600;
+}
+.type-pill[aria-haspopup]::after {
+  content: ' \25BE';
+  font-weight: 400;
+  color: var(--text-3);
+}
+.type-pill:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.type-reason {
+  max-width: 260px;
+  margin-top: 4px;
+  text-align: right;
+  color: var(--text-3);
+}
+.type-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 7;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.type-menu button,
+.type-menu button[type='button'] {
+  margin: 0;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+}
+.type-menu button:hover {
+  background: var(--inset);
+}
+.type-menu button[aria-checked='true'] {
+  opacity: 1;
+  font-weight: 700;
+}
+.type-menu button[aria-checked='true']::after {
+  content: ' \2713';
+}
+#deviceNote {
+  font-size: 12px;
+  margin-top: 22px;
+}
+#typeConfirm {
+  max-width: 440px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 20px;
+}
+#typeConfirm h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+/* The header Verify button and panel (Phase B1, owner 2026-11-30): the verifications
+   are done from here, whenever the person chooses, while they fill the form. */
+#verifyBar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  padding: 6px 0;
+  margin: 0 0 10px;
+}
+#verifyBar button {
+  margin: 0;
+}
+#verifyBadge {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brand-ink);
+  color: var(--brand);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#verifyBar[data-count='0'] #verifyBadge {
+  display: none;
+}
+#verifyNotice {
+  flex: 1 1 220px;
+  color: var(--text-2);
+}
+#verifyNotice:empty {
+  display: none;
+}
+/* In a partner's page (owner, 2026-12-05: "i still have to scroll"): no space around the card,
+   and from 700 px wide the first screen in two columns, so it is about half as tall. */
+html.embedded main {
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  html.embedded main {
+    max-width: 880px;
+  }
+  html.embedded #entry:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    grid-template-areas:
+      'cnicL pathL'
+      'cnic path'
+      'type type'
+      'emailL mobileL'
+      'email mobile'
+      'dateL ibanL'
+      'date iban'
+      'hint hint'
+      'terms terms'
+      '. send';
+  }
+  html.embedded #entry > label[for='cnic'] {
+    grid-area: cnicL;
+  }
+  html.embedded #cnic {
+    grid-area: cnic;
+  }
+  html.embedded #entry > label[for='path'] {
+    grid-area: pathL;
+  }
+  html.embedded #path {
+    grid-area: path;
+  }
+  html.embedded #typeChoice {
+    grid-area: type;
+    margin-top: 14px;
+  }
+  html.embedded #typeChoice:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+  }
+  html.embedded #entry > label[for='email'] {
+    grid-area: emailL;
+  }
+  html.embedded #email {
+    grid-area: email;
+  }
+  html.embedded #entry > label[for='mobile'] {
+    grid-area: mobileL;
+  }
+  html.embedded #mobile {
+    grid-area: mobile;
+  }
+  html.embedded #entry > label[for='intakeIssueDate'] {
+    grid-area: dateL;
+  }
+  html.embedded #intakeIssueDate {
+    grid-area: date;
+  }
+  html.embedded #entry > label[for='intakeIBAN'] {
+    grid-area: ibanL;
+  }
+  html.embedded #intakeIBAN {
+    grid-area: iban;
+  }
+  html.embedded #returnHint {
+    grid-area: hint;
+    margin-top: 8px;
+  }
+  html.embedded #entry > .terms {
+    grid-area: terms;
+  }
+  html.embedded #entry > button {
+    grid-area: send;
+    justify-self: end;
+  }
+}
+/* In a partner's frame that grows with the page (pypsx-embed.js, height 'auto'), the frame never
+   scrolls: a dialog opens in the part of it the person can see, which the loader sends. */
+html.embed-sized dialog[open] {
+  top: var(--embed-view-top, 0px);
+  bottom: auto;
+  margin-top: 16px;
+  max-height: calc(var(--embed-view-height, 100vh) - 32px);
+  overflow: auto;
+}
+#verifyPanel {
+  max-width: 560px;
+  width: calc(100% - 32px);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 20px;
+  background: var(--surface);
+  color: var(--text);
+}
+#verifyPanel h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+#verifyItems {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+#verifyItems li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding: 6px 0;
+}
+#verifyItems li span {
+  color: var(--text-3);
+}
+#verifyItems li[data-status='done'] span {
+  color: var(--ok);
+}
+#verifyItems li[data-status='due'] {
+  font-weight: 600;
+}
+/* A refused value (owner, 2026-12-06); its reason is the drawer's, below the list. */
+#verifyItems li[data-status='failed'] span {
+  color: var(--bad);
+}
+#verifySteps .step {
+  display: none;
+}
+/* Password recovery is the whole panel (owner, 2026-12-07): only the account step's codes show. */
+#verifyPanel.recovering > #verifyTitle,
+#verifyPanel.recovering > p.muted,
+#verifyPanel.recovering > #verifyItems,
+#verifyPanel.recovering > #drawer {
+  display: none;
+}
+#verifyPanel.recovering #verifySteps .step {
+  display: none;
+}
+#verifyPanel.recovering #verifySteps .step[data-step='account'] {
+  display: block;
+}
+#verifySteps .step.on {
+  display: block;
+}
+/* One rhythm inside the panel's step: title, its lines, then the boxes (PR 2). */
+#verifySteps .step > h2 {
+  margin: 4px 0 8px;
+}
+#verifySteps .step p {
+  margin: 0 0 8px;
+}
+#verifySteps .step label {
+  margin-top: 10px;
+}
+/* The partner's logo (Stage 3): beside the brand line, never taller than the line. */
+#brandLogo {
+  display: block;
+  max-height: 36px;
+  max-width: 180px;
+  margin: 0 0 10px;
+}

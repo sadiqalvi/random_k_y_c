@@ -1,0 +1,103 @@
+{
+  "page": "54",
+  "reviewed": "2026-11-26",
+  "note": "Occupation (54.1), nominee (54.3), zakat (54.4). Sahulat and Normal ask the income from two lists (P54_GROSS_ANNUAL_INCOME, ERRATA E11).",
+  "actions": {
+    "Save_as_Draft_profession": {
+      "request": "Save_as_Draft_profession",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.1"}]},
+        "NOR": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.1"}]}
+      },
+      "why": "For a student, housewife or household occupation CDC draws the undertaking P54_ACCEPTANCE only after this save (#248); the map records it as appears_after save."
+    },
+    "Next_profession": {
+      "request": "Next_profession",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "54", "from_step": "54.1"},
+          {"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.1"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "54", "from_step": "54.1"},
+          {"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.1"}
+        ]}
+      },
+      "next_pages": {"on_proven": ["54.3"], "on_failure": ["54.1"]},
+      "why": "A tick CDC shows only after a refused press is ticked and pressed again once (cgp mappedSubmit). The income code must be from the account type's own list."
+    },
+    "Save_as_Draft_nominee": {
+      "request": "Save_as_Draft_nominee",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.3"}]},
+        "NOR": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.3"}]}
+      },
+      "why": "The nominee step's draft."
+    },
+    "Next_nominee": {
+      "request": "Next_nominee",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "54", "from_step": "54.3"},
+          {"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.3"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "step_advanced", "mode": "step_advanced", "read_page": "54", "from_step": "54.3"},
+          {"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.3"}
+        ]}
+      },
+      "next_pages": {"on_proven": ["54.4"], "on_failure": ["54.3"]},
+      "why": "A saved nominee brings documents 71 and 72 to the hub."
+    },
+    "Save_as_Draft_zakat": {
+      "request": "Save_as_Draft_zakat",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.4"}]},
+        "NOR": {"all_of": [{"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.4"}]}
+      },
+      "why": "Sending the zakat step again re-opens pages 54 and 55 on CDC (#317)."
+    },
+    "Proceed_mobile": {
+      "request": "Proceed_mobile",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "proof": {
+        "ASN": {"all_of": [
+          {"name": "fatca_opened", "mode": "page_opened", "page": "55"},
+          {"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.4"}
+        ]},
+        "NOR": {"all_of": [
+          {"name": "fatca_opened", "mode": "page_opened", "page": "55"},
+          {"name": "saved", "mode": "readback_match", "read_page": "54", "read_step": "54.4"}
+        ]}
+      },
+      "next_pages": {"on_proven": ["55.1"], "on_failure": ["54.4"]},
+      "why": "Zakat not applicable (P54_ZAKAT_STATUS 7): CDC refuses this press until the affidavit dialog (146) is submitted from 54.4's link (read 2026-11-07); document 82 follows."
+    }
+  }
+}

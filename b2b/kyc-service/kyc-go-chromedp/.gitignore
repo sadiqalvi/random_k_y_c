@@ -1,0 +1,27 @@
+# Local, sensitive test credentials — never commit.
+testdata/test_ids.json
+
+# Build output / binaries
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace / env
+go.work
+go.work.sum
+.env
+.env.local
+
+# Editor / OS cruft
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local synthetic model smoke reports
+testdata/*.local.json

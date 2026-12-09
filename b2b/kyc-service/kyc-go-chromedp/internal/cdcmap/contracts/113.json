@@ -1,0 +1,23 @@
+{
+  "page": "113",
+  "reviewed": "2026-11-26",
+  "note": "Account type dialog (cgp-account-type). The proof is keyed by the type being saved, not the type before.",
+  "actions": {
+    "Save": {
+      "request": "Save",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "no_active_submission", "value": true, "note": "the type changes only while nothing is submitted (owner, 2026-11-12; ERRATA E17)"},
+        {"type": "state_eq", "key": "dialog_link_from_page", "value": true, "note": "CDC's button opens it by script; cgp AccountTypeDialogURL finds no link on an existing account (#312)"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "type_on_identity", "mode": "item_value", "read_page": "50", "read_step": "50.1", "item": "P50_ACC_TYPE_CODE", "expected_values": ["ASN"]}]},
+        "NOR": {"all_of": [{"name": "type_on_identity", "mode": "item_value", "read_page": "50", "read_step": "50.1", "item": "P50_ACC_TYPE_CODE", "expected_values": ["NOR"]}]}
+      },
+      "why": "Page 50 shows CDC's type on every step (P50_ACC_TYPE_CODE). A switch to Normal brings the liveness check and Normal's documents (70, 73 or 74); the night's 9899 draft switches it (kyc-nightly-runs.md 5.3)."
+    }
+  }
+}

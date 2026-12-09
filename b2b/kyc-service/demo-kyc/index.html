@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KYC Demo</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --border: #2d3a4d;
+      --text: #e7ecf3;
+      --muted: #8b9bb4;
+      --accent: #3d8bfd;
+      --ok: #3dd68c;
+      --warn: #f5a524;
+      --err: #f31260;
+      --pending: #a78bfa;
+      --claimed: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1a2a44 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 1.25rem 1.5rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; }
+    header p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(340px, 520px) 1fr;
+      gap: 1rem;
+      padding: 1rem 1.5rem 2rem;
+      max-width: 1500px;
+    }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+    .stack { display: flex; flex-direction: column; gap: 0.75rem; }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+    section h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    section h3 {
+      margin: 0.75rem 0 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 650;
+    }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin: 0.45rem 0 0.15rem; }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #121a24;
+      color: var(--text);
+      font: inherit;
+    }
+    textarea { min-height: 2.4rem; resize: vertical; }
+    button {
+      cursor: pointer;
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+      margin-top: 0.4rem;
+    }
+    button.secondary { background: #243247; }
+    button.danger { background: #7a1f3a; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.45rem; }
+    .check { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.45rem; font-size: 0.85rem; color: var(--muted); }
+    .check input { width: auto; }
+    .status-pill {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: #243247;
+    }
+    .st-PENDING { background: #2a2150; color: var(--pending); }
+    .st-CLAIMED { background: #0c2d3f; color: var(--claimed); }
+    .st-COMPLETED { background: #0f2e22; color: var(--ok); }
+    .st-FAILED, .st-SUPERSEDED { background: #3a1424; color: var(--err); }
+    .st-RETRY { background: #3a2a10; color: var(--warn); }
+    #jobLive { margin: 0.5rem 0; font-size: 0.85rem; min-height: 1.3rem; }
+    .pipeline {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0;
+    }
+    .pipeline li {
+      flex: 1;
+      text-align: center;
+      padding: 0.45rem 0.3rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #121a24;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .pipeline li.on { color: #fff; }
+    .pipeline li.on-PENDING { background: #2a2150; color: var(--pending); }
+    .pipeline li.on-CLAIMED { background: #0c2d3f; color: var(--claimed); }
+    .pipeline li.on-COMPLETED { background: #0f2e22; color: var(--ok); }
+    #identityGate {
+      margin: 0.4rem 0 0.7rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    #identityGate.ready { color: var(--ok); font-weight: 650; }
+    .outcome {
+      margin-top: 0.4rem;
+      padding: 0.45rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0c121a;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 1.6rem;
+    }
+    .outcome.ok { border-color: #1f6a48; color: var(--ok); }
+    .outcome.fail { border-color: #7a1f3a; color: var(--err); }
+    .outcome.idle { color: var(--muted); }
+    #resultBox {
+      margin-top: 0.5rem;
+      background: #0c121a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.72rem;
+      white-space: pre-wrap;
+      max-height: 160px;
+      overflow: auto;
+    }
+    #logPanel {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.72rem;
+      line-height: 1.45;
+      background: #0c121a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.65rem;
+      height: calc(100vh - 8rem);
+      overflow: auto;
+      white-space: pre-wrap;
+      position: sticky;
+      top: 0.75rem;
+    }
+    .log-err { color: var(--err); }
+    .log-warn { color: var(--warn); }
+    .log-ok { color: var(--ok); }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+    .hidden { display: none !important; }
+    .hint { font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; }
+    .state-card {
+      background: #0c121a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .state-card span { color: var(--muted); }
+    .doc-row {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem;
+      margin-top: 0.4rem;
+      background: #121a24;
+      font-size: 0.8rem;
+    }
+    .doc-row .meta { color: var(--muted); font-size: 0.72rem; margin: 0.2rem 0 0.35rem; }
+    .doc-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.3rem; }
+    .doc-actions button { margin-top: 0.25rem; font-size: 0.75rem; padding: 0.4rem; }
+    .sub { border-top: 1px dashed var(--border); margin-top: 0.65rem; padding-top: 0.35rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KYC Demo</h1>
+    <p>
+      The KYC API and its worker run inside this demo process (<code>go run .</code>); one shared headless Chrome,
+      a separate browser context per applicant. Stop with Ctrl+C so Chrome closes too.
+      Session: <strong id="sessionId">—</strong>
+    </p>
+  </header>
+  <main>
+    <div class="stack">
+      <section>
+        <h2>1. Profile</h2>
+        <label>Mode</label>
+        <select id="mode">
+          <option value="p1">Profile 1 — draft (4210100000011)</option>
+          <option value="p2">Profile 2 — submitted (4210100000029)</option>
+          <option value="new">Create a new CDC ID</option>
+        </select>
+        <label>Broker (API key)</label>
+        <select id="broker">
+          <option value="KYC_DEV">Broker 1 — KYC_DEV</option>
+          <option value="KYC_DEV2">Broker 2 — KYC_DEV2 (another broker, same people)</option>
+        </select>
+        <div id="existingFields">
+          <label>CNIC</label>
+          <input id="cnic" readonly />
+          <label>Password</label>
+          <input id="password" type="password" readonly />
+        </div>
+        <div id="newFields" class="hidden">
+          <label>New CNIC (13 digits)</label>
+          <input id="newCnic" placeholder="42101XXXXXXXX" />
+          <label>Mobile</label>
+          <input id="newMobile" placeholder="03XXXXXXXXX" />
+          <label>Email</label>
+          <input id="newEmail" placeholder="you@example.com" />
+          <label>New password</label>
+          <input id="newPassword" type="password" />
+          <p>Sahulat account</p><input id="accountType" type="hidden" value="ASN" />
+        </div>
+        <p class="hint">API keys: KYC_DEV and KYC_DEV2, secret dev-secret. Each broker gets its own application for the same CNIC.</p>
+        <button id="btnHealth" class="secondary" type="button">Check API /readyz</button>
+        <div id="outHealth" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <h2>1b. Saved CDC password</h2>
+        <p class="hint">
+          The password is kept encrypted per person after the declaration and can be reused by another
+          broker once the applicant proves it. To try it without a real final submit:
+          (1) Broker 1 → <em>Save password</em> → <em>Dev: simulate accepted declaration</em>.
+          (2) Switch to Broker 2, tick <em>Send steps without the password</em>, press <em>Open warm session</em>:
+          it fails (not linked). (3) Press <em>Link</em> (proves the password) and try again: it works on the saved password.
+        </p>
+        <label class="check"><input id="useVault" type="checkbox" /> Send steps without the password (the worker injects the saved one)</label>
+        <div class="btn-grid">
+          <button id="btnVaultSave" type="button">Save password</button>
+          <button id="btnVaultLink" class="secondary" type="button">Link (prove password)</button>
+          <button id="btnVaultRetain" class="secondary" type="button">Dev: simulate accepted declaration</button>
+          <button id="btnVaultShow" class="secondary" type="button">Show application</button>
+          <button id="btnVaultUnlink" class="danger" type="button">Unlink this application</button>
+          <button id="btnVaultErase" class="danger" type="button">Erase saved password</button>
+        </div>
+        <div id="outVault" class="outcome idle">—</div>
+      </section>
+
+      <section id="signupSection" class="hidden">
+        <h2>2. New CDC ID — signup</h2>
+        <div class="btn-grid">
+          <button id="btnSignupWarm" type="button">1. Warm</button>
+          <button id="btnSignupIdentity" class="secondary" type="button">2. Identity</button>
+          <button id="btnSignupPassword" class="secondary" type="button">3. Password</button>
+          <button id="btnSignupOtp" class="secondary" type="button">4. Submit OTP</button>
+          <button id="btnSignupResend" class="secondary" type="button">Resend OTP</button>
+          <button id="btnSignupAcct" class="secondary" type="button">5. Continue Sahulat</button>
+          <button id="btnSignupBio" class="secondary" type="button">6. Biometric check</button>
+        </div>
+        <label>Registration codes (CDC sends one by email AND one by SMS; both are needed)</label>
+        <input id="signupOtpEmail" placeholder="Code from the email" />
+        <input id="signupOtpSms" placeholder="Code from the SMS" />
+        <div id="outSignup" class="outcome idle">Sahulat setup starts automatically after registration. Continue with Identity + forms below.</div>
+        <p class="hint">Signup routes on the same API (no second backend).</p>
+      </section>
+
+      <section>
+        <h2>3. Identity (page 50)</h2>
+        <div id="jobLive">Job: <span class="status-pill" id="statusPill">—</span> <span id="statusMeta"></span></div>
+        <ol class="pipeline" id="jobPipeline">
+          <li id="pipePENDING">1 PENDING</li>
+          <li id="pipeCLAIMED">2 CLAIMED</li>
+          <li id="pipeCOMPLETED">3 COMPLETED</li>
+        </ol>
+        <p id="identityGate">Open the warm session first. Email / mobile / IBAN stay locked until this job is COMPLETED.</p>
+
+        <h3>Read state (warm session)</h3>
+        <button id="btnWarm" type="button">Open warm session</button>
+        <div id="identityState" class="state-card">
+          <div>email: <span id="stEmail">—</span></div>
+          <div>mobile: <span id="stMobile">—</span></div>
+          <div>IBAN: <span id="stIban">—</span></div>
+          <div>verified: email=<span id="stEmailV">—</span> mobile=<span id="stMobileV">—</span> iban=<span id="stIbanV">—</span></div>
+          <div>next_step: <span id="stNext">—</span></div>
+        </div>
+        <div id="outReadState" class="outcome idle">—</div>
+
+        <fieldset id="identityActions" disabled>
+        <div class="sub">
+          <h3>Email</h3>
+          <label>Email</label>
+          <input id="otpEmail" placeholder="email@example.com" />
+          <button id="btnEmailSend" class="secondary" type="button">Send email OTP</button>
+          <div id="outEmailSend" class="outcome idle">—</div>
+          <label>OTP code</label>
+          <div class="row">
+            <input id="otpCode" placeholder="6-digit OTP" />
+            <button id="btnEmailVerify" class="secondary" type="button">Verify email OTP</button>
+          </div>
+          <div id="outEmailVerify" class="outcome idle">—</div>
+        </div>
+
+        <div class="sub">
+          <h3>Mobile</h3>
+          <label>Mobile</label>
+          <input id="mobileNumber" placeholder="03XXXXXXXXX" />
+          <label>belongs_to</label>
+          <select id="belongsTo">
+            <option value="Self">Self</option>
+            <option value="Father">Father (family)</option>
+            <option value="Husband">Husband (family)</option>
+            <option value="Mother">Mother (family)</option>
+            <option value="Son">Son (family)</option>
+            <option value="Daughter">Daughter (family)</option>
+            <option value="Business">Business</option>
+          </select>
+          <div id="relativeFields" class="hidden">
+            <label>relative_cnic</label>
+            <input id="relativeCnic" placeholder="13-digit CNIC" />
+            <label>relative_name</label>
+            <input id="relativeName" placeholder="Relative name" />
+            <label class="check"><input type="checkbox" id="mobileDecl" /> declaration_accepted</label>
+          </div>
+          <p id="businessMobileHint" class="hint hidden">
+            Business: mobile + OTP only here. Upload the company letterhead later under Documents
+            (kind <code>business_pmd_letter</code>) — do not enter relative CNIC/name on this step.
+          </p>
+          <button id="btnMobileSend" class="secondary" type="button">Send mobile OTP</button>
+          <div id="outMobileSend" class="outcome idle">—</div>
+          <label>Mobile OTP</label>
+          <div class="row">
+            <input id="mobileOtp" placeholder="6-digit OTP" />
+            <button id="btnMobileVerify" class="secondary" type="button">Verify mobile OTP</button>
+          </div>
+          <div id="outMobileVerify" class="outcome idle">—</div>
+        </div>
+
+        <div class="sub">
+          <h3>IBAN</h3>
+          <label>IBAN</label>
+          <input id="iban" placeholder="PK…" />
+          <button id="btnIbanVerify" class="secondary" type="button">Verify IBAN</button>
+          <div id="outIbanVerify" class="outcome idle">—</div>
+        </div>
+
+        <button id="btnRelease" class="secondary" type="button">Release warm session</button>
+        <div id="outRelease" class="outcome idle">—</div>
+        </fieldset>
+        <div id="resultBox">last job result</div>
+      </section>
+
+      <section>
+        <h2>4. Load portal data</h2>
+        <div class="btn-grid">
+          <button id="btnResume" class="secondary" type="button">Resume</button>
+          <button id="btnNadra" class="secondary" type="button">NADRA / prefill</button>
+          <button id="btnDocs" class="secondary" type="button">Document list</button>
+          <button id="btnClearLog" class="secondary" type="button">Clear on-screen log</button>
+        </div>
+        <div id="outResume" class="outcome idle">—</div>
+        <div id="outNadra" class="outcome idle">—</div>
+        <div id="outDocsList" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <div class="hint">
+          <strong>Draft mode:</strong> sections 5–11 are <em>saved</em> on our side (nothing reaches CDC)
+          until <strong>Submit application</strong> in section 12 sends everything in one job.
+          <label class="check"><input type="checkbox" id="liveMode" /> live mode — send each section to CDC immediately (old behaviour)</label>
+          <div id="draftSummary">sections saved: none · documents saved: none</div>
+        </div>
+        <h2>5. Personal (page 52)</h2>
+        <div class="row">
+          <div>
+            <label>salutation</label>
+            <select id="pSalutation" data-catalog="salutation" data-default="MR."></select>
+          </div>
+          <div>
+            <label>full_name</label>
+            <input id="pFullName" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>father_husband_relationship</label>
+            <select id="pFhRel" data-catalog="father_husband_relationship" data-default="FATHER"></select>
+          </div>
+          <div>
+            <label>father_husband_name</label>
+            <input id="pFhName" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>cnic_doc_type</label>
+            <select id="pDocType" data-catalog="uin_doc_type" data-default="smartid"></select>
+          </div>
+          <div>
+            <label>country_of_birth</label>
+            <select id="pCob" data-catalog="country_of_birth" data-default="PAK"></select>
+          </div>
+        </div>
+        <div class="row3">
+          <div>
+            <label>date_of_birth</label>
+            <input id="pDob" type="date" />
+          </div>
+          <div>
+            <label>gender</label>
+            <select id="pGender" data-catalog="gender" data-default="M"></select>
+          </div>
+          <div id="maritalWrap">
+            <label>marital_status <small>(CDC locks this for Sahulat)</small></label>
+            <select id="pMarital" data-catalog="marital_status" data-blank="1"></select>
+          </div>
+        </div>
+        <label>place_of_birth</label>
+        <input id="pPob" />
+        <label>permanent_address</label>
+        <input id="pAddr" />
+        <div class="row3">
+          <div>
+            <label>permanent_city <small>(CDC fills the province from it)</small></label>
+            <select id="pCity" data-catalog="permanent_city" data-blank="1"></select>
+          </div>
+          <div>
+            <label>permanent_country</label>
+            <select id="pCountry" data-catalog="permanent_country" data-default="PAK"></select>
+          </div>
+          <div>
+            <label>resident_status</label>
+            <div class="hint">RESIDENT PAKISTANI — the only value CDC offers; sent automatically</div>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="pMailDiff" /> mailing_differs</label>
+        <button id="btnPersonal" type="button">Submit personal</button>
+        <div id="outPersonal" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <h2>6. Profession (page 54.1)</h2>
+        <div class="row">
+          <div>
+            <label>source_of_income <small>(CDC calls it "Occupation")</small></label>
+            <select id="prSource" data-catalog="source_earning_income" data-blank="1"></select>
+          </div>
+          <div>
+            <label>gross_annual_income <small>(PKR; Sahulat income ranges)</small></label>
+            <select id="prIncome" data-catalog="gross_annual_income_normal" data-blank="1"></select>
+          </div>
+        </div>
+        <div id="otherSourceWrap" class="hidden">
+          <label>other_source_of_income <small>(optional)</small></label>
+          <input id="prOtherSource" placeholder="e.g. rental income" />
+        </div>
+        <div id="fundBlock" class="hidden">
+          <label>fund_provider <small>(who provides the funds you invest)</small></label>
+          <select id="prFundProvider" data-catalog="fund_provider" data-blank="1"></select>
+          <label class="check"><input type="checkbox" id="prUndertaking" /> undertaking_accepted <small>(CDC requires this tick for this occupation)</small></label>
+        </div>
+        <div id="employerBlock">
+        <label>profession_industry</label>
+        <select id="prIndustry" data-catalog="profession_occupation_industry" data-blank="1"></select>
+        <div id="industryOtherWrap">
+        <label>industry_other <small>(only for "Others (Please specify)")</small></label>
+        <input id="prIndustryOther" placeholder="e.g. Information Technology" />
+        </div>
+        <label>employer_or_business_name</label>
+        <input id="prEmployer" />
+        <div class="row">
+          <div>
+            <label>job_title</label>
+            <input id="prTitle" />
+          </div>
+          <div>
+            <label>department</label>
+            <input id="prDept" />
+          </div>
+        </div>
+        <label>employer_address</label>
+        <input id="prEmpAddr" />
+        <div class="row">
+          <div>
+            <label>employer_city</label>
+            <select id="prEmpCity" data-catalog="employer_city" data-blank="1"></select>
+          </div>
+          <div>
+            <label>employer_country</label>
+            <select id="prEmpCountry" data-catalog="employer_country" data-default="PAK"></select>
+          </div>
+        </div>
+        </div>
+        <div id="noEmployerNote" class="hint hidden">This occupation needs no employer, industry or job details on CDC.</div>
+        <button id="btnProfession" type="button">Submit profession</button>
+        <div id="outProfession" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <h2>7. Nominee (page 54.3)</h2>
+        <label class="check"><input type="checkbox" id="nomOptOut" checked /> Opt out (answers: null)</label>
+        <div id="nomineeFields" class="hidden">
+          <div class="row">
+            <div>
+              <label>relation</label>
+              <select id="nomRel" data-catalog="nominee" data-blank="1"></select>
+            </div>
+            <div>
+              <label>name</label>
+              <input id="nomName" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>cnic_or_passport</label>
+              <input id="nomCnic" />
+            </div>
+            <div>
+              <label>doc_type</label>
+              <select id="nomDoc">
+                <option value="CNIC">CNIC</option>
+                <option value="PASSPORT">PASSPORT</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>issue_date</label>
+              <input id="nomIssue" type="date" />
+            </div>
+            <div>
+              <label>contact_no</label>
+              <input id="nomContact" />
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="nomLife" checked /> lifetime</label>
+        </div>
+        <button id="btnNominee" type="button">Submit nominee</button>
+        <div id="outNominee" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <h2>8. Zakat (page 54.4)</h2>
+        <label>status</label>
+        <select id="zakStatus">
+          <option value="5">5 — Muslim Zakat Deductible</option>
+          <option value="6">6 — Muslim Non-Deductible (CZ-50)</option>
+          <option value="7">7 — Not Applicable (Affidavit)</option>
+        </select>
+        <div id="zakDateWrap" class="hidden">
+          <label>declaration_date</label>
+          <input id="zakDate" type="date" />
+        </div>
+        <button id="btnZakat" type="button">Submit zakat</button>
+        <div id="outZakat" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <h2>9. FATCA (page 55.1)</h2>
+        <label class="check"><input type="checkbox" id="faUsa" /> is_usa_person</label>
+        <label class="check"><input type="checkbox" id="faBorn" /> born_in_usa</label>
+        <label class="check"><input type="checkbox" id="faMail" /> usa_mail_address</label>
+        <div class="row">
+          <div>
+            <label>tax_residence_country</label>
+            <select id="faCountry" data-catalog="tax_residence_country" data-default="PAK"></select>
+          </div>
+          <div>
+            <label>tin</label>
+            <input id="faTin" />
+          </div>
+        </div>
+        <button id="btnFatca" type="button">Submit fatca</button>
+        <div id="outFatca" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <h2>10. SDD (page 55.2)</h2>
+        <label class="check"><input type="checkbox" id="sddPep" /> is_pep</label>
+        <div id="sddPepReasonWrap" class="hidden">
+          <label>pep reason</label>
+          <input id="sddPepReason" />
+        </div>
+        <label class="check"><input type="checkbox" id="sddRefused" /> account_open_refused</label>
+        <div id="sddRefusedReasonWrap" class="hidden">
+          <label>reason</label>
+          <input id="sddRefusedReason" />
+        </div>
+        <label class="check"><input type="checkbox" id="sddOffshore" /> offshore_tax_links</label>
+        <div id="sddOffshoreReasonWrap" class="hidden">
+          <label>reason</label>
+          <input id="sddOffshoreReason" />
+        </div>
+        <label class="check"><input type="checkbox" id="sddPrecious" /> deals_precious_items</label>
+        <div id="sddPreciousReasonWrap" class="hidden">
+          <label>reason</label>
+          <input id="sddPreciousReason" />
+        </div>
+        <label class="check"><input type="checkbox" id="sddDual" /> is_dual_national</label>
+        <div id="sddDualWrap" class="hidden">
+          <label>second_nationality</label>
+          <select id="sddSecondNat" data-catalog="country_nationality2" data-blank="1"></select>
+        </div>
+        <button id="btnSdd" type="button">Submit sdd</button>
+        <div id="outSdd" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <h2>11. Documents</h2>
+        <p class="hint">List first, then View / Upload / Delete per row. Kinds from DocumentPages.</p>
+        <button id="btnDocsRefresh" class="secondary" type="button">Refresh document list</button>
+        <div id="docsList"></div>
+        <div id="outDocsAction" class="outcome idle">—</div>
+      </section>
+
+      <section>
+        <h2>12. Review + Declaration</h2>
+        <label>review dialog_url (from resume links[90])</label>
+        <input id="reviewUrl" placeholder="filled by Resume when available" />
+        <button id="btnReview" type="button">Review close</button>
+        <div id="outReview" class="outcome idle">—</div>
+        <label>declaration dialog_url (from resume links[86])</label>
+        <input id="declUrl" placeholder="filled by Resume when available" />
+        <label>applicant_name</label>
+        <input id="declName" />
+        <label class="check"><input type="checkbox" id="declDocs" /> documents_confirmed</label>
+        <label class="check"><input type="checkbox" id="declAccept" /> declaration_accepted</label>
+        <label class="check"><input type="checkbox" id="subConsent" checked /> consent to share the profile with the broker + accept terms (page 62)</label>
+        <button id="btnSubmitApp" type="button">Submit application (sends every saved section + document to CDC)</button>
+        <div id="outSubmitApp" class="outcome idle">—</div>
+        <p class="hint">Or drive review / declaration one at a time (live, needs the dialog URLs from Resume):</p>
+        <button id="btnDeclaration" type="button">Submit declaration</button>
+        <div id="outDeclaration" class="outcome idle">—</div>
+        <p class="hint">Declaration succeeds only when CDC redirects with congratulation.</p>
+      </section>
+    </div>
+
+    <section>
+      <h2>Live log (also written to demo-kyc/logs/)</h2>
+      <div id="logPanel"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

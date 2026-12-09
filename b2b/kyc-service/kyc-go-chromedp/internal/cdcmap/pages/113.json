@@ -1,0 +1,17 @@
+{
+  "id": "113",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/cgp-account-type",
+  "fields": {
+    "P113_ACCOUNT_TYPE": {
+      "name": "P113_ACCOUNT_TYPE",
+      "kind": "input"
+    }
+  },
+  "actions": {
+    "Save": {
+      "request": "Save",
+      "redirect": true
+    }
+  },
+  "dynamic_url": true
+}

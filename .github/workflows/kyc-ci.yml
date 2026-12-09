@@ -1,0 +1,55 @@
+# KYC Tier 1: the same job as pypsx-cleaned's ci.yml `kyc-service` (KYC overhaul 5.5, owner
+# 2026-11-27): nginx and runbook parity, then the pre-live gate with a Postgres service (the
+# master files, go vet, go test ./..., every ledger test, TestCDCContract*). Tier 2, the full
+# rehearsal, is kyc-rehearsal.yml.
+#
+# This repository is the KYC working copy (owner, 2026-12-09): KYC changes are checked here and
+# deployed to Oracle from here until the product is final; then they go back to pypsx-cleaned.
+name: KYC CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: kyc-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kyc-service:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: pg
+          POSTGRES_DB: kyc_agent_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d kyc_agent_test"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    defaults:
+      run:
+        working-directory: b2b/kyc-service/kyc-go-chromedp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: b2b/kyc-service/kyc-go-chromedp/go.mod
+          cache-dependency-path: b2b/kyc-service/kyc-go-chromedp/go.sum
+      - name: nginx and runbook parity (tools/dev/kyc_parity.py)
+        working-directory: .
+        run: python3 tools/dev/kyc_parity.py && python3 tools/dev/kyc_parity_test.py
+      - name: the pre-live gate (go vet, go test ./... with Postgres, ledger, CDC contract)
+        # The Chrome tests start a real browser. Ubuntu 24.04 runners block the user
+        # namespaces Chrome's sandbox needs, so it aborts at start-up without this.
+        env:
+          KYC_CHROME_NO_SANDBOX: "true"
+          KYC_TEST_DATABASE_URL: postgres://postgres:pg@127.0.0.1:5432/kyc_agent_test?sslmode=disable
+        run: bash ../../../tools/dev/kyc-prelive.sh

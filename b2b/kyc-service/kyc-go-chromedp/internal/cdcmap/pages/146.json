@@ -1,0 +1,17 @@
+{
+  "id": "146",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/affidavit-solemn-affirmation-form",
+  "fields": {
+    "P146_RELIGION": {
+      "name": "P146_RELIGION",
+      "kind": "state"
+    }
+  },
+  "actions": {
+    "Submit": {
+      "request": "Submit",
+      "redirect": true
+    }
+  },
+  "dynamic_url": true
+}

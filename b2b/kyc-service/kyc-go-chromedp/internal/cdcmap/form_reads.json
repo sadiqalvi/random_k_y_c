@@ -1,0 +1,1250 @@
+{
+ "_about": "CDC's Sahulat form as read live: each step's items in page order (structure and CDC's own labels only, never values), the items CDC shows on other profiles or after other answers, and each page's buttons. Edit when CDC is read again, then regenerate the form list: UPDATE_FORM_LIST=1 go test ./internal/api -run TestFormList (docs/CDC_FORM_LIST.md).",
+ "reads": {
+  "2026-10-28": "pages 52-55, owner's Sahulat test account, form_pages read (schema job), inputs in page order, hidden inputs left out",
+  "2026-10-30": "page 62 opened from the document hub, item names in page order, hidden ones included, the first 60 only (steps.hubForwardProbe); buttons from steps.pageButtons, 2026-10-29 and 2026-10-30",
+  "2026-10-30 evening": "page 86 (the declaration pop-up, `info`) from the owner's own browser (Fiddler, a correction resubmit), item names in page order, its buttons and requests; page 62's recorded-request view from the worker's page read at 21:13 (ids, kind, shown/required/locked; first 21 items logged)"
+ },
+ "steps": [
+  {
+   "step": "52.1",
+   "section": "Personal information",
+   "read": "2026-10-28",
+   "items": [
+    {
+     "id": "P52_FULL_NAME",
+     "type": "text",
+     "label": "Full Name of Applicant",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_FATHER_HUSBAND_NAME",
+     "type": "text",
+     "label": "Father's/Husband's Name",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_UIN_DOC_TYPE",
+     "type": "select",
+     "label": "Identification Document Type",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_UIN",
+     "type": "text",
+     "label": "CNIC/ SNIC",
+     "visible": true,
+     "required": true,
+     "readonly": true
+    },
+    {
+     "id": "P52_UIN_DATE_OF_ISSUANCE",
+     "type": "text",
+     "label": "Date of Issuance",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_UIN_DATE_OF_EXPIRY",
+     "type": "text",
+     "label": "Date of Expiry",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_UIN_LIFETIME",
+     "type": "checkbox",
+     "label": "Lifetime",
+     "visible": true,
+     "required": false,
+     "readonly": false
+    },
+    {
+     "id": "P52_COUNTRY_OF_BIRTH",
+     "type": "select",
+     "label": "Country of Birth",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_DATE_OF_BIRTH",
+     "type": "text",
+     "label": "Date of Birth",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_GENDER",
+     "type": "select",
+     "label": "Gender",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_PLACE_OF_BIRTH",
+     "type": "text",
+     "label": "Place of Birth",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    }
+   ],
+   "not_on_read": [
+    {
+     "id": "P52_FATHER_HUSBAND_RELATIONSHIP",
+     "type": "select",
+     "label": "Father/Husband Relationship",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_MARITAL_STATUS",
+     "type": "select",
+     "label": "Marital Status",
+     "visible": true,
+     "required": true,
+     "readonly": true
+    },
+    {
+     "id": "P52_MOTHER_NAME",
+     "type": "text",
+     "label": "Mother's Maiden Name",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P52_SALUTATION",
+     "type": "select",
+     "label": "Salutation",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    }
+   ]
+  },
+  {
+   "step": "52.2",
+   "section": "Address",
+   "read": "2026-10-28",
+   "items": [
+    {
+     "id": "P52_CURRENT_MAILING_ADDRESS",
+     "type": "text",
+     "label": "Current Mailing Address",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_CURRENT_MAILING_COUNTRY",
+     "type": "select",
+     "label": "Mailing Address Country",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_CURRENT_MAILING_CITY",
+     "type": "select",
+     "label": "Mailing Address City",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_CURRENT_MAILING_PROVINCE",
+     "type": "select",
+     "label": "Mailing Address Province",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_RESIDENT_STATUS",
+     "type": "select",
+     "label": "Resident Status",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    }
+   ],
+   "not_on_read": [
+    {
+     "id": "P52_LANDLINE_OFFICE",
+     "type": "text",
+     "label": "Landline Office",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P52_LANDLINE_RESIDENTIAL",
+     "type": "text",
+     "label": "Landline Residential",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P52_PERMANENT_ADDRESS",
+     "type": "text",
+     "label": "Permanent Address",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_PERMANENT_CITY",
+     "type": "select",
+     "label": "Permanent Address City",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_PERMANENT_COUNTRY",
+     "type": "select",
+     "label": "Permanent Address Country",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P52_PERMANENT_PROVINCE",
+     "type": "select",
+     "label": "Permanent Address Province",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    }
+   ]
+  },
+  {
+   "step": "54.1",
+   "section": "Occupation and income",
+   "read": "2026-10-28",
+   "items": [
+    {
+     "id": "P54_SOURCE_EARNING_INCOME",
+     "type": "select",
+     "label": "Occupation",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_OTHER_SOURCE_EARNING_INCOME",
+     "type": "text",
+     "label": "Other Source of Income",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P54_FUND_PROVIDER",
+     "type": "select",
+     "label": "Relation of Fund Provider / Beneficial Owner",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P54_GROSS_ANNUAL_INCOME",
+     "type": "select",
+     "label": "Gross Annual Income",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_NAME_OF_EMPLOYER_BUSINESS",
+     "type": "text",
+     "label": "Name of Employer / Business",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_RETIRED_LABEL",
+     "type": "display",
+     "label": "Submit Proof of Retirement document in the Documents section",
+     "visible": false,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P54_STUDENT_LABEL",
+     "type": "display",
+     "label": "Submit Student Card in the Other Documents section",
+     "visible": false,
+     "required": false,
+     "readonly": true
+    }
+   ],
+   "not_on_read": [
+    {
+     "id": "P54_ACCEPTANCE",
+     "type": "checkbox",
+     "label": "Undertaking (fund provider); seen live 2026-10-30 after a student occupation was saved, 5th shown item",
+     "visible": true
+    },
+    {
+     "id": "P54_DEPARTMENT",
+     "type": "text",
+     "label": "Department",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_EMPLOYER_ADDRESS",
+     "type": "text",
+     "label": "Address of Employer / Business",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_EMPLOYER_CITY",
+     "type": "select",
+     "label": "Employer/Business City",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_EMPLOYER_COUNTRY",
+     "type": "select",
+     "label": "Employer/Business Country",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_INDUSTRY_OTHER",
+     "type": "text",
+     "label": "Occupation Industry Other",
+     "visible": false,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P54_JOB_TITLE",
+     "type": "text",
+     "label": "Job Title / Designation",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+     "type": "radio",
+     "label": "Occupation Industry",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    }
+   ]
+  },
+  {
+   "step": "54.3",
+   "section": "Nominee",
+   "read": "2026-10-28",
+   "items": [
+    {
+     "id": "P54_NOMINEE",
+     "type": "select",
+     "label": "Relation To The Main Applicant",
+     "visible": true,
+     "required": false,
+     "readonly": false
+    },
+    {
+     "id": "P54_NOMINEE_NAME",
+     "type": "text",
+     "label": "Name of Nominee",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_NOM_DOC_TYPE",
+     "type": "select",
+     "label": "Nominee Identification Document Type",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_NOMINEE_NIC",
+     "type": "text",
+     "label": "Nominee CNIC/SNIC/Passport",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_NOM_PLACE_ISSUE",
+     "type": "text",
+     "label": "Place of Issue",
+     "visible": false,
+     "required": true,
+     "readonly": true
+    },
+    {
+     "id": "P54_NOM_CONTACT_NO",
+     "type": "text",
+     "label": "Contact No.",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_NOM_ISSUE_DATE",
+     "type": "text",
+     "label": "Issue Date of CNIC/Passport",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_NOM_EXPIRY_DATE",
+     "type": "text",
+     "label": "Expiry Date of CNIC/Passport",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_NOM_LIFETIME",
+     "type": "checkbox",
+     "label": "Lifetime",
+     "visible": false,
+     "required": false,
+     "readonly": false
+    },
+    {
+     "id": "P54_NOM_LABEL",
+     "type": "display",
+     "label": "Submit Nominee CNIC/SNIC/Passport in the Documents section",
+     "visible": false,
+     "required": false,
+     "readonly": true
+    }
+   ],
+   "not_on_read": []
+  },
+  {
+   "step": "54.4",
+   "section": "Zakat",
+   "read": "2026-10-28",
+   "items": [
+    {
+     "id": "P54_ZAKAT_STATUS",
+     "type": "select",
+     "label": "Zakat Status",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_ZAKAT_DECLARATION_DATE",
+     "type": "text",
+     "label": "Declaration Date",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_ZAKAT_RELIGION",
+     "type": "text",
+     "label": "Religion",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P54_ZAKAT_LABEL_NON_DEDUCT",
+     "type": "display",
+     "label": "Please note that to avail Zakat exemption it is mandatory to upload the Zakat Declaration Form in the Documents section in accordance with the Zakat & Ushr Ordinances and applicable rules and regulations.If you do not currently have the Zakat Declaration Form, you may proceed account opening with “Muslim Zakat Deductible” status. This status can be updated at a later date to “Muslim Zakat Non-Deductible”, and the Zakat Declaration Form shall be required to be uploaded on the AsaanConnect portal or submitted to the intermediary(ies) maintaining your account(s).Download Zakat Form Guidelines",
+     "visible": false,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P54_ZAKAT_LABEL_NOT_APP",
+     "type": "display",
+     "label": "Please carefully read and submit correct details in the electronic Affidavit / Solemn Affirmation Form by clicking here.",
+     "visible": false,
+     "required": false,
+     "readonly": true
+    }
+   ],
+   "not_on_read": []
+  },
+  {
+   "step": "55.1",
+   "section": "FATCA",
+   "read": "2026-10-28",
+   "items": [
+    {
+     "id": "P55_USA_PERSON",
+     "type": "radio",
+     "label": "Are You A US Citizen/Resident/Green Card Holder?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_USA_PASSPORT_NUMBER",
+     "type": "text",
+     "label": "USA Passport Number",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_USA_TIN",
+     "type": "text",
+     "label": "USA Taxpayer Identification Number (TIN)",
+     "visible": false,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_USA_BIRTH",
+     "type": "radio",
+     "label": "Is Your Country Of Birth USA?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_USA_ADDRESS",
+     "type": "radio",
+     "label": "Do You Have Any Power Of Attorney/ Authorized Signatory/ Mandate Holder Having USA Address?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_USA_MAIL_ADDRESS",
+     "type": "radio",
+     "label": "Do You Have USA Residence/ Mailing/ Sole Hold Mail Address?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_USA_TELEPHONE_NUMBER",
+     "type": "radio",
+     "label": "Do You Have USA Telephone Number?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_TAX_RESIDENCE_COUNTRY",
+     "type": "select",
+     "label": "Country of Tax Residence (If Country Of Residence Is Other Than USA)",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_TIN",
+     "type": "text",
+     "label": "Taxpayer Identification Number (Enter N/A If Not Applicable)",
+     "visible": true,
+     "required": true,
+     "readonly": true
+    },
+    {
+     "id": "P55_FATCA",
+     "type": "display",
+     "label": "FATCA",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P55_FATCA_LABEL",
+     "type": "display",
+     "label": "Submit FATCA - Form W-9 in the Documents section",
+     "visible": false,
+     "required": false,
+     "readonly": true
+    }
+   ],
+   "not_on_read": []
+  },
+  {
+   "step": "55.2",
+   "section": "Due diligence",
+   "read": "2026-10-28",
+   "items": [
+    {
+     "id": "P55_PEP",
+     "type": "radio",
+     "label": "Are You A Public Figure/ Politically Exposed Person/ Family Member/ Close Associate Of PEP?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_PEP_YES_REASON",
+     "type": "text",
+     "label": "If Yes, Please Provide Details",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P55_ACCOUNT_OPEN_REFUSED",
+     "type": "radio",
+     "label": "Has Any Financial Institution Ever Refused To Open Your Account?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_ACCOUNT_OPEN_REFUSED_REASON",
+     "type": "text",
+     "label": "If Yes, Please Provide Details",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P55_LINK_OFFSHORE_TAX_COUNTRIES",
+     "type": "radio",
+     "label": "Do You Have Any Financial Links To Offshore Tax Haven Countries?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_LINK_OFFSHORE_TAX_REASON",
+     "type": "text",
+     "label": "If Yes, Please Provide Details",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P55_DEAL_PRECIOUS_ITEMS",
+     "type": "radio",
+     "label": "Do You Deal In High Value Items Such As Silver, Gold, Real Estate, Etc.?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_DEAL_PRECIOUS_ITEMS_REASON",
+     "type": "text",
+     "label": "If Yes, Please Provide Details",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    },
+    {
+     "id": "P55_DUAL_NATIONAL",
+     "type": "radio",
+     "label": "Are You A Dual National?",
+     "visible": true,
+     "required": true,
+     "readonly": false
+    },
+    {
+     "id": "P55_COUNTRY_NATIONALITY2",
+     "type": "select",
+     "label": "Country of Dual Nationality",
+     "visible": true,
+     "required": false,
+     "readonly": true
+    }
+   ],
+   "not_on_read": []
+  },
+  {
+   "step": "62",
+   "section": "Asset class and broker",
+   "read": "2026-10-30",
+   "names_only": true,
+   "items": [
+    {
+     "id": "P62_PROFILE_INITIAL_SUBMIT"
+    },
+    {
+     "id": "P62_NEW_1"
+    },
+    {
+     "id": "P62_NEW_2"
+    },
+    {
+     "id": "P62_CODE"
+    },
+    {
+     "id": "P62_ASSET_ELEMENTID"
+    },
+    {
+     "id": "P62_DOC_COUNT_ENHANCEMENT3"
+    },
+    {
+     "id": "P62_IS_EDIT"
+    },
+    {
+     "id": "P62_DISABLED"
+    },
+    {
+     "id": "P62_NAMEE_VALUE"
+    },
+    {
+     "id": "P62_UPDATE_CHECK"
+    },
+    {
+     "id": "P62_DISABLE"
+    },
+    {
+     "id": "P62_ACCOUNT_TYPE"
+    },
+    {
+     "id": "P62_PROFIT_SHARING_NARRATION_EXISTS"
+    },
+    {
+     "id": "P62_DOCS_UPLOADED"
+    },
+    {
+     "id": "P62_DOC1_VER_ENHCMT3"
+    },
+    {
+     "id": "P62_DOC2_VER_ENHCMT3"
+    },
+    {
+     "id": "P62_DOC3_VER_ENHCMT3"
+    },
+    {
+     "id": "P62_DOC4_VER_ENHCMT3"
+    },
+    {
+     "id": "P62_NAME"
+    },
+    {
+     "id": "P62_PROFILE_STATUS"
+    },
+    {
+     "id": "P62_BOTH_SAHULAT_TXT"
+    },
+    {
+     "id": "P62_CDS_SAHULAT_CGP_NORMAL"
+    },
+    {
+     "id": "P62_CDS_NORMAL_CGP_SAHULAT"
+    },
+    {
+     "id": "P62_CDS_NORMAL_CGP_SAHULAT_BROKERFLOW"
+    },
+    {
+     "id": "P62_TRANSACTION_ID_2"
+    },
+    {
+     "id": "P62_TRANSACTION_YEAR_2"
+    },
+    {
+     "id": "P62_NOR_MF"
+    },
+    {
+     "id": "P62_CDS_ACCOUNT_TYPE"
+    },
+    {
+     "id": "P62_NEXT_PROCESS_1"
+    },
+    {
+     "id": "P62_NEXT_PROCESS_2"
+    },
+    {
+     "id": "P62_NEXT_PROCESS_3"
+    },
+    {
+     "id": "P62_NEXT_PROCESS_4"
+    },
+    {
+     "id": "P62_NEXT_PROCESS_5"
+    },
+    {
+     "id": "P62_IS_NEW"
+    },
+    {
+     "id": "P62_ASSET_CLASS"
+    },
+    {
+     "id": "P62_INTERMEDIARY_CATEGORY_STP"
+    },
+    {
+     "id": "P62_INTERMEDIARY_NAME"
+    },
+    {
+     "id": "P62_BROKER_CLASSIFICATION"
+    },
+    {
+     "id": "P62_PROFILE"
+    },
+    {
+     "id": "P62_JOINT_ACC"
+    },
+    {
+     "id": "P62_JH_1"
+    },
+    {
+     "id": "P62_JH_2"
+    },
+    {
+     "id": "P62_JH_3"
+    },
+    {
+     "id": "P62_CONTACT_PERSON"
+    },
+    {
+     "id": "P62_INV_ACCOUNT"
+    },
+    {
+     "id": "P62_NO_OF_ACCOUNT"
+    },
+    {
+     "id": "P62_TRADING"
+    },
+    {
+     "id": "P62_NO_OF_TRADE"
+    },
+    {
+     "id": "P62_CONSENT"
+    },
+    {
+     "id": "P62_ACCEPTANCE"
+    },
+    {
+     "id": "P62_ACCEPTANCE_IPS"
+    },
+    {
+     "id": "P62_INTDOC"
+    },
+    {
+     "id": "P62_AGE_BRACKET"
+    },
+    {
+     "id": "P62_TIME_HORIZON_INVESTMENT"
+    },
+    {
+     "id": "P62_RISK_APPETITE"
+    },
+    {
+     "id": "P62_PRIMARY_OBJECTIVE_INVESTMENT"
+    },
+    {
+     "id": "P62_MONTHLY_INCOME_PROPORTION"
+    },
+    {
+     "id": "P62_EXPERIENCE_MATTERS_INVESTMENT"
+    },
+    {
+     "id": "P62_INVESTMENT_AMOUNT"
+    },
+    {
+     "id": "P62_YOUR_INVESTMENT_BASED_ON"
+    }
+   ],
+   "not_on_read": [
+    {
+     "id": "P62_INTERMEDIARY_CATEGORY",
+     "type": "radio",
+     "label": "Intermediary category (the page opened after approval)"
+    },
+    {
+     "id": "P62_TRANSACTION_YEAR",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_TRANSACTION_ID",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_STATUS",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_REJECT_REMARKS",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_RECORD_CREATION_DATE",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_STATUS_DATE",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_PROFILE2",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_ACCOUNT_NUMBER",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_CLIENT_CODE",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_IS_JOINT",
+     "type": "checkbox",
+     "readonly": true,
+     "visible": false,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_JH1_UIN",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_JH2_UIN",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_JH3_UIN",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_JH1_CONSENT",
+     "type": "checkbox",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_JH2_CONSENT",
+     "type": "checkbox",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_JH3_CONSENT",
+     "type": "checkbox",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_CONTACT_PERSON2",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_OPERATION_OF_ACCOUNT",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_OPERATION_OF_TRADE",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_OPERATION_OF_ACCOUNT_OTHER",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_OPERATION_OF_TRADE_OTHER",
+     "type": "text",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_CONSENT2",
+     "type": "checkbox",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_ACCEPTANCE2_1",
+     "type": "checkbox",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_INTDOC_1",
+     "type": "checkbox",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    },
+    {
+     "id": "P62_INTDOC_1_1",
+     "type": "checkbox",
+     "readonly": true,
+     "visible": true,
+     "label": "recorded-request view (read 2026-10-30 21:13): shown read-only once a broker request is recorded"
+    }
+   ]
+  },
+  {
+   "step": "86",
+   "section": "Declaration (pop-up)",
+   "read": "2026-10-30",
+   "names_only": true,
+   "items": [
+    {
+     "id": "P86_DECLARATION"
+    },
+    {
+     "id": "P86_DECLARATION_HIDDENVALUE"
+    },
+    {
+     "id": "P86_DOCS_CHECK"
+    },
+    {
+     "id": "P86_NAME"
+    }
+   ],
+   "not_on_read": []
+  }
+ ],
+ "buttons": [
+  {
+   "step": "52.1",
+   "label": "Next",
+   "request": "Next_Personal",
+   "role": "forward"
+  },
+  {
+   "step": "52.1",
+   "label": "Save As Draft",
+   "request": "Save_as_Draft_Personal",
+   "role": "draft"
+  },
+  {
+   "step": "52.1",
+   "request": "Proceed",
+   "role": "other"
+  },
+  {
+   "step": "52.2",
+   "request": "Proceed_mobile",
+   "role": "forward"
+  },
+  {
+   "step": "52.2",
+   "request": "Save_as_Draft_Contact",
+   "role": "draft"
+  },
+  {
+   "step": "52.2",
+   "request": "Previous_Contact",
+   "role": "back"
+  },
+  {
+   "step": "52.2",
+   "request": "Proceed",
+   "role": "other"
+  },
+  {
+   "step": "54.1",
+   "request": "Next_profession",
+   "role": "forward"
+  },
+  {
+   "step": "54.1",
+   "request": "Save_as_Draft_profession",
+   "role": "draft",
+   "note": "pressed first when the undertaking box is not on the page (known-issues #248)"
+  },
+  {
+   "step": "54.3",
+   "request": "Next_nominee",
+   "role": "forward"
+  },
+  {
+   "step": "54.3",
+   "request": "Save_as_Draft_nominee",
+   "role": "draft"
+  },
+  {
+   "step": "54.3",
+   "request": "Previous_nominee",
+   "role": "back"
+  },
+  {
+   "step": "54.4",
+   "request": "Proceed_mobile",
+   "role": "forward"
+  },
+  {
+   "step": "54.4",
+   "request": "Save_as_Draft_zakat",
+   "role": "draft"
+  },
+  {
+   "step": "54.4",
+   "request": "Previous_zakat",
+   "role": "back"
+  },
+  {
+   "step": "54.4",
+   "request": "Proceed",
+   "role": "other"
+  },
+  {
+   "step": "55.1",
+   "label": "Proceed to Next Step",
+   "request": "Proceed_mobile_FATCA",
+   "role": "forward",
+   "note": "was Next_FATCA until 2026-10-29 (map alternative, known-issues #249)"
+  },
+  {
+   "step": "55.1",
+   "label": "Next Step",
+   "request": "Proceed_mobile_1_FATCA",
+   "role": "other",
+   "hidden": true
+  },
+  {
+   "step": "55.1",
+   "request": "Save_as_Draft_fatca",
+   "role": "draft"
+  },
+  {
+   "step": "55.2",
+   "request": "Proceed_mobile",
+   "role": "forward"
+  },
+  {
+   "step": "55.2",
+   "request": "Save_as_Draft_sdd",
+   "role": "draft"
+  },
+  {
+   "step": "56",
+   "label": "Submit Asset Class",
+   "role": "forward",
+   "note": "sends no request: its script opens page 62 (cgp-asset-class); nothing is submitted (2026-10-30, known-issues #252)"
+  },
+  {
+   "step": "56",
+   "label": "Save As Draft",
+   "request": "Save_as_Draft",
+   "role": "draft"
+  },
+  {
+   "step": "56",
+   "label": "Back",
+   "role": "back"
+  },
+  {
+   "step": "62",
+   "label": "Submit Profile",
+   "request": "Submit",
+   "role": "forward",
+   "note": "opens the declaration (page 86); its Submit (Update) submits the profile with the broker request (2026-10-30, known-issues #267)"
+  },
+  {
+   "step": "62",
+   "label": "Save As Draft",
+   "request": "Draft",
+   "role": "draft"
+  },
+  {
+   "step": "62",
+   "label": "Submit Update Request",
+   "request": "Submit_Update",
+   "role": "other",
+   "hidden": true,
+   "note": "likely CDC's corrections resubmit; not used yet"
+  },
+  {
+   "step": "86",
+   "label": "Submit",
+   "request": "Update",
+   "role": "forward",
+   "note": "the submit: apex.submit({request:'Update'}) (map: alternative of Submit). Opened from page 62's \"Submit Profile\" (new order) or the hub (old order, corrections); CDC answers by opening its congratulation dialog (known-issues #265, #267)"
+  },
+  {
+   "step": "86",
+   "label": "Review",
+   "role": "other",
+   "note": "opens the review dialog (page 90)"
+  },
+  {
+   "step": "86",
+   "label": "Cancel",
+   "role": "back"
+  },
+  {
+   "step": "62",
+   "label": "Submit Profile",
+   "role": "forward",
+   "note": "on the recorded-request view: no request; its script opens the declaration (page 86). pyPSX takes the info link from the page (known-issues #268)"
+  }
+ ]
+}

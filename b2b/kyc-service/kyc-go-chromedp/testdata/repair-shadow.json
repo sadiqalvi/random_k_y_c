@@ -1,0 +1,21 @@
+{
+  "definition": {
+    "account_type": "ASN",
+    "rules": [
+      {
+        "id": "personal-next",
+        "page": "personal",
+        "selector": "#btn_Next",
+        "success": "profession"
+      }
+    ]
+  },
+  "evidence": {
+    "base_version": "e3e5de1546500d6397432792ddc6cdb87be69d17840b567d17679721ec99f2ec",
+    "rule_id": "personal-next",
+    "control_ids": [
+      "btn_Cancel",
+      "btn_Proceed"
+    ]
+  }
+}

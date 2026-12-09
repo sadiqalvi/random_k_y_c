@@ -1,0 +1,23 @@
+{
+  "page": "146",
+  "reviewed": "2026-11-26",
+  "note": "Zakat affidavit (solemn affirmation), opened from 54.4's link when the zakat status is not applicable (7).",
+  "actions": {
+    "Submit": {
+      "request": "Submit",
+      "source": "map",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "dialog_link_from_page", "value": true, "note": "the link on 54.4, signed per render"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "back_on_zakat", "mode": "page_opened", "page": "54"}]},
+        "NOR": {"all_of": [{"name": "back_on_zakat", "mode": "page_opened", "page": "54"}]}
+      },
+      "next_pages": {"on_proven": ["54.4"]},
+      "why": "CDC refuses 54.4's forward press until this is submitted (read 2026-11-07); the press after it is 54.4's own proof. Document 82 (PDF, 600 KB) follows on the hub."
+    }
+  }
+}

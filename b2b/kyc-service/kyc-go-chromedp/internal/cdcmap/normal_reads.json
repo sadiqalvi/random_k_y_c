@@ -1,0 +1,4589 @@
+{
+ "_about": "CDC pages 50, 52, 54, 55 and 62 as a Normal account shows them: structure only (ids, kinds, flags, list digests), never a value or label. Read live 2026-11-06 and 2026-11-07 by the read-only walk on test account 9899, switched from Sahulat to Normal on 2026-11-06 (profession business, zakat not applicable with the affidavit sent, nominee saved). 50.4 and 62.1 were read on 2026-11-07, after the owner did the liveness check and uploaded the documents. cmd/cdcmap-build makes them \"NOR:<step>\" variants.",
+ "read": "2026-11-07",
+ "steps": {
+  "50.1": [
+   {
+    "id": "P50_ACCOUNT_TYPE_CODE_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ACC_TYPE_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BIO_AREA_DOI_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BIO_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BIO_CHECK_NADRA_TABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BIO_NEXT_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BRANCH_BIOMETRIC",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE_EMAIL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE_SMS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAIL_VERIFIED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAIL_VERIFIED1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IBAN_DISABLE_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_MOB_NADRA_EMAIL_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NADRA_VERIFIED1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NADRA_VERIFIED_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NADRA_VERIFIED_VAL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_PMD_VERIFIED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_PMD_VERIFIED11",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_RAAST_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_UIN",
+    "kind": "text",
+    "readonly": true,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P50_UIN_DATE_OF_ISSUE",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P50_UIN_DATE_OF_ISSUE_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "50.2": [
+   {
+    "id": "P50_ACCOUNT_TYPE_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ACC_TYPE_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BIO_AREA_DOI_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BRANCH_BIOMETRIC",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE_EMAIL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE_SMS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAIL_ADDRESS",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P50_EMAIL_NEXT_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAIL_STATUS",
+    "kind": "textarea",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P50_EMAIL_STATUS_NON_VER",
+    "kind": "textarea",
+    "readonly": true,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAIL_VERIFIED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAIL_VERIFIED_VAL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAL_VERIFIED1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IBAN_DISABLE_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_MOB_NADRA_EMAIL_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NADRA_VERIFIED_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_PMD_VERIFIED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_RAAST_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "50.3": [
+   {
+    "id": "P50_ACC_TYPE_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BELONG_TO",
+    "kind": "hidden",
+    "readonly": false,
+    "required": true,
+    "visible": false
+   },
+   {
+    "id": "P50_BIO_AREA_DOI_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BRANCH_BIOMETRIC",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DECLARATION",
+    "kind": "checkbox",
+    "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45",
+    "readonly": true,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DECLARATION_HIDDENVALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DECL_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE_EMAIL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE_SMS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAIL_VERIFIED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IBAN_DISABLE_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_MOBILE_NUMBER",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P50_MOB_NADRA_EMAIL_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NADRA_VERIFIED_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_PMD_NEXT_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_PMD_STATUS",
+    "kind": "textarea",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P50_PMD_STATUS_NON_VER",
+    "kind": "textarea",
+    "readonly": true,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_PMD_VERIFIED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_PMD_VERIFIED1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_RAAST_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_RELATIVE_CNIC",
+    "kind": "hidden",
+    "readonly": false,
+    "required": true,
+    "visible": false
+   },
+   {
+    "id": "P50_RELATIVE_NAME_COMPANY_NAME",
+    "kind": "hidden",
+    "readonly": false,
+    "required": true,
+    "visible": false
+   },
+   {
+    "id": "P50_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "50.4": [
+   {
+    "id": "P50_ACC_TYPE_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BANK_NAME",
+    "kind": "text",
+    "readonly": true,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P50_BANK_NAME_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BIO_AREA_DOI_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_BRANCH_BIOMETRIC",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE_EMAIL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_DISABLE_SMS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_EMAIL_VERIFIED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IBAN",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P50_IBAN_DISABLE_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IBAN_STATUS",
+    "kind": "textarea",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P50_IBAN_STATUS_NON_VER",
+    "kind": "textarea",
+    "readonly": true,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_MOB_NADRA_EMAIL_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NADRA_VERIFIED_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_PMD_VERIFIED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_RAAST_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_RAAST_VERIFIED1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P50_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "52.1": [
+   {
+    "id": "P52_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_BIRTHPLACE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_CURRENT_ADDR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_FATHER_HUSBAND_NAME",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_FULLNAME",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_PERM_ADDR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_COUNTRY_OF_BIRTH",
+    "kind": "select",
+    "options_digest": "09b5d72742a1648b8ff6040f1e2f7a10b98c38e8bcc7348dcdbc8d36177b71f8",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_DATE_OF_BIRTH",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_DATE_OF_BIRTH_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_FATHER_HUSBAND_NAME",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_FULL_NAME",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_GENDER",
+    "kind": "select",
+    "options_digest": "7f3d69f99e57201a737b76ae195b389191b79ad5f904978b93c6b42e706c0947",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_HIGHLIGHT_COLOR_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_INV_MENU",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NA",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEW_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEW_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_PLACE_OF_BIRTH",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_READ_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TRAN_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TRAN_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_UIN",
+    "kind": "text",
+    "readonly": true,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_UIN_DATE_OF_EXPIRY",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_UIN_DATE_OF_ISSUANCE",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_UIN_DOC_TYPE",
+    "kind": "select",
+    "options_digest": "2fe7994178e93459ff997452685fd37e3caff295f11cfe99dfd70216b2623247",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_UIN_LIFETIME",
+    "kind": "checkbox",
+    "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P52_UIN_LIFETIME_HIDDENVALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "52.2": [
+   {
+    "id": "P52_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_BIRTHPLACE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_CURRENT_ADDR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_FATHER_HUSBAND_NAME",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_FULLNAME",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_AKSA_PERM_ADDR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_BELONG_TO_1_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_CURRENT_MAILING_ADDRESS",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_CURRENT_MAILING_CITY",
+    "kind": "select",
+    "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_CURRENT_MAILING_COUNTRY",
+    "kind": "select",
+    "options_digest": "777d6e9250b2daa02e827ae01b51ecdba90e8a15ab544261ed13e0a18fa66683",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_CURRENT_MAILING_PROVINCE",
+    "kind": "select",
+    "options_digest": "4f0c57263eb6a624fd28401ab1f37632bb3d284f4e035458b344731aef02065c",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_CURRENT_MAILING_PROVINCE_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_EMAIL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_HIGHLIGHT_COLOR_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_INV_MENU",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_MOBILE_NUMBER",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NA",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEW_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEW_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_1_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_2_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_3_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_4_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_5_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_6_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_NEXT_PROCESS_7_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_PERMANENT_PROVINCE_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_RELATIVE_CNIC_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_RESIDENT_STATUS",
+    "kind": "select",
+    "options_digest": "2aaa0d08e3a122ebeb3a8ad58d25d4f9633aef77be71e5c52780a74cef886d53",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P52_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TRAN_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_TRAN_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P52_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "54.1": [
+   {
+    "id": "P54_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_COMB_NOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_COMB_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_EMP_LABEL_TEXT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_FUND_PROVIDER",
+    "kind": "select",
+    "options_digest": "786e951d9351cbe6c9178a55e095dcae5afbaffe62e494b39d14de06abb7df02",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P54_GROSS_ANNUAL_INCOME",
+    "kind": "select",
+    "options_digest": "39fa904c619aae0258e0b37746f94a556d74b82cafd80f48cd968ea14e205e2d",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_INDUSTRY_OTHER",
+    "kind": "text",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P54_INV_MENU",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_IAS_OR_IPS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NAME_OF_EMPLOYER_BUSINESS",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOM_DATE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOM_DATE_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_OTHER_SOURCE_EARNING_INCOME",
+    "kind": "text",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P54_PROFESSION_OCCUPATION_INDUSTRY",
+    "kind": "radio",
+    "options_digest": "f4cb3099facacea6fb0c5adcae0acf0e8a28a58b3781ea292dfcb8d4135235bb",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_RETIRED_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_SOURCE_EARNING_INCOME",
+    "kind": "select",
+    "options_digest": "76b7428b91a9afbe561afd12ff69b14cb546cafd46974b1903e3a337951b4409",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_STUDENT_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRAN_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRAN_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_UNDERTAKING_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "54.3": [
+   {
+    "id": "P54_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_INV_MENU",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_IAS_OR_IPS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOMINEE",
+    "kind": "select",
+    "options_digest": "de98c36bcefd5b7998dbc146121762d40acb3df89bc9314c819e2c6741508a60",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P54_NOMINEE_NAME",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_NOMINEE_NIC",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_NOM_CONTACT_NO",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_NOM_DATE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOM_DATE_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOM_DOC_TYPE",
+    "kind": "select",
+    "options_digest": "1618ef082b17b6920b56212b055f9fca210a0dc1f08027f0281464d5b8d6f6ad",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_NOM_EXPIRY_DATE",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_NOM_ISSUE_DATE",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_NOM_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOM_LIFETIME",
+    "kind": "checkbox",
+    "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P54_NOM_LIFETIME_HIDDENVALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOM_PLACE_ISSUE",
+    "kind": "text",
+    "readonly": true,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRAN_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRAN_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_UNDERTAKING_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "54.4": [
+   {
+    "id": "P54_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_INV_MENU",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_IAS_OR_IPS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOM_DATE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_NOM_DATE_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRAN_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_TRAN_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_UNDERTAKING_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ZAKAT_DECLARATION_DATE",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": false
+   },
+   {
+    "id": "P54_ZAKAT_DECLARATION_DATE_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ZAKAT_LABEL_NON_DEDUCT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ZAKAT_LABEL_NOT_APP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P54_ZAKAT_RELIGION",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P54_ZAKAT_STATUS",
+    "kind": "select",
+    "options_digest": "f282178c294e68471f6af6a2595ff674d7c963531a7baacba7a77231a9164f38",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   }
+  ],
+  "55.1": [
+   {
+    "id": "P55_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CHECK_SAVE_POST_DIFF_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_FATCA",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_FATCA_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_INV_MENU",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_RISK_PROFILE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TAX_RESIDENCE_COUNTRY",
+    "kind": "select",
+    "options_digest": "ddb7399b0dafbdbc5d630427bfe71a63b888ac02eaffbe26fffe0a95700d1b66",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_TIN",
+    "kind": "text",
+    "readonly": true,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TRAN_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TRAN_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_USA_ADDRESS",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_USA_ADDRESS_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_USA_BIRTH",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_USA_BIRTH_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_USA_MAIL_ADDRESS",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_USA_MAIL_ADDRESS_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_USA_PASSPORT_NUMBER",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": false
+   },
+   {
+    "id": "P55_USA_PERSON",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_USA_PERSON_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_USA_TELEPHONE_NUMBER",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_USA_TELEPHONE_NUMBER_LABEL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_USA_TIN",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": false
+   },
+   {
+    "id": "P55_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "55.2": [
+   {
+    "id": "P55_ACCOUNT_OPEN_REFUSED",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_ACCOUNT_OPEN_REFUSED_REASON",
+    "kind": "text",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P55_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_AGREE_PMD",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CHECK_SAVE_POST_DIFF_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CHECK_SAVE_POST_DIFF_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CHECK_SAVE_POST_DIFF_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CHECK_SAVE_POST_DIFF_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_CLIENT_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_COUNTRY_NATIONALITY2",
+    "kind": "select",
+    "options_digest": "234b36364c6bd135365c159d6d503343a4914f4189be917f50065e43095dbd69",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P55_CURRENT_STEP",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_DEAL_PRECIOUS_ITEMS",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_DEAL_PRECIOUS_ITEMS_REASON",
+    "kind": "text",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P55_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_DUAL_NATIONAL",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_ELEMENT_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_ELEMENT_TYPE_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_HIGHLIGHT_COLOR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_INV_MENU",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_IS_COMPLIANCE_REQ",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_IS_SAVE_DIFFERENT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_JH1_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_JH2_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_JH3_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_JH4_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_LAST_UPDATED_BY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_LINK_OFFSHORE_TAX_COUNTRIES",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_LINK_OFFSHORE_TAX_REASON",
+    "kind": "text",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P55_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_PEP",
+    "kind": "radio",
+    "options_digest": "ab806a55d82f94db0661e647abb0df69bf307b48a81d5e2b36fcfa8be4726861",
+    "readonly": false,
+    "required": true,
+    "visible": true
+   },
+   {
+    "id": "P55_PEP_YES_REASON",
+    "kind": "text",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P55_READONLY",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_REMARKS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_RISK_PROFILE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TOTAL_MATCH",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TRANSACTION_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TRANSACTION_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TRAN_ID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_TRAN_YEAR",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_UIN",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P55_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ],
+  "62.1": [
+   {
+    "id": "P62_ACCEPTANCE",
+    "kind": "checkbox",
+    "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_ACCEPTANCE_HIDDENVALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_ACCEPTANCE_IPS",
+    "kind": "checkbox",
+    "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_ACCEPTANCE_IPS_HIDDENVALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_AGE_BRACKET",
+    "kind": "select",
+    "options_digest": "3cc19e370a6671b60f17396fd032ed6593aa1547f8af80d6ab8d949018911b5e",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_APPETITE_SCORE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_ASSET_CLASS",
+    "kind": "select",
+    "options_digest": "9307d17edc4bca6de5e00abddea8691c7bdd88022fb15755e14b8076a0aacc3c",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_ASSET_ELEMENTID",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_BOTH_SAHULAT_TXT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_BROKER_CLASSIFICATION",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_CDS_ACCOUNT_TYPE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_CDS_NORMAL_CGP_SAHULAT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_CDS_NORMAL_CGP_SAHULAT_BROKERFLOW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_CDS_SAHULAT_CGP_NORMAL",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_CODE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_CONSENT",
+    "kind": "checkbox",
+    "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_CONSENT_HIDDENVALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_CONTACT_PERSON",
+    "kind": "select",
+    "options_digest": "545e117c4d497c078f68711031650307309474ce5908d92a3c0ce6a87a00c9d1",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_DISABLE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_DISABLED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_DOC1_VER_ENHCMT3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_DOC2_VER_ENHCMT3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_DOC3_VER_ENHCMT3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_DOC4_VER_ENHCMT3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_DOCS_UPLOADED",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_DOC_COUNT_ENHANCEMENT3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_EXPERIENCE_MATTERS_INVESTMENT",
+    "kind": "select",
+    "options_digest": "51247bbaa5b4e54f213e8c8d62896eb320bf4bafb4c503e7c09d7302db3ceb61",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_INTDOC",
+    "kind": "checkbox",
+    "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_INTDOC_HIDDENVALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_INTERMEDIARY_CATEGORY",
+    "kind": "radio",
+    "options_digest": "d75c9147fc0b8d867d53d18472bdea704c57b4ccd59d75995f2f91d90a8b55df",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_INTERMEDIARY_NAME",
+    "kind": "select",
+    "options_digest": "b796fae1a15ac92bcb284528f595b732ac5829ea3f02ea78e5a1b1eefcfd1caa",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_INVESTMENT_AMOUNT",
+    "kind": "select",
+    "options_digest": "f020916999eb4ee9380318d25e806f09e95c6095eeff587e59c63c0e0724cf40",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_INV_ACCOUNT",
+    "kind": "select",
+    "options_digest": "d97417c1a7315acd6ba79e44e3472ff4fd362798e5d2ebb8997e15b5b00bb7b8",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_IS_EDIT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_IS_NEW",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_JH_1",
+    "kind": "text",
+    "readonly": false,
+    "required": true,
+    "visible": false
+   },
+   {
+    "id": "P62_JH_2",
+    "kind": "text",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_JH_3",
+    "kind": "text",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_JOINT_ACC",
+    "kind": "checkbox",
+    "options_digest": "cc1b51c3e4ecc3acc0e6166d074d9d66a452bc476b88b657b3d6b5ffa306bf45",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_JOINT_ACC_HIDDENVALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_MONTHLY_INCOME_PROPORTION",
+    "kind": "select",
+    "options_digest": "3cc19e370a6671b60f17396fd032ed6593aa1547f8af80d6ab8d949018911b5e",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NAME",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NAMEE_VALUE",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NEW_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NEW_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NEXT_PROCESS_1",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NEXT_PROCESS_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NEXT_PROCESS_3",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NEXT_PROCESS_4",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NEXT_PROCESS_5",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NOR_MF",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NO_OF_ACCOUNT",
+    "kind": "select",
+    "options_digest": "a40e1be81d29ae164ca2e5e6e3af5ad388f72167a7b16811460c33b983708a7c",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_NO_OF_TRADE",
+    "kind": "select",
+    "options_digest": "a40e1be81d29ae164ca2e5e6e3af5ad388f72167a7b16811460c33b983708a7c",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_PRIMARY_OBJECTIVE_INVESTMENT",
+    "kind": "select",
+    "options_digest": "afedcbd3863d1f69b649203402edbeb0f5649ea7d8ece487f747444a0a322ab2",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_PROFILE",
+    "kind": "select",
+    "options_digest": "d3856f2097d6236982f8a6f12551aef888368da9b27cf16a2c7ed2be7e0ead4e",
+    "readonly": false,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_PROFILE_INITIAL_SUBMIT",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_PROFILE_STATUS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_PROFIT_SHARING_NARRATION_EXISTS",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_RISK_APPETITE",
+    "kind": "select",
+    "options_digest": "6df6a9970970210531e053a5cc1b24d3d82baf1cebd4a35e657f89d7473fc5d1",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_STOCK_BROKER_LIST",
+    "kind": "select",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_TIME_HORIZON_INVESTMENT",
+    "kind": "select",
+    "options_digest": "51247bbaa5b4e54f213e8c8d62896eb320bf4bafb4c503e7c09d7302db3ceb61",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_TRADING",
+    "kind": "select",
+    "options_digest": "d97417c1a7315acd6ba79e44e3472ff4fd362798e5d2ebb8997e15b5b00bb7b8",
+    "readonly": true,
+    "required": false,
+    "visible": true
+   },
+   {
+    "id": "P62_TRANSACTION_ID_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_TRANSACTION_YEAR_2",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_UPDATE_CHECK",
+    "kind": "hidden",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   },
+   {
+    "id": "P62_YOUR_INVESTMENT_BASED_ON",
+    "kind": "select",
+    "options_digest": "e5f0d74852591c241ceb65811b192550c26fce8cd2226f77b6a6a34170cbbad4",
+    "readonly": false,
+    "required": false,
+    "visible": false
+   }
+  ]
+ }
+}

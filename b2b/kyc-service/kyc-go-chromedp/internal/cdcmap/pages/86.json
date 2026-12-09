@@ -1,0 +1,28 @@
+{
+  "id": "86",
+  "path": "/cdc/cgp/r/centralized-gateway-portal/info",
+  "fields": {
+    "P86_DECLARATION": {
+      "name": "P86_DECLARATION",
+      "kind": "input"
+    },
+    "P86_DOCS_CHECK": {
+      "name": "P86_DOCS_CHECK",
+      "kind": "input"
+    },
+    "P86_NAME": {
+      "name": "P86_NAME",
+      "kind": "input"
+    }
+  },
+  "actions": {
+    "Submit": {
+      "request": "Submit",
+      "alternatives": [
+        "Update"
+      ],
+      "redirect": true
+    }
+  },
+  "dynamic_url": true
+}

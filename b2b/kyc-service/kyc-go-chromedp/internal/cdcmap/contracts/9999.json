@@ -1,0 +1,23 @@
+{
+  "page": "9999",
+  "reviewed": "2026-11-26",
+  "note": "Sign-in. The map holds the page's two fields and no action; LOGIN is pressed by reviewed Go.",
+  "actions": {
+    "LOGIN": {
+      "request": "LOGIN",
+      "source": "go",
+      "go_ref": "cgp.Login (login.go: apex.submit request LOGIN)",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "credentials_available", "value": true, "note": "the person's password, or a parked one in the vault"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "home_opened", "mode": "page_opened", "page": "1", "forbidden_items_absent": ["P9999_USERNAME"]}]},
+        "NOR": {"all_of": [{"name": "home_opened", "mode": "page_opened", "page": "1", "forbidden_items_absent": ["P9999_USERNAME"]}]}
+      },
+      "why": "A refused sign-in draws the login page again; only home without the login's own box proves the session."
+    }
+  }
+}

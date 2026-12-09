@@ -1,0 +1,2571 @@
+{
+  "components": {
+    "schemas": {
+      "KYCApplication": {
+        "properties": {
+          "account_type": {
+            "type": "string"
+          },
+          "broker_code": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "account_type",
+          "broker_code"
+        ],
+        "type": "object"
+      },
+      "KYCElementsSession": {
+        "properties": {
+          "expires_at": {
+            "type": "string"
+          },
+          "integrity": {
+            "type": "string"
+          },
+          "script": {
+            "type": "string"
+          },
+          "session": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session",
+          "expires_at",
+          "script",
+          "integrity"
+        ],
+        "type": "object"
+      },
+      "KYCError": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "detail"
+        ],
+        "type": "object"
+      },
+      "KYCHandoff": {
+        "properties": {
+          "expires_in": {
+            "type": "integer"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "expires_in"
+        ],
+        "type": "object"
+      },
+      "KYCJourney": {
+        "properties": {
+          "canonical": {
+            "type": "object"
+          },
+          "next": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "KYCLegalDocuments": {
+        "properties": {
+          "documents": {
+            "type": "array"
+          },
+          "forms": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "documents",
+          "forms"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "OrgApiKeyId": {
+        "in": "header",
+        "name": "PYPSX-ORG-API-KEY-ID",
+        "type": "apiKey"
+      },
+      "OrgApiSecret": {
+        "in": "header",
+        "name": "PYPSX-ORG-API-SECRET-KEY",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Open a CDC and brokerage account for your users. Base URL https://brokerapi.pypsx.com. pyPSX's hosted page is served from https://kyc.pypsx.com. x-pypsx-kyc-keys says which KYC keys an operation is for: hosted; direct (keys without the hosted page, not offered in production).",
+    "title": "pyPSX KYC API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/kyc/applications": {
+      "post": {
+        "operationId": "kyc_post_applications",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "account_type": {
+                    "type": "string"
+                  },
+                  "broker_code": {
+                    "type": "string"
+                  },
+                  "cnic": {
+                    "type": "string"
+                  },
+                  "external_user_id": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCApplication"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Start (or return) the user's application. Hosted keys send cnic, or leave it out: then the user types it once on the hosted page (status AWAITING_CNIC until then; external_user_id returns the same one again). broker_code is optional: the key's own broker, or empty",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}": {
+      "get": {
+        "operationId": "kyc_get_applications_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCApplication"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Where the application is: status, CDC's reference and remarks",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/account-type": {
+      "post": {
+        "operationId": "kyc_post_applications_id_account_type",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Choose Sahulat or Normal",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/biometric/check": {
+      "post": {
+        "operationId": "kyc_post_applications_id_biometric_check",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Read CDC's liveness check again",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/cancel": {
+      "post": {
+        "operationId": "kyc_post_applications_id_cancel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Cancel the running CDC step",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/credentials": {
+      "delete": {
+        "operationId": "kyc_delete_applications_id_credentials",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Remove the parked CDC password",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      },
+      "put": {
+        "operationId": "kyc_put_applications_id_credentials",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Park the CDC password",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/credentials/link": {
+      "post": {
+        "operationId": "kyc_post_applications_id_credentials_link",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Link the CDC password kept for this person",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/credentials/reuse": {
+      "post": {
+        "operationId": "kyc_post_applications_id_credentials_reuse",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Use the CDC password pyPSX keeps",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/documents": {
+      "get": {
+        "operationId": "kyc_get_applications_id_documents",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Documents asked and saved",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      },
+      "post": {
+        "operationId": "kyc_post_applications_id_documents",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Read CDC's document slots",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/documents/{kind}/delete": {
+      "post": {
+        "operationId": "kyc_post_applications_id_documents_kind_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Delete a document on CDC",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/documents/{kind}/upload": {
+      "post": {
+        "operationId": "kyc_post_applications_id_documents_kind_upload",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Upload a document to CDC",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/documents/{kind}/view": {
+      "post": {
+        "operationId": "kyc_post_applications_id_documents_kind_view",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "View a document on CDC",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/draft": {
+      "get": {
+        "operationId": "kyc_get_applications_id_draft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "The answers and documents saved so far",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/draft/documents/{kind}": {
+      "delete": {
+        "operationId": "kyc_delete_applications_id_draft_documents_kind",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Delete a draft document",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      },
+      "put": {
+        "operationId": "kyc_put_applications_id_draft_documents_kind",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Save a document to the draft",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/draft/{section}": {
+      "delete": {
+        "operationId": "kyc_delete_applications_id_draft_section",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "section",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Delete a draft section",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      },
+      "put": {
+        "operationId": "kyc_put_applications_id_draft_section",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "section",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Save a draft section",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/errors": {
+      "get": {
+        "operationId": "kyc_get_applications_id_errors",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Every error this user met, and what CDC asks to correct now",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/forgot-password": {
+      "post": {
+        "operationId": "kyc_post_applications_id_forgot_password",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "CDC forgot password",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/forgot-password/cancel": {
+      "post": {
+        "operationId": "kyc_post_applications_id_forgot_password_cancel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Stop the password reset",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/forgot-password/resend": {
+      "post": {
+        "operationId": "kyc_post_applications_id_forgot_password_resend",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Send CDC's reset code again",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/forgot-password/reset": {
+      "post": {
+        "operationId": "kyc_post_applications_id_forgot_password_reset",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "The reset code and the new password",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/handoff": {
+      "post": {
+        "operationId": "kyc_post_applications_id_handoff",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "return_url": {
+                    "type": "string"
+                  },
+                  "stage": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCHandoff"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Hosted keys: a 10-minute link to pyPSX's hosted page on https://kyc.pypsx.com, with an optional registered return_url. A key made for your own app before 2026-12-08 gets the same link for its applications",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/identity": {
+      "post": {
+        "operationId": "kyc_post_applications_id_identity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "CDC registration, first page",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/jobs": {
+      "get": {
+        "operationId": "kyc_get_applications_id_jobs",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "The CDC steps of this application and how each ended",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/jobs/{job_id}": {
+      "get": {
+        "operationId": "kyc_get_applications_id_jobs_job_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "One CDC step",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/journey": {
+      "get": {
+        "operationId": "kyc_get_applications_id_journey",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCJourney"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Which step the user is on, what is left, and the server-driven canonical descriptor",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/journey/answers": {
+      "post": {
+        "operationId": "kyc_post_applications_id_journey_answers",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Answer the journey's questions",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/nudge": {
+      "post": {
+        "operationId": "kyc_post_applications_id_nudge",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Run waiting steps now",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/otp": {
+      "post": {
+        "operationId": "kyc_post_applications_id_otp",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "CDC registration codes",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/otp/resend": {
+      "post": {
+        "operationId": "kyc_post_applications_id_otp_resend",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Send CDC's registration codes again",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/password": {
+      "post": {
+        "operationId": "kyc_post_applications_id_password",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "CDC registration password",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/resume": {
+      "post": {
+        "operationId": "kyc_post_applications_id_resume",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Read the application from CDC again",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/schema": {
+      "post": {
+        "operationId": "kyc_post_applications_id_schema",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Read a form page's questions from CDC",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/steps/{step}": {
+      "post": {
+        "operationId": "kyc_post_applications_id_steps_step",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "step",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Start one CDC step",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/submit": {
+      "post": {
+        "operationId": "kyc_post_applications_id_submit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Send the application to CDC",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/applications/{id}/warm": {
+      "post": {
+        "operationId": "kyc_post_applications_id_warm",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Open CDC's registration ahead of time",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/brokers": {
+      "get": {
+        "operationId": "kyc_get_brokers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "The brokers a user can open an account with (updated_at only when known)",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/catalogs": {
+      "get": {
+        "operationId": "kyc_get_catalogs",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "The names of the choice lists",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/catalogs/{name}": {
+      "get": {
+        "operationId": "kyc_get_catalogs_name",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "One choice list as value and label pairs (older names, such as P62_AGE_BRACKET or nominee, still answer)",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/declarations": {
+      "get": {
+        "operationId": "kyc_get_declarations",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "The declarations the user agrees to",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/doc-rules": {
+      "get": {
+        "operationId": "kyc_get_doc_rules",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Which documents each answer calls for; ?account_type=NOR for Normal",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/errors": {
+      "get": {
+        "operationId": "kyc_get_errors",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Every error of all your users, newest last",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/field-rules": {
+      "get": {
+        "operationId": "kyc_get_field_rules",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "Every question on the form, when it is asked, and its words (questions: label, type, catalog, hint); ?account_type=NOR for Normal",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/legal-documents": {
+      "get": {
+        "operationId": "kyc_get_legal_documents",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCLegalDocuments"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "security": [
+          {
+            "OrgApiKeyId": [],
+            "OrgApiSecret": []
+          }
+        ],
+        "summary": "pyPSX's terms and policies with versions, and the blank forms",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    },
+    "/v1/kyc/openapi.json": {
+      "get": {
+        "operationId": "kyc_get_openapi_json",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KYCError"
+                }
+              }
+            },
+            "description": "A refusal: code and detail; many also say state and field"
+          }
+        },
+        "summary": "This description (no KYC key needed)",
+        "tags": [
+          "kyc"
+        ],
+        "x-pypsx-kyc-keys": [
+          "hosted",
+          "direct"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://brokerapi.pypsx.com"
+    }
+  ]
+}

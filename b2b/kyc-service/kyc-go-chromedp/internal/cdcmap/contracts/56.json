@@ -1,0 +1,89 @@
+{
+  "page": "56",
+  "reviewed": "2026-11-26",
+  "note": "Document hub and its upload dialogs (67 to 120). The map holds the hub's document list and no action; uploads and the forward button are reviewed Go.",
+  "actions": {
+    "upload_attach": {
+      "source": "go",
+      "go_ref": "cgp.DocumentsFlow.Upload (documents.go), the file step",
+      "method": "POST_MULTIPART",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "pages": ["67", "69", "70", "71", "72", "73", "74", "75", "76", "79", "80", "81", "82", "116", "117", "118", "119", "120"],
+      "preconditions": [
+        {"type": "state_eq", "key": "dialog_link_from_hub", "value": true, "note": "the dialog's signed address read from the hub on this render"},
+        {"type": "state_eq", "key": "file_within_cdc_limits", "value": true, "note": "documents.go DocumentProblem: type and size (2559 KB; 600 KB PDF for 81 and 82)"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "attached", "mode": "no_refusal"}]},
+        "NOR": {"all_of": [{"name": "attached", "mode": "no_refusal"}]}
+      },
+      "why": "CDC stages the file with no message of its own; an APEX error is the only refusal (nginx 413 was #447)."
+    },
+    "upload_commit": {
+      "request": "Upload",
+      "source": "go",
+      "go_ref": "cgp.DocumentsFlow.Upload (documents.go), the Upload press",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "same_session_as": "upload_attach",
+      "pages": ["67", "69", "70", "71", "72", "73", "74", "75", "76", "79", "80", "81", "82", "116", "117", "118", "119", "120"],
+      "proof": {
+        "ASN": {"all_of": [{"name": "listed_on_hub", "mode": "hub_slot_present"}]},
+        "NOR": {"all_of": [{"name": "listed_on_hub", "mode": "hub_slot_present"}]}
+      },
+      "why": "Only the hub listing the file on that row (cgp hub.go ParseDocumentRows) proves CDC kept it."
+    },
+    "upload_delete": {
+      "request_pattern": "confirm button of the dialog",
+      "source": "go",
+      "go_ref": "cgp.DocumentsFlow.Delete (documents.go FindConfirmButton)",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "pages": ["67", "69", "70", "71", "72", "73", "74", "75", "76", "79", "80", "81", "82", "116", "117", "118", "119", "120"],
+      "preconditions": [
+        {"type": "state_eq", "key": "file_on_slot", "value": true}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "gone_from_hub", "mode": "hub_slot_absent"}]},
+        "NOR": {"all_of": [{"name": "gone_from_hub", "mode": "hub_slot_absent"}]}
+      },
+      "why": "The dialog names its own confirm button; the press is by its words. A correction deleted CDC's CNIC back and could not upload the new one (#262), so the hub is read after."
+    },
+    "Save_as_Draft": {
+      "request": "Save_as_Draft",
+      "source": "go",
+      "go_ref": "none: pyPSX never presses the hub's draft button; documented for fake-CDC (Phase 3)",
+      "method": "POST",
+      "account_types": ["ASN", "NOR"],
+      "draft": true,
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "signed_in", "value": true}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "hub_reloaded", "mode": "page_opened", "page": "56"}]},
+        "NOR": {"all_of": [{"name": "hub_reloaded", "mode": "page_opened", "page": "56"}]}
+      },
+      "why": "The hub saves nothing of its own: each document is kept by its dialog. CDC draws the hub again."
+    },
+    "submit_asset_class": {
+      "label": "Submit Asset Class",
+      "source": "go",
+      "go_ref": "cgp.BrokerTagFlow.OpenFromHub (broker_tag.go HubForwardLabel)",
+      "method": "GET",
+      "account_types": ["ASN", "NOR"],
+      "requires_fresh_render": true,
+      "preconditions": [
+        {"type": "state_eq", "key": "hub_button_enabled", "value": true, "note": "cgp HubForwardState: not disabled and not absent (#454)"}
+      ],
+      "proof": {
+        "ASN": {"all_of": [{"name": "broker_page_opened", "mode": "page_opened", "page": "62", "required_items_present": ["P62_ASSET_CLASS"]}]},
+        "NOR": {"all_of": [{"name": "broker_page_opened", "mode": "page_opened", "page": "62", "required_items_present": ["P62_ASSET_CLASS"]}]}
+      },
+      "next_pages": {"on_proven": ["62.1"]},
+      "why": "The button sends no request and opens page 62 (since 2026-10-30, #252). On an opened account CDC draws Submit Update instead (ERRATA E5), so absent is not a fault there."
+    }
+  }
+}
