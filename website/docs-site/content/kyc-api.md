@@ -185,8 +185,17 @@ curl -s -X POST https://brokerapi.pypsx.com/v1/kyc/applications \
 | `REJECTED` | CDC refused it |
 | `FAILED` | something went wrong on our side; pyPSX support follows it up |
 
-   When CDC asks for corrections, `remarks` lists them ("CDC: Professional Details, Occupation:
-   ..."). Send the user back through a new handoff link; the page opens on the corrections.
+   When CDC asks for corrections, `remarks` lists them, one object each: `source` (`cdc`, or
+   `broker_request` for the broker's remarks), `section`, `field`, and CDC's `note`, for example
+   `{"source":"cdc","section":"Personal Information","field":"Father's/Husband's Name","note":"Pls
+   write correct name as per cnic"}`. A correction CDC lists is open even while CDC's status still
+   says "Approval Pending at Intermediary"; `history` `true` marks a remark CDC no longer asks
+   about (the application was approved or rejected with it). Send the user back through a new
+   handoff link; the page opens on the corrections.
+
+   An application started in pyPSX's secure fields (before 2026-12-08) is read in a masked view:
+   `status` is then one of `in_progress`, `submitting`, `submitted`, `under_review`,
+   `needs_correction`, `approved` or `rejected`, with `stage_key` and `stage` beside it.
 
 5. **The account is open.** The user hears from CDC and the broker by email or SMS. Connecting the
    account to live trading through the Broker API is set up with pyPSX when your organisation
@@ -314,6 +323,10 @@ The body is the same six fields every time, with nothing about the user:
 ```json
 {"event_id":"evt_...","event":"kyc.application.submitted","application_id":"...","status":"submitted","stage":"submitted","timestamp":"2026-12-04T10:00:00Z"}
 ```
+
+`status` is one of `in_progress`, `submitted`, `under_review`, `needs_correction`, `approved` or
+`rejected`, and agrees with the event: a `kyc.application.needs_correction` says
+`"status":"needs_correction"`. `stage` is the journey's `stage`.
 
 Each request has `X-PyPSX-Signature: t=<unix seconds>,v1=<hex>`, where `v1` is HMAC-SHA256 of
 `<t>.<raw body>` with your signing secret. Check it before you read the body, and refuse a `t`
