@@ -1,0 +1,36 @@
+# KYC deploys from this repository
+
+What runs on Singapore, by commit of this repository. While KYC is kept here (owner, 2026-12-09),
+this file stands in for pypsx-cleaned's `docs/STATUS.md` and `docs/engineering/deploy-log.md`
+for KYC; it goes back there with the code when the product is final.
+
+| When (PKT) | Commit | Image | What |
+|---|---|---|---|
+| 2026-12-09 17:19 | `6be9d6d` (pypsx-cleaned `0b912156`) | `pypsx-kyc:prod` `167985474bd6`; rollback `pypsx-kyc:prev` `f597ff4f4d45` | The mailing-province fix (known-issues #525) and the error log naming a refused question (#526) |
+
+## 2026-12-09 17:19 PKT: `6be9d6d`
+
+Asked by the owner in the chat ("they have passed, confirm and then push them onto oracle"), after
+this repository's checks passed on `6be9d6d`: KYC CI run 48297415750 (pre-live gate: "PASS: 6be9d6d
+may go live", 1207 tests, 414 ledger tests, CDC contract) and KYC rehearsal run 48297416032 (all four
+shards, `rehearsal-ok`). By `DEPLOY_SINGAPORE.md` "Every KYC deploy":
+
+| Step | Result |
+|---|---|
+| 2, read only | both containers on `f597ff4f4d45`, unfinished jobs 0, active map `d94da6a0e1ce` |
+| 3, backup | `pypsx-backup@b2b-prod`: 8 files uploaded to MEGA, "done." (12:17 UTC) |
+| 4, copy | `git archive HEAD:b2b/kyc-service` of `6be9d6d`, "files with CR: 0" |
+| 5, image | `pypsx-kyc:prev` and `prev-202612091217` = `f597ff4f4d45`; built `pypsx-kyc:prod` `167985474bd6` |
+| 6, kyc-api | log archived (`kyc-api-20261209T121933Z-f597ff4f4d45.log.gz`, 21 lines); recreated on `broker-api_default` with the seal-key mount; "KYC open to 1 partner(s) only", "listening on :8088" |
+| 7, kyc-worker | unfinished jobs 0; log archived (`kyc-worker-20261209T121953Z-f597ff4f4d45.log.gz`, 267 lines); recreated with `--init`; map pages unchanged since the live commit, so no `KYC_RELEASE_WALK=off` |
+| checks a-c | both on `167985474bd6`, "same image", worker `init=true`; "CDC map: the shipped map is active" (`d94da6a0e1ce`), daily walk, run-log review and repair agent enabled, no Fatal or panic |
+| live | `/v1/kyc/catalogs` without a key 401, an unknown KYC route `PYPSX-2205`; no `kyc_error_log` row in the 5 minutes after |
+
+Still to see live (`KYC_MASTER.md` §2): the 04:00 PKT walk on the new image; the next run-log review;
+a 52.2 submit with the worker log line `derive: 1 of 1 read [P52_CURRENT_MAILING_PROVINCE_CODE]`
+(application `b4931fa1`, submitted again from test3 with nothing changed on the form). Then #525
+and #526 are marked ✅.
+
+Not served yet: broker.pypsx.com's Documentation page (`documentation.html`, pypsx-cleaned #264,
+merged) needs a go-api redeploy from pypsx-cleaned. docs.pypsx.com was deployed by pypsx-cleaned's
+workflow on the merge of #263.
