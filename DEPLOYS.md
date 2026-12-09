@@ -37,6 +37,14 @@ The same submission then stopped at the documents (17:35:55): CDC refused the CN
 signature are one 461-byte placeholder image (`submissionImages.png`, uploaded on test3 at 14:13), not
 photographs; the person must upload real ones. Not a code fault. CDC listed the CNIC back as uploaded.
 
+**Submitted, 17:42:42 PKT.** Real CNIC photos uploaded on test3 (17:38, JPEG, 113 KB and 116 KB;
+the signature is still the placeholder, which CDC took as its optional signature), then Submit again.
+Every form page went through (52 with the province CDC now holds), pyPSX replaced CDC's earlier
+placeholder CNIC back, all three documents show "File Uploaded", the IBAN read at submission said
+verified (`flag=Y`, green tick: CDC had verified it after 14:07, so the warning was CDC being late),
+page 62's Submit Profile opened the declaration, and CDC's home shows ALPHA CAPITAL (PRIVATE) LIMITED
+"Approval Pending at Intermediary". Job `0ae5f91f`, 4 min 1 s.
+
 Also at 17:35:32: the status scan of `8b5c97b6` (submitted 2026-11-12) was refused at CDC's sign-in
 ("1 error has occurred"). Not the deploy: `10bcfca1`'s scan and `b4931fa1`'s submission signed in
 after it; the same refusal was seen once on 2026-12-08. The next 30-minute scan tries again.
