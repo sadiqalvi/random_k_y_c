@@ -6,7 +6,42 @@ for KYC; it goes back there with the code when the product is final.
 
 | When (PKT) | Commit | Image | What |
 |---|---|---|---|
+| 2026-12-09 22:24 | `5f7cb0f` (PR #2) | `ed3dff09d551`; rollback `prev` `0ab58c557f26` | An application CDC asks to correct stays off the brokers' desks (#529); CDC's `\u` escapes read (#530) |
+| 2026-12-09 21:16 | `c15df8d` (PR #1) | `0ab58c557f26`; rollback `prev` `167985474bd6` | A correction CDC lists now is open (#527, owner, replacing D9); the webhook status agrees; GET by the pre-CNIC id names the resolved id on sealed applications (#528) |
 | 2026-12-09 17:19 | `6be9d6d` (pypsx-cleaned `0b912156`) | `pypsx-kyc:prod` `167985474bd6`; rollback `pypsx-kyc:prev` `f597ff4f4d45` | The mailing-province fix (known-issues #525) and the error log naming a refused question (#526) |
+
+## 2026-12-09 22:24 PKT: `5f7cb0f`
+
+Asked by the owner ("deploy the fix", then the broker email: "wait until corrected", "cancel and
+unlink"). Checks on PR #2 (`52a0d0f`): KYC CI ("PASS: ecd606d may go live", 1210 tests, 418 ledger
+tests, CDC contract; its first run on `27b9d2c` failed on `TestInternal_KeysApplicationsLimits`,
+which expected the old stage, fixed in `52a0d0f`) and the rehearsal (four shards). By
+`DEPLOY_SINGAPORE.md`: no unfinished job, map `d94da6a0e1ce` unchanged (no `KYC_RELEASE_WALK=off`),
+backup done, "files with CR: 0", built `ed3dff09d551`, both logs archived
+(`kyc-api-20261209T172423Z-0ab58c557f26`, `kyc-worker-20261209T172430Z-0ab58c557f26`), both
+containers on it, worker `--init`, "CDC map: the shipped map is active", walk and agents enabled, no
+panic.
+
+Live: `GET /v1/internal/kyc/submitted` (called from go-api with its own token) lists no applicant;
+`b4931fa1`, `10bcfca1` and `8b5c97b6` read `action_required` ("Corrections requested by CDC").
+
+Then, owner's choice, in the Broker API database (`pytrader_b2b`, one transaction, 22:25:37 PKT):
+desk request `bar_e7cb46f73e8ed95d` (Alpha Capital, opened by the sync at 18:06 with the
+`kyc_docs_ack` email) DOCUMENTS_RECEIVED -> CANCELLED, an `ACCOUNT` event (ADMIN, owner, the reason
+and the KYC application id in its detail), and its `kyc_application_id` cleared, so the sync opens a
+new request once CDC's notes are gone (a request is unique per KYC application whatever its status).
+Done directly rather than by the admin cancel, which would also have sent the desk-status emails.
+
+## 2026-12-09 21:16 PKT: `c15df8d`
+
+Asked by the owner ("ci passed, deploy the fix"). Checks on PR #1 and on `main` (`c15df8d`): KYC CI
+("PASS: 6b978a9 may go live", 1208 tests, 416 ledger tests) and the rehearsal (four shards). Same
+steps; built `0ab58c557f26`; logs archived (`kyc-api-20261209T161615Z-167985474bd6`,
+`kyc-worker-20261209T161621Z-167985474bd6`). Live (read by the test3 session with test3's key,
+16:17 UTC): `GET` on `b4931fa1` says `needs_correction`, stage_key `action_required`, the remark
+without `history`; `GET` on `a7941a06` gives `resolved_application_id` `b4931fa1`. test3's card
+switched to "Corrections needed" by itself. Found then: the remark's field kept CDC's `'` (#530,
+fixed in `5f7cb0f`).
 
 ## 2026-12-09 17:19 PKT: `6be9d6d`
 
