@@ -126,6 +126,15 @@ func stageOf(a store.Application) (key, label string) {
 	case "REJECTED":
 		return "rejected", "Rejected by CDC"
 	}
+	// CDC asks for corrections (store.Application.CorrectionsOpen): the dashboards'
+	// "Need attention", and not on any broker's desk yet: GET /v1/internal/kyc/submitted
+	// lists only submitted, under_review and approved (owner, 2026-12-09: wait until
+	// corrected; b4931fa1 reached Alpha Capital's desk at 18:06 PKT and its applicant got
+	// "We've received your account opening request" 21 minutes after CDC asked for the
+	// father's name to be corrected).
+	if a.CorrectionsOpen() {
+		return "action_required", "Corrections requested by CDC"
+	}
 	p := a.CurrentPage
 	switch {
 	case strings.HasPrefix(p, "submission:action_required:"):

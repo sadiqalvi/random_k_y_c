@@ -108,7 +108,17 @@ func ParseDiscrepancies(html string) []Discrepancy {
 	return out
 }
 
+// reJSUnicode is a JavaScript \uXXXX escape. CDC's grid model writes an apostrophe as
+// ' and & as & (read live 2026-12-09 on b4931fa1: "Father's/Husband's
+// Name"). They were kept as text, and the masked views then hid the digits.
+var reJSUnicode = regexp.MustCompile(`\\u([0-9a-fA-F]{4})`)
+
 func jsUnescape(s string) string {
+	s = reJSUnicode.ReplaceAllStringFunc(s, func(m string) string {
+		var r rune
+		fmt.Sscanf(m[2:], "%04x", &r)
+		return string(r)
+	})
 	r := strings.NewReplacer(`\/`, "/", `&`, "&", "&amp;", "&")
 	return r.Replace(s)
 }

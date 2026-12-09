@@ -46,3 +46,18 @@ func TestParseDiscrepancies_DOMFallback(t *testing.T) {
 		t.Fatalf("DOM fallback failed: %+v", ds)
 	}
 }
+
+// CDC writes an apostrophe as ' in the grid model (read live 2026-12-09, b4931fa1); it
+// was kept as text and the masked views hid its digits ("Father\u####s").
+func TestParseDiscrepancies_UnicodeEscapes(t *testing.T) {
+	html := `<script>var gIg_x_data = {"values":[
+ ["", "P52_FATHER_HUSBAND_NAME", "Father's\/Husband's Name", "ASN", "52", "1", "A", "Personal Information", "P52_FATHER_HUSBAND_NAME", "Pls write correct name as per cnic", {"salt":"x","fields":{"EDIT":{"url":"https:\/\/www.asaanconnect.com\/cdc\/cgp\/r\/centralized-gateway-portal\/personal-info?p52_current_step=1&session=99"}}}]
+],"totalRows":1};</script>`
+	ds := ParseDiscrepancies(html)
+	if len(ds) != 1 || ds[0].FieldName != "Father's/Husband's Name" || ds[0].Note != "Pls write correct name as per cnic" {
+		t.Fatalf("got %+v", ds)
+	}
+	if want := "p52_current_step=1&session=99"; len(ds[0].ResolveURL) < len(want) || ds[0].ResolveURL[len(ds[0].ResolveURL)-len(want):] != want {
+		t.Fatalf("resolve url %q", ds[0].ResolveURL)
+	}
+}
