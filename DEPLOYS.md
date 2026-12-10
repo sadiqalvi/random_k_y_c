@@ -6,10 +6,44 @@ for KYC; it goes back there with the code when the product is final.
 
 | When (PKT) | Commit | Image | What |
 |---|---|---|---|
+| 2026-12-10 16:06 | `70e2b72` (PR #8) | `07c98b265777`; rollback `prev` `18a661f78082` | A note CDC keeps listing after the corrected profile was sent is history: CDC's profile card decides (#533) |
 | 2026-12-10 10:06 | `a47ddf7` (PRs #5, #6) | `18a661f78082`; rollback `prev` `ed3dff09d551` | Corrections are sent from pyPSX while CDC asks for them, and 7009's nightly walk presses the hub's Submit Update read-only (#531); a partner's link opens the person's page on any device for the application they passed the email code for (#532) |
 | 2026-12-09 22:24 | `5f7cb0f` (PR #2) | `ed3dff09d551`; rollback `prev` `0ab58c557f26` | An application CDC asks to correct stays off the brokers' desks (#529); CDC's `\u` escapes read (#530) |
 | 2026-12-09 21:16 | `c15df8d` (PR #1) | `0ab58c557f26`; rollback `prev` `167985474bd6` | A correction CDC lists now is open (#527, owner, replacing D9); the webhook status agrees; GET by the pre-CNIC id names the resolved id on sealed applications (#528) |
 | 2026-12-09 17:19 | `6be9d6d` (pypsx-cleaned `0b912156`) | `pypsx-kyc:prod` `167985474bd6`; rollback `pypsx-kyc:prev` `f597ff4f4d45` | The mailing-province fix (known-issues #525) and the error log naming a refused question (#526) |
+
+## 2026-12-10 16:06 PKT: `70e2b72`
+
+Asked by the owner ("Merge and deploy", after test3 kept "Fix and resubmit" for `b4931fa1` while CDC
+emailed that the profile was approved; known-issues #533). PR #8 merged by Claude once its checks
+passed on `d21255c` (KYC CI; the rehearsal's four shards, journey 7 "corrections sent to CDC" with
+fake-cdc keeping the note). Pre-live gate on `70e2b72` with Postgres: "PASS: 70e2b72 may go live",
+1217 tests passed (5 skipped), 426 ledger tests, CDC contract.
+
+Before it, read only: a probe image `pypsx-kyc:probe` `694ef3575ff9` (from `e56a421`, never
+production) read CDC's home for `b4931fa1` once at 15:11 PKT (`PROBE_HOME=1`): profile card
+"Approved", no notes, flag off, both Alpha Capital rows "Approval Pending at Intermediary". The
+15:02 status scan had already stored no notes (`under_review`); the Broker API's desk sync opened
+`bar_3afba4e70890bcb6` (DOCUMENTS_RECEIVED) at 15:30 PKT.
+
+By `DEPLOY_SINGAPORE.md`: both containers on `18a661f78082`, unfinished jobs 0, map `d94da6a0e1ce`;
+backup "done." (8 files to MEGA); "files with CR: 0"; `pypsx-kyc:prev` and `prev-202612101104` =
+`18a661f78082`, built `pypsx-kyc:prod` `07c98b265777`; kyc-api log archived
+(`kyc-api-20261210T110623Z-18a661f78082`, 9 lines) and recreated 16:06:24 PKT; two status scans
+(8b5c97b6, 10bcfca1) were running, so the worker waited until none was (16:07:51), log archived
+(`kyc-worker-20261210T110753Z-18a661f78082`, 308 lines), recreated 16:07:53 with `--init`, map pages
+unchanged, no `KYC_RELEASE_WALK=off`.
+
+Checks: both containers on `07c98b265777`, "same image", worker `init=true`; "CDC map: the shipped
+map is active", walk, review and repair agent enabled; map `d94da6a0e1ce`. From outside: hosted page
+200, `/` 404, run-log 404, seal-key 404, sign-up script 200, `POST brokerapi.pypsx.com/v1/kyc/applications`
+401, `broker.pypsx.com/health` 200. The status scans on the new code record CDC's profile card
+(read 19:19 PKT, every scan from 16:38): `b4931fa1` "Approved", no notes, `under_review`;
+`8b5c97b6` "Discrepant", one note kept; `10bcfca1` "Discrepant", two notes kept (both still asked).
+At 19:19 PKT no error, panic or fatal lines in either container since the deploy, no error-log rows.
+
+Docs: pypsx-cleaned #269 (`b568aabb`): docs.pypsx.com (run 48532917279) and broker.pypsx.com's
+Documentation page (go-api `f9118aed9013`, 16:16 PKT) have the new sentence.
 
 ## 2026-12-10 10:06 PKT: `a47ddf7`
 
