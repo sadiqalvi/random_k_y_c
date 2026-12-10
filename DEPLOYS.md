@@ -6,9 +6,40 @@ for KYC; it goes back there with the code when the product is final.
 
 | When (PKT) | Commit | Image | What |
 |---|---|---|---|
+| 2026-12-10 10:06 | `a47ddf7` (PRs #5, #6) | `18a661f78082`; rollback `prev` `ed3dff09d551` | Corrections are sent from pyPSX while CDC asks for them, and 7009's nightly walk presses the hub's Submit Update read-only (#531); a partner's link opens the person's page on any device for the application they passed the email code for (#532) |
 | 2026-12-09 22:24 | `5f7cb0f` (PR #2) | `ed3dff09d551`; rollback `prev` `0ab58c557f26` | An application CDC asks to correct stays off the brokers' desks (#529); CDC's `\u` escapes read (#530) |
 | 2026-12-09 21:16 | `c15df8d` (PR #1) | `0ab58c557f26`; rollback `prev` `167985474bd6` | A correction CDC lists now is open (#527, owner, replacing D9); the webhook status agrees; GET by the pre-CNIC id names the resolved id on sealed applications (#528) |
 | 2026-12-09 17:19 | `6be9d6d` (pypsx-cleaned `0b912156`) | `pypsx-kyc:prod` `167985474bd6`; rollback `pypsx-kyc:prev` `f597ff4f4d45` | The mailing-province fix (known-issues #525) and the error log naming a refused question (#526) |
+
+## 2026-12-10 10:06 PKT: `a47ddf7`
+
+Asked by the owner ("Merged, deploy it"; PR #6 merged by Claude on "You merge it"). Checks: PR #5
+(KYC CI and the rehearsal, four shards) and PR #6 on `2e12fdb` (KYC CI and the rehearsal, four
+shards; its first commit `70aa0e1` failed CI on `TestManagedHostedCustodyAndGeneratedPassword`:
+another partner's link for the same CNIC would have been let in without the email code, fixed in
+`2e12fdb` by keeping the trust per partner and application). Pre-live gate on `a47ddf7`, with a
+local Postgres: "PASS: a47ddf7 may go live", 1215 tests passed (5 skipped), 424 ledger tests, CDC
+contract.
+
+By `DEPLOY_SINGAPORE.md`: both containers on `ed3dff09d551`, unfinished jobs 0, active map
+`d94da6a0e1ce`, last walk 09:01 PKT; backup "done." (the day's MEGA upload had gone); "files with
+CR: 0"; `pypsx-kyc:prev` and `prev-202612100503` = `ed3dff09d551`, built `pypsx-kyc:prod`
+`18a661f78082`; logs archived (`kyc-api-20261210T050557Z-ed3dff09d551`, 12 lines;
+`kyc-worker-20261210T050614Z-ed3dff09d551`, 646 lines); kyc-api recreated with the seal-key mount
+("KYC open to 1 partner(s) only", "listening on :8088", 10:05:58); kyc-worker with `--init`, map
+pages unchanged since `5f7cb0f`, so no `KYC_RELEASE_WALK=off`.
+
+Checks: both containers on `18a661f78082`, "same image", worker `init=true`; "CDC map: the shipped
+map is active", daily walk, run log review and repair agent enabled, no Fatal or panic; active map
+`d94da6a0e1ce`. From outside: hosted page 200, `/` 404, run-log 404, seal-key 404, the sign-up
+script 200, `POST brokerapi.pypsx.com/v1/kyc/applications` 401, `broker.pypsx.com/health` 200; the
+live `hosted.e277eb6d7dc2.js` carries the #531 comment. No error, panic or fatal lines and no
+partner error-log rows since the deploy.
+
+Still to read: the 04:00 walk on the new image (7009's `submit_update:<outcome>` in the walk report;
+expected `opened_declaration`), the next run-log review, test3 on a phone (#532), and a real
+correction sent for `b4931fa1` (#531). Published docs: pypsx-cleaned PR #267 (docs.pypsx.com on
+merge; broker.pypsx.com's Documentation page and `/openapi.json` with a go-api redeploy).
 
 ## 2026-12-09 22:24 PKT: `5f7cb0f`
 
