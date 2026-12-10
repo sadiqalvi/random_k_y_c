@@ -33,7 +33,7 @@ Checks: both containers on `18a661f78082`, "same image", worker `init=true`; "CD
 map is active", daily walk, run log review and repair agent enabled, no Fatal or panic; active map
 `d94da6a0e1ce`. From outside: hosted page 200, `/` 404, run-log 404, seal-key 404, the sign-up
 script 200, `POST brokerapi.pypsx.com/v1/kyc/applications` 401, `broker.pypsx.com/health` 200; the
-live `hosted.e277eb6d7dc2.js` carries the #531 comment. No error, panic or fatal lines and no
+live `hosted.e277eb6d7dc2.js` carries the #531 comment. At 10:17 PKT, no error, panic or fatal lines and no
 partner error-log rows since the deploy.
 
 Still to read: the 04:00 walk on the new image (7009's `submit_update:<outcome>` in the walk report;
