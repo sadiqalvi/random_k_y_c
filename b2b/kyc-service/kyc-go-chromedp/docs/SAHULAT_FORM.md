@@ -71,7 +71,8 @@ application, 30 days from its last use (`custody/device.go`). With it, a new par
 person's page at once (no CNIC, no code), the same tab carries on after the 30-minute idle limit,
 and opening the page with no link shows where the application is. Without it (another device, or
 after "Not you? Sign out on this device") everything above applies, except that since 2026-12-10
-(owner) a partner link for a person who has passed the email code opens verified on any device and
+(owner) a partner link for an application whose person passed the email code for it (same partner,
+same application, same CNIC) opens verified on any device and
 remembers it (`custody/partner_trust.go`), until their details change. The person's record moving on
 (`custody.Stale`) ends every remembered device. Owner's reason: half-way through the form, going to
 find documents and coming back, or only checking the status, asked for everything again.

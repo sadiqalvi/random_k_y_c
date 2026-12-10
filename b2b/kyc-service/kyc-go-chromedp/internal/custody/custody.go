@@ -148,6 +148,10 @@ type State struct {
 	Generated  map[string]bool
 	// Devices: remembered browsers, by token hash (device.go, 2026-11-12).
 	Devices map[string]Device
+	// Vouched: per tenant:app, the verified session of a person who passed the email code
+	// for that application; a partner's link opens it on any device (partner_trust.go,
+	// owner 2026-12-10).
+	Vouched map[string]Vouch `json:",omitempty"`
 }
 type Sender interface {
 	Send(context.Context, string, string) error
@@ -679,6 +683,7 @@ func (m *Manager) Verify(ctx context.Context, token, code string, consent bool) 
 			enroll := v
 			enroll.Expires = m.now().Add(enrollmentLimit)
 			s.Enrollment[v.Tenant+":"+v.AppID] = enroll
+			m.recordVouch(s, v) // a partner's link opens it on any device (partner_trust.go)
 			out = nil
 		}
 		s.Sessions[k] = v
@@ -1061,6 +1066,11 @@ func (m *Manager) ReplaceProven(ctx context.Context, cnic, tenant, app string) e
 			} else {
 				delete(s.Enrollment, k)
 			}
+		}
+		// This application's vouch moves with its devices; every other one ends.
+		if w, ok := s.Vouched[tenant+":"+app]; ok && w.Session.CNIC == cnic && w.Session.Version == was {
+			w.Session.Version = p.Version
+			s.Vouched[tenant+":"+app] = w
 		}
 	})
 }

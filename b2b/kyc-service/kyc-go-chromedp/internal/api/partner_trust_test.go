@@ -14,7 +14,8 @@ import (
 
 // The person, not only the browser (owner, 2026-12-10; custody/partner_trust.go): after
 // the email code, a fresh partner link opens verified on any other browser or phone, with
-// no CNIC and no code, and that browser is remembered. A person who never passed the code
+// no CNIC and no code, and that browser is remembered; only for that partner's application
+// (another partner, or another application, for the same CNIC is asked). A person who never passed the code
 // is still asked, and once their details change (Stale) a new device is asked again.
 func TestPartnerLinkVouchesOnAnyDevice(t *testing.T) {
 	ctx := context.Background()
@@ -75,6 +76,27 @@ func TestPartnerLinkVouchesOnAnyDevice(t *testing.T) {
 	if rec := phone("state", `{}`); rec.Code != 200 {
 		t.Fatalf("the phone's page: %d %s", rec.Code, rec.Body.String())
 	}
+
+	// Only for this partner's application: another partner's application for the same
+	// CNIC, and another application at this partner, still ask for the code.
+	elsewhere := func(a store.Application, what string) {
+		tok, e := m.Handoff(ctx, a)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if rec := browser()("exchange", `{"token":"`+tok+`"}`); rec.Code != 200 || verified(rec) {
+			t.Fatalf("%s vouched: %d %s", what, rec.Code, rec.Body.String())
+		}
+	}
+	second := createApp(t, h, "other")
+	second.Tenant = "t2"
+	if second.ID == app.ID || second.CNIC != app.CNIC {
+		t.Fatalf("another partner's application: %+v", second)
+	}
+	elsewhere(second, "another partner's application")
+	sibling := app
+	sibling.ID = app.ID + "-second"
+	elsewhere(sibling, "another application at this partner")
 
 	// The person's details change: a new device is asked again.
 	if err := m.Stale(ctx, app.CNIC); err != nil {
