@@ -13408,10 +13408,40 @@
           "broker_code": {
             "type": "string"
           },
+          "broker_name": {
+            "type": "string"
+          },
+          "cdc_reference": {
+            "description": "CDC's reference for the application.",
+            "type": "string"
+          },
+          "cdc_status": {
+            "description": "CDC's status of the application, in CDC's words.",
+            "type": "string"
+          },
           "id": {
             "type": "string"
           },
+          "remarks": {
+            "description": "CDC's corrections and the broker request's remarks. Sending corrections from pyPSX is not open yet (submit_corrections is not enabled): the user makes them on CDC's portal.",
+            "items": {
+              "$ref": "#/components/schemas/KYCRemark"
+            },
+            "type": "array"
+          },
+          "resolved_application_id": {
+            "description": "Present when the id asked for was made before the CNIC and stands for an earlier application of the same user: keep this id.",
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "stage_key": {
+            "description": "The masked view's stage: action_required while CDC asks for corrections.",
+            "type": "string"
+          },
           "status": {
+            "description": "AWAITING_CNIC, IN_PROGRESS, BIOMETRIC_PENDING, SUBMITTED, COMPLETED, REJECTED or FAILED. An application started in the secure fields (before 2026-12-08) is read in a masked view: in_progress, submitting, submitted, under_review, needs_correction, approved or rejected. needs_correction while CDC lists a correction, even when cdc_status says Approval Pending at Intermediary.",
             "type": "string"
           }
         },
@@ -13511,6 +13541,69 @@
         "required": [
           "documents",
           "forms"
+        ],
+        "type": "object"
+      },
+      "KYCRemark": {
+        "properties": {
+          "field": {
+            "description": "The question CDC asks to correct, in CDC's words (e.g. Father's/Husband's Name).",
+            "type": "string"
+          },
+          "history": {
+            "description": "true when CDC no longer asks about it (the application was approved or rejected with it). Absent means false: the correction is open.",
+            "type": "boolean"
+          },
+          "note": {
+            "description": "CDC's note. Digits and emails are hidden in the masked view.",
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "source": {
+            "description": "cdc, or broker_request for the broker's remarks.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "note"
+        ],
+        "type": "object"
+      },
+      "KYCWebhookEvent": {
+        "properties": {
+          "application_id": {
+            "type": "string"
+          },
+          "event": {
+            "description": "kyc.application.created, submitted, needs_correction, approved, rejected, action_required, linked, or kyc.test.",
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "stage": {
+            "description": "The journey's stage.",
+            "type": "string"
+          },
+          "status": {
+            "description": "in_progress, submitted, under_review, needs_correction, approved or rejected; agrees with the event.",
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "RFC 3339, UTC. The body is signed: X-PyPSX-Signature t=<unix seconds>,v1=<HMAC-SHA256 of <t>.<raw body>>.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "event",
+          "application_id",
+          "status",
+          "stage",
+          "timestamp"
         ],
         "type": "object"
       }

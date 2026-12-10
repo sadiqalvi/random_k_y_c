@@ -172,7 +172,9 @@ func OpenAPI() map[string]any {
 			},
 			"schemas": map[string]any{
 				"KYCError":           obj([]string{"code", "detail"}, map[string]string{"code": "string", "detail": "string", "state": "string", "field": "string", "complete": "boolean"}),
-				"KYCApplication":     obj([]string{"id", "status", "account_type", "broker_code"}, map[string]string{"id": "string", "status": "string", "account_type": "string", "broker_code": "string"}),
+				"KYCApplication":     kycApplicationSchema(),
+				"KYCRemark":          kycRemarkSchema(),
+				"KYCWebhookEvent":    kycWebhookEventSchema(),
 				"KYCJourney":         obj(nil, map[string]string{"next": "string", "canonical": "object"}),
 				"KYCElementsSession": obj([]string{"session", "expires_at", "script", "integrity"}, map[string]string{"session": "string", "expires_at": "string", "script": "string", "integrity": "string"}),
 				"KYCHandoff":         obj([]string{"url", "expires_in"}, map[string]string{"url": "string", "expires_in": "integer", "stage": "string"}),
@@ -180,6 +182,57 @@ func OpenAPI() map[string]any {
 			},
 		},
 	}
+}
+
+// described adds a description to each named property of an obj schema.
+func described(schema map[string]any, descriptions map[string]string) map[string]any {
+	props := schema["properties"].(map[string]any)
+	for k, d := range descriptions {
+		if p, ok := props[k].(map[string]string); ok {
+			props[k] = map[string]string{"type": p["type"], "description": d}
+		}
+	}
+	return schema
+}
+
+// kycApplicationSchema is GET /applications/{id}: the fields every partner reads (owner,
+// 2026-12-09: the description had only id, status, account_type and broker_code, and said
+// nothing of remarks, corrections or the resolved id).
+func kycApplicationSchema() map[string]any {
+	s := described(obj([]string{"id", "status", "account_type", "broker_code"}, map[string]string{
+		"id": "string", "status": "string", "account_type": "string", "broker_code": "string", "broker_name": "string",
+		"stage_key": "string", "stage": "string", "cdc_status": "string", "cdc_reference": "string",
+		"resolved_application_id": "string",
+	}), map[string]string{
+		"status":                  "AWAITING_CNIC, IN_PROGRESS, BIOMETRIC_PENDING, SUBMITTED, COMPLETED, REJECTED or FAILED. An application started in the secure fields (before 2026-12-08) is read in a masked view: in_progress, submitting, submitted, under_review, needs_correction, approved or rejected. needs_correction while CDC lists a correction, even when cdc_status says Approval Pending at Intermediary.",
+		"stage_key":               "The masked view's stage: action_required while CDC asks for corrections.",
+		"cdc_status":              "CDC's status of the application, in CDC's words.",
+		"cdc_reference":           "CDC's reference for the application.",
+		"resolved_application_id": "Present when the id asked for was made before the CNIC and stands for an earlier application of the same user: keep this id.",
+	})
+	s["properties"].(map[string]any)["remarks"] = map[string]any{"type": "array", "items": map[string]string{"$ref": "#/components/schemas/KYCRemark"},
+		"description": "CDC's corrections and the broker request's remarks. Sending corrections from pyPSX is not open yet (submit_corrections is not enabled): the user makes them on CDC's portal."}
+	return s
+}
+
+func kycRemarkSchema() map[string]any {
+	return described(obj([]string{"source", "note"}, map[string]string{"source": "string", "section": "string", "field": "string", "note": "string", "history": "boolean"}), map[string]string{
+		"source":  "cdc, or broker_request for the broker's remarks.",
+		"field":   "The question CDC asks to correct, in CDC's words (e.g. Father's/Husband's Name).",
+		"note":    "CDC's note. Digits and emails are hidden in the masked view.",
+		"history": "true when CDC no longer asks about it (the application was approved or rejected with it). Absent means false: the correction is open.",
+	})
+}
+
+func kycWebhookEventSchema() map[string]any {
+	return described(obj([]string{"event_id", "event", "application_id", "status", "stage", "timestamp"}, map[string]string{
+		"event_id": "string", "event": "string", "application_id": "string", "status": "string", "stage": "string", "timestamp": "string",
+	}), map[string]string{
+		"event":     "kyc.application.created, submitted, needs_correction, approved, rejected, action_required, linked, or kyc.test.",
+		"status":    "in_progress, submitted, under_review, needs_correction, approved or rejected; agrees with the event.",
+		"stage":     "The journey's stage.",
+		"timestamp": "RFC 3339, UTC. The body is signed: X-PyPSX-Signature t=<unix seconds>,v1=<HMAC-SHA256 of <t>.<raw body>>.",
+	})
 }
 
 func obj(required []string, props map[string]string) map[string]any {
