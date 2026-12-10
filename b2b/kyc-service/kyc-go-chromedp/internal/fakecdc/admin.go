@@ -41,9 +41,11 @@ type Tick struct {
 	CNIC string `json:"cnic"`
 	// Liveness: the applicant finished the CDC Access liveness check.
 	Liveness bool `json:"liveness"`
-	// Return: the intermediary returned the application for correction (TBR)
-	// with these remarks (A6: the shape is P62_STATUS / P62_REJECT_REMARKS from
-	// the map's request view; the words are a MODEL).
+	// Return: CDC asks to correct the submitted profile, with this note on CNIC Back
+	// (Documents). Since 2026-12-09 the shape read live on 7009 and b4931fa1: the row
+	// stays "Approval Pending at Intermediary" and the profile turns "Discrepant"
+	// (Application.Discrepant); before, the row turned "TBR", never read live (A6).
+	// The note's words are a MODEL.
 	Return string `json:"return"`
 	// ExpireCodes: every code CDC sent this CNIC is older than its window.
 	ExpireCodes bool `json:"expire_codes"`
@@ -112,7 +114,7 @@ func (s *Server) admin(w http.ResponseWriter, r *http.Request) {
 				http.Error(w, "nothing submitted", http.StatusConflict)
 				return
 			}
-			a.App.Status, a.App.Remarks = "TBR", t.Return
+			a.App.Discrepant, a.App.Note, a.App.Field, a.App.Section = true, t.Return, "CNIC Back", "Documents"
 		}
 		if t.ExpireCodes {
 			old := s.now().Add(-a.Scenario.codeTTL() - 1)

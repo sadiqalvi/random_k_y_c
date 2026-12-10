@@ -118,6 +118,7 @@ type WalkReport struct {
 	Refused         []string // the press's refused requests (page and kind, no values)
 	OpenedRefused   []string // page 62's own refused requests while it loaded
 	SubmittedAfter  bool
+	Correction      string // the correction path on a Discrepant profile (walk_correction.go), "" when not run
 	// For the nightly report on the watchdog (walk_report.go): counts only.
 	Stage                                    string
 	Pages, Changes, ProofMissing, HubMissing int
@@ -292,7 +293,7 @@ func walkAccounts(ctx context.Context, rc RuntimeConfig, path string, only map[s
 			continue
 		}
 		pages, changes, missing := tally.counts()
-		reports = append(reports, WalkReport{Label: walkLabel(id, i), SubmittedBefore: res.SubmittedBefore, Forward: res.Forward.Kind, Landed: res.Forward.Landed, Refused: res.Forward.Blocked, OpenedRefused: res.Forward.OpenedRefused, SubmittedAfter: res.SubmittedAfter,
+		reports = append(reports, WalkReport{Label: walkLabel(id, i), SubmittedBefore: res.SubmittedBefore, Forward: res.Forward.Kind, Landed: res.Forward.Landed, Refused: res.Forward.Blocked, OpenedRefused: res.Forward.OpenedRefused, SubmittedAfter: res.SubmittedAfter, Correction: res.Correction,
 			Stage: id.Stage, Pages: pages, Changes: changes, ProofMissing: missing, HubMissing: len(res.HubMissing)})
 		// The hub's button on a form-saved account (hub_forward_alert.go).
 		alertHubForward(ctx, rc.Store, id, walkLabel(id, i), res, time.Now())
@@ -379,7 +380,7 @@ func walkResultJSON(version string, t *walkTally, res walkResult, err error) jso
 	out := map[string]any{
 		"ok": err == nil, "map": version, "pages": t.pages, "changes": t.changes,
 		"submitted": res.SubmittedBefore, "hub_forward": res.Forward.Kind, "submitted_after": res.SubmittedAfter,
-		"account_type": res.AccountType,
+		"account_type": res.AccountType, "correction_path": res.Correction,
 	}
 	// t.pages, not out["pages"]: a nil []string inside an interface is not nil, so
 	// a walk that failed at login saved "pages": null and the admin KYC page
@@ -418,6 +419,8 @@ type walkResult struct {
 	Locked          bool          // CDC holds a submitted, approved or opened application (LockedForTests)
 	HubMissing      []string      // what the document hub showed as missing (hubMissing)
 	Forward         forwardResult // the hub's "Submit Asset Class" (Kind "" when not pressed)
+	Discrepant      bool          // CDC's home lists corrections for the profile
+	Correction      string        // the correction path's outcome (walk_correction.go), "" when not run
 	SubmittedAfter  bool          // CDC's home shows a submitted application after the press
 }
 
@@ -478,6 +481,7 @@ func walkRegisteredIdentity(ctx context.Context, rc RuntimeConfig, id walkIdenti
 	state, err := cgp.ParseHome(home, "")
 	if err == nil {
 		res.SubmittedBefore, res.Locked = state.HasSubmittedApplication(), state.LockedForTests()
+		res.Discrepant = state.HasDiscrepancy()
 		res.AccountType = strings.ToUpper(state.AccountType)
 		ctx = walkPageContext(ctx, res)
 		for page, href := range state.Links {
@@ -666,6 +670,11 @@ func walkRegisteredIdentity(ctx context.Context, rc RuntimeConfig, id walkIdenti
 	}
 	if reads == 0 {
 		return res, errors.New("CDC walk has no reachable pages")
+	}
+	// A profile CDC asks to correct: the correction path, read only (walk_correction.go;
+	// owner, 2026-12-10: 7009 runs it every night).
+	if hubURL != "" && res.SubmittedBefore && res.Discrepant && walkForwardEnabled() {
+		res.Correction = s.walkCorrectionPath(ctx, browser, walkLabel(id, index), hubURL)
 	}
 	if hubURL == "" || res.SubmittedBefore || !walkForwardEnabled() {
 		return res, nil

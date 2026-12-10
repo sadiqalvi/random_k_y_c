@@ -33,6 +33,7 @@ a loopback or one-label host: ERRATA E20, G3c).
 | M3 | Register's landing (F10): CDC signs the person in and redirects to home |
 | M4 | The words of an expired code and of a `TBR` remark |
 | M5 | One province code for every city. Since 2026-12-09 it comes back after 1.5 s (`ProvinceDelay`; CDC's action is a round trip, its pages answered in 2-4 s that day) into the select and the hidden `_CODE` item, which the page draws on Sahulat too; 52.2's Next with a mailing city and no mailing code is refused with CDC's words, "Mailing Address Province must be filled" (read live 2026-12-09, known-issues #525); with no mailing city it is taken as before (CDC's answer never read). Both cities have the lookup |
+| M6 | A profile CDC asks to correct (since 2026-12-10, from 7009 and `b4931fa1` read live): the row stays "Approval Pending at Intermediary", the profile reads "Discrepant", home lists the note (`/_admin/tick` `return`), the form pages and the hub take changes, and the hub's "Submit Update" opens the declaration in an iframe, sending nothing. MODEL: after the declaration's Update the notes are cleared (never read live; known-issues #531). The row turning "TBR" (the earlier model) is kept for page 62's request view only |
 
 No production `kyc_cdc_observations` row was read for Gate 4: the map's shapes were enough. The read-only,
 masked query the owner allowed (G3d) is still available for a later shape.
@@ -69,7 +70,7 @@ and logs the shadow parity of `/journey` against `Evaluate` (`kycstate.Compare`)
 | 6 | `TestJourney6TypeSwitch` | ASN -> NOR -> ASN -> NOR before CDC, then 63, 65, 66 and a NOR profile on CDC (F16 fixed at Gate 5; it asserted the bug before); after registration the job is once only and page 113 is not opened again (#312, M2); a type changed on CDC brings NOR's liveness gate at once |
 | 8 | `TestJourney8FormFirstDrawer` | Gate 5: the form saved before CDC is touched; ASN -> NOR before CDC brings the biometric drawer and NOR:50.3 questions into `/journey`'s `canonical` at once; Confirm unlocks when CDC locks the date; the switch closes once CDC holds the type; liveness verified after Confirm; the typed name survives registration, sign-in, page 50 and CDC's form read; `unexplained=0` at each step |
 | 4b | `TestJourney4bExistingAccountDrawer` | Gate 6: a returning person whose account CDC verified before; page 50 complete without the IBAN flag: the IBAN pending (D4), no drawer, error or blocker, on to the form |
-| 7 | `TestJourney7TBR` | a submitted application returned for correction: the status scan reads home, `cdc_truth` carries the remarks, `Evaluate` routes to `corrections`; `Submit_Update` is never pressed (E5) |
+| 7 | `TestJourney7TBR` | a submitted application CDC asks to correct (M6): the status scan reads home, `cdc_truth` carries the remarks, `Evaluate` routes to `corrections` with `submit_corrections` enabled; then the corrections are sent (`mode: resolve`): pages and documents again, the hub's "Submit Update", the declaration's Update (86 pressed twice in all), the notes gone and the stage back to under review. Page 62's `Submit_Update` is never pressed (E5) |
 
 ## Run it
 

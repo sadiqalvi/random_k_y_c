@@ -4,6 +4,7 @@ package rehearsal
 
 import (
 	"context"
+	"encoding/json"
 	"strings"
 	"testing"
 	"time"
@@ -506,18 +507,53 @@ func TestJourney7TBR(t *testing.T) {
 	if !found {
 		t.Fatalf("CDC's remarks must reach Evaluate: %+v", j.Remarks)
 	}
-	if act, ok := action(j, "submit_corrections"); !ok || act.Enabled {
-		t.Fatalf("Submit_Update stays protected (E5): %+v", act)
+	// Corrections are sent from pyPSX since 2026-12-09 (owner, known-issues #531).
+	if act, ok := action(j, "submit_corrections"); !ok || !act.Enabled {
+		t.Fatalf("submit_corrections must be offered while CDC asks for corrections: %+v", act)
 	}
 	st := s.fakeState(t, a.CNIC)
-	if st.pressed("62", "Submit_Update")+st.pressed("56", "Submit_Update") != 0 {
-		t.Fatal("Submit_Update was pressed (E5)")
-	}
-	if st.Account.App.Status != "TBR" {
-		t.Fatalf("nothing resubmitted on CDC: %+v", st.Account.App)
+	if !st.Account.App.Discrepant || st.Account.App.Status != "Approval Pending at Intermediary" {
+		t.Fatalf("CDC's correction shape (read live on 7009 and b4931fa1): %+v", st.Account.App)
 	}
 	if u, w := s.parity(t, app, "returned for correction"); u != 0 {
 		t.Errorf("returned for correction: %d unexplained (%s)", u, w)
 	}
-	t.Logf("JOURNEY 7 PASS (%s)", fmtDur(time.Since(start)))
+	// The person sends the corrections: the pages and documents again, then the hub's
+	// "Submit Update" opens the declaration, and its Update sends them.
+	r := s.call(t, "POST", "/v1/kyc/applications/"+app+"/submit", `{"mode":"resolve","declaration_accepted":true,"consent_share_profile":true,"terms_accepted":true}`)
+	if r.Code != 202 {
+		t.Fatalf("corrections: %d %.600s", r.Code, r.Body)
+	}
+	var jb job
+	_ = json.Unmarshal(r.Body, &jb)
+	res := mustOK(t, "corrections", s.wait(t, app, jb.ID, 12*time.Minute))
+	st = s.fakeState(t, a.CNIC)
+	if st.Account.App.Discrepant || st.Account.App.Resubmits != 1 {
+		t.Fatalf("CDC holds no corrected profile: %+v (result %v)", st.Account.App, res["detail"])
+	}
+	if n := st.pressed("86", "Update"); n != 2 {
+		t.Fatalf("86 Update pressed %d times, want twice (the submission and the corrections)", n)
+	}
+	if st.pressed("62", "Submit_Update")+st.pressed("56", "Submit_Update") != 0 {
+		t.Fatal("page 62's Submit_Update was pressed (E5: the hub's Submit Update opens the declaration instead)")
+	}
+	// pyPSX reads it back: nothing left to correct.
+	deadline = time.Now().Add(90 * time.Second)
+	for {
+		j, _, _ = s.canon(t, app)
+		if j.Stage == kycstate.StageSubmitted || j.Stage == kycstate.StageUnderReview {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("after the corrections: stage %s, want submitted or under_review", j.Stage)
+		}
+		time.Sleep(2 * time.Second)
+	}
+	if act, ok := action(j, "submit_corrections"); !ok || act.Enabled {
+		t.Fatalf("submit_corrections still offered after CDC took the corrections: %+v", act)
+	}
+	if u, w := s.parity(t, app, "corrections sent"); u != 0 {
+		t.Errorf("corrections sent: %d unexplained (%s)", u, w)
+	}
+	t.Logf("JOURNEY 7 PASS (%s): %v", fmtDur(time.Since(start)), res["detail"])
 }

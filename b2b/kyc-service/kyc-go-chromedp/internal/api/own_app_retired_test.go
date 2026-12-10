@@ -199,19 +199,20 @@ func TestApplicationReadsWriteNothing(t *testing.T) {
 	}
 }
 
-// E5 (owner, 2026-11-29): while CDC's Submit_Update is protected, correct is refused up
-// front with corrections_protected, and Evaluate's action says the same word, so no page
-// draws a live button for it. (Through the secure fields until Step 2b; the hosted
-// page's correct has the same check, hosted_actions.go.)
-func TestCorrectIsRefusedWhileProtected(t *testing.T) {
+// Corrections (owner, 2026-12-09, #531; before, always refused with corrections_protected,
+// E5): with nothing CDC asks to correct, correct is refused up front with
+// no_corrections_requested, and Evaluate's action says the same word, so no page draws a
+// live button. While CDC asks for corrections the action is enabled
+// (TestEvaluate "TBR" case, journey 7).
+func TestCorrectIsRefusedWithNothingToCorrect(t *testing.T) {
 	f := newUIFixture(t)
 	f.verify("existing")
 	rec := f.hosted("correct", map[string]any{})
-	if b := decodeBody(t, rec); rec.Code != 409 || b["code"] != "PYPSX-2425" || b["state"] != "corrections_protected" {
+	if b := decodeBody(t, rec); rec.Code != 409 || b["code"] != "PYPSX-2425" || b["state"] != "no_corrections_requested" {
 		t.Fatalf("correct: %d %v", rec.Code, b)
 	}
 	for _, a := range f.s.evaluateNow(context.Background(), f.application0()).Actions {
-		if a.Key == "submit_corrections" && (a.Enabled || a.Reason != "corrections_protected") {
+		if a.Key == "submit_corrections" && (a.Enabled || a.Reason != "no_corrections_requested") {
 			t.Fatalf("submit_corrections action: %+v", a)
 		}
 	}
