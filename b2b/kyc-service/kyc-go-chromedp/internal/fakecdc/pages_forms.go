@@ -495,10 +495,12 @@ func (s *Server) postP86(sub *submission) (map[string]any, string) {
 		a.App.Resubmits++
 		outcome = "resubmitted"
 	}
-	// MODEL (known-issues #531): what CDC does after a corrected profile's Update was never
-	// read live; the fake clears the notes and the row stays "Approval Pending at Intermediary".
+	// LIVE (2026-12-10, b4931fa1, known-issues #533): after the corrected profile is sent
+	// the row stays "Approval Pending at Intermediary", the profile stops reading
+	// "Discrepant", and home keeps listing the note with its flag (NoteKept).
 	a.App.Status, a.App.Remarks = "Approval Pending at Intermediary", ""
-	a.App.Discrepant, a.App.Note, a.App.Field, a.App.Section = false, "", "", ""
+	a.App.NoteKept = a.App.NoteKept || a.App.Discrepant
+	a.App.Discrepant = false
 	u := pageURL("congratulation", q("p87_check", "N", "session", sub.ss.ID, "dialogCs", s.dialogCs("87")))
 	return redirect(dialogClose(u)), outcome
 }

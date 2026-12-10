@@ -148,6 +148,10 @@ type Application struct {
 	Note       string // the grid's note on Field in Section
 	Field      string
 	Section    string
+	// NoteKept: the corrected profile was sent and CDC still lists Note in its grid,
+	// with the discrepancy flag, while the profile no longer reads "Discrepant" (read
+	// live on b4931fa1, 2026-12-10 11:50 PKT; cgp.NotesOpen).
+	NoteKept bool
 }
 
 // correctable: CDC takes changes to a submitted profile (asked to correct it).

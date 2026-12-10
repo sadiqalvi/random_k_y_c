@@ -200,8 +200,9 @@ curl -s -X POST https://brokerapi.pypsx.com/v1/kyc/applications \
    the parts to fix, the user corrects them and presses "Submit corrections", and pyPSX sends the
    corrected application to CDC. The journey's `submit_corrections` is enabled while CDC asks for
    corrections; at any other time a try answers `409` `PYPSX-2425` `no_corrections_requested`.
-   The application leaves `needs_correction` when CDC's next reading lists no notes, and only
-   then goes to the broker.
+   The application leaves `needs_correction` once CDC stops asking: its next reading after the
+   corrections are sent, even while CDC's page still shows its earlier note, or when CDC lists no
+   notes. Only then does it go to the broker.
 
    An application started in pyPSX's secure fields (before 2026-12-08) is read in a masked view:
    `status` is then one of `in_progress`, `submitting`, `submitted`, `under_review`,
