@@ -481,7 +481,7 @@ func walkRegisteredIdentity(ctx context.Context, rc RuntimeConfig, id walkIdenti
 	state, err := cgp.ParseHome(home, "")
 	if err == nil {
 		res.SubmittedBefore, res.Locked = state.HasSubmittedApplication(), state.LockedForTests()
-		res.Discrepant = state.HasDiscrepancy()
+		res.Discrepant = state.NotesOpen() // a note kept after its correction asks nothing (2026-12-10)
 		res.AccountType = strings.ToUpper(state.AccountType)
 		ctx = walkPageContext(ctx, res)
 		for page, href := range state.Links {

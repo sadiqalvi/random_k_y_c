@@ -10,7 +10,10 @@ import (
 
 // Broker-scoped status prevents another broker's approval from approving this
 // application. Untagged global profile drafts cannot prove a broker relationship.
+// Notes CDC keeps listing after the corrected profile was sent go first, while the
+// profile card that tells them apart is still there (cgp.NotesOpen, 2026-12-10).
 func brokerHome(home cgp.ResumeState, app store.Application) cgp.ResumeState {
+	home = home.OpenNotesOnly()
 	if app.BrokerCode == "" {
 		return home
 	} // historical untagged applications/tests

@@ -65,7 +65,20 @@ func ProbeMobileStep(ctx context.Context, rc RuntimeConfig, v *vault.Vault, tena
 		if err != nil {
 			return "", errors.New("home did not render")
 		}
-		return fmt.Sprintf("home: account type %q, Create Profile choices %v, needs account type %v, applications %d", home.AccountType, home.AccountTypeChoices, home.NeedsAccountType(), len(home.Applications)), nil
+		// Statuses and CDC's note headings only, never a value (owner, 2026-12-10: confirm on
+		// CDC why a corrected application still read "needs correction").
+		var profiles, apps, notes []string
+		for _, d := range home.ProfileDrafts {
+			profiles = append(profiles, d.Status)
+		}
+		for _, a := range home.Applications {
+			apps = append(apps, a.ElementName+": "+a.Status)
+		}
+		for _, d := range home.Discrepancies {
+			notes = append(notes, d.Section+" / "+d.FieldName)
+		}
+		return fmt.Sprintf("home: account type %q, Create Profile choices %v, needs account type %v, applications %d %q, profile cards %q, discrepancy flag %v, notes listed %q, notes open %v",
+			home.AccountType, home.AccountTypeChoices, home.NeedsAccountType(), len(home.Applications), apps, profiles, home.DiscrepancyCheck, notes, home.NotesOpen()), nil
 	}
 	// PROBE_IBAN_READ=1 (owner, 2026-11-23: 2009's page 50.4 shows "Your IBAN has
 	// been verified successfully" with a tick; why does our parser not see it):

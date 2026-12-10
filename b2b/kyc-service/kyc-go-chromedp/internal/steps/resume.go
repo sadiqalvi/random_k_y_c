@@ -74,7 +74,7 @@ func Resume(prov IdentitySessionProvider, st store.Store) worker.Handler {
 		}
 		_, _ = st.MergeAndStorePortalFacts(ctx, job.Tenant, job.ApplicationID, map[string]any{"cdc_profile": map[string]any{
 			"account_type": state.AccountType, "submitted": state.HasSubmittedApplication(),
-			"corrections": state.HasDiscrepancy() || anyTBR(state), "opened_here": openedHere && app.BrokerCode != "", "approved": approved,
+			"corrections": state.NotesOpen() || anyTBR(state), "opened_here": openedHere && app.BrokerCode != "", "approved": approved,
 			// #510 (Phase B1): another broker's application, pending or opened, and none
 			// with this one (otherBroker); "" otherwise.
 			"elsewhere": otherBroker(state, app),

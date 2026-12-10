@@ -77,6 +77,11 @@ func StatusScan(prov IdentitySessionProvider, st store.Store) worker.Handler {
 		if err != nil {
 			return classify(err)
 		}
+		profiles := []string{} // CDC's profile card(s): "Discrepant" asks for corrections (cgp.NotesOpen)
+		for _, d := range state.ProfileDrafts {
+			profiles = append(profiles, d.Status)
+		}
+		listed := len(state.Discrepancies)
 		state = brokerHome(state, app)
 		verdict, tranID, note := InterpretHomeStatus(state)
 		if verdict != "" && ledger.Status(app.Status) != verdict {
@@ -92,6 +97,8 @@ func StatusScan(prov IdentitySessionProvider, st store.Store) worker.Handler {
 			"has_discrepancy": state.HasDiscrepancy(),
 			"discrepancies":   state.Discrepancies,
 			"applications":    state.Applications,
+			"profiles":        profiles,
+			"notes_listed":    listed, // what home lists, open or kept after the correction
 		}
 		setJobResult(ctx, st, job.ID, mustJSON(result))
 		recordCDC(ctx, st, job.Tenant, job.ApplicationID, state)
