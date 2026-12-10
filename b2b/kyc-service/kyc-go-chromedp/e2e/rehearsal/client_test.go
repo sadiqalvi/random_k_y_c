@@ -145,6 +145,7 @@ type fakeState struct {
 		App *struct {
 			TranID, Status, Remarks string
 			Resubmits               int
+			Discrepant              bool
 		}
 	} `json:"account"`
 	EmailCode string   `json:"email_code"`

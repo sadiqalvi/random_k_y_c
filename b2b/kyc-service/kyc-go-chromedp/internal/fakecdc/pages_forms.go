@@ -64,7 +64,7 @@ func formGet(pg string) func(*Server, *session, *Account, url.Values) (string, s
 		if m := qv.Get("success_msg"); m != "" {
 			p.Success = decodeB64(m)
 		}
-		if a.App == nil {
+		if a.App == nil || a.correctable() {
 			p.Buttons = []button{{Label: "Save As Draft", Request: fs.draft}, {Label: "Next", Request: fs.forward}}
 			if fs.alt != "" {
 				p.Buttons = append(p.Buttons, button{Label: "Next", Request: fs.alt, ID: "B" + fs.alt + "_m"})
@@ -113,7 +113,7 @@ func formPost(pg string) func(*Server, *submission) (map[string]any, string) {
 		a := sub.acct
 		key := sub.r.Step
 		fs := formSteps[key]
-		if a.App != nil && a.App.Status != "TBR" {
+		if a.App != nil && !a.correctable() {
 			return errorsJSON("Application has already been submitted."), "locked"
 		}
 		if !a.p50Done() {
@@ -286,7 +286,7 @@ func (s *Server) getHub(ss *session, a *Account, qv url.Values) (string, string)
 		if d != nil {
 			action = link("V", "View") + " " + link("D", "Delete")
 		}
-		if a.App != nil && a.App.Status != "TBR" {
+		if a.App != nil && !a.correctable() {
 			action = "" // a submitted application's rows have no upload link (ERRATA §3)
 		}
 		mand := "Not Required"
@@ -302,7 +302,17 @@ func (s *Server) getHub(ss *session, a *Account, qv url.Values) (string, string)
 	}
 	b.WriteString(`</table>`)
 	p := page{ID: "56", Values: map[string]string{}, Body: b.String(), Links: s.homeLinks(ss, a)}
-	if a.App != nil {
+	if a.App != nil && a.App.Discrepant {
+		// A profile CDC asks to correct (read live on 7009, 2026-12-10, known-issues #531):
+		// "Submit Update" sends nothing and opens the declaration ("CGP Profile
+		// Submission", page 86 "info"), whose Update sends the corrected profile.
+		// The dialog is an iframe, as APEX's dialogs are (the worker reads its src,
+		// steps.OpenHubUpdate); the press sends no request.
+		u := pageURL("info", q("session", ss.ID, "dialogCs", s.dialogCs("86")))
+		open := "var f=document.createElement('iframe');f.title='CGP Profile Submission';f.src='" + strings.ReplaceAll(u, "'", "") + "';document.body.appendChild(f);"
+		p.Buttons = []button{{Label: "Save As Draft", Request: "Save_as_Draft"},
+			{Label: "Submit Update", OnClick: open, ID: "Button2"}}
+	} else if a.App != nil {
 		// E5: an opened or submitted account's hub draws "Submit Update" in place
 		// of "Submit Asset Class". It is protected: pyPSX never presses it (#258).
 		p.Buttons = []button{{Label: "Submit Update", Request: "Submit_Update"}}
@@ -359,7 +369,7 @@ func uploadPost(pg string) func(*Server, *submission) (map[string]any, string) {
 	return func(s *Server, sub *submission) (map[string]any, string) {
 		a := sub.acct
 		hub := pageURL("investor-documents", q("session", sub.ss.ID))
-		if a.App != nil && a.App.Status != "TBR" {
+		if a.App != nil && !a.correctable() {
 			return errorsJSON("Application has already been submitted."), "locked"
 		}
 		switch {
@@ -485,7 +495,10 @@ func (s *Server) postP86(sub *submission) (map[string]any, string) {
 		a.App.Resubmits++
 		outcome = "resubmitted"
 	}
+	// MODEL (known-issues #531): what CDC does after a corrected profile's Update was never
+	// read live; the fake clears the notes and the row stays "Approval Pending at Intermediary".
 	a.App.Status, a.App.Remarks = "Approval Pending at Intermediary", ""
+	a.App.Discrepant, a.App.Note, a.App.Field, a.App.Section = false, "", "", ""
 	u := pageURL("congratulation", q("p87_check", "N", "session", sub.ss.ID, "dialogCs", s.dialogCs("87")))
 	return redirect(dialogClose(u)), outcome
 }

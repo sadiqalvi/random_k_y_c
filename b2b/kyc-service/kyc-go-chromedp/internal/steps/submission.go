@@ -431,6 +431,19 @@ func Submission(prov IdentitySessionProvider, st store.Store, h SubmissionHandle
 			}
 		}
 		declURL := hub.Get("86")
+		if declURL == "" && resolve {
+			// Corrections (owner, 2026-12-09, #531): on a profile CDC asks to correct the
+			// hub has "Submit Update" in place of "Submit Asset Class"; it opens the
+			// declaration (read live on 7009, 2026-12-10), whose Update sends the
+			// corrected profile. The pages and documents above were sent first.
+			sent, err := r.sendCorrections(h.Declaration, draft)
+			if err != nil {
+				return err
+			}
+			if sent {
+				return r.finish("corrections sent to CDC")
+			}
+		}
 		if declURL == "" {
 			// CDC's order since 2026-10-30 (known-issues #252): no declaration on
 			// the hub; its "Submit Asset Class" opens page 62, and page 62's "Submit
@@ -899,6 +912,64 @@ func hubSummary(ctx context.Context, prov IdentitySessionProvider, job store.Job
 		return "unavailable"
 	}
 	return cgp.HubDiagnostic(html)
+}
+
+// sendCorrections sends a corrected profile to CDC (owner, 2026-12-09, known-issues #531):
+// the hub's "Submit Update" opens CDC's declaration, and its Update sends it. It reports
+// false, sending nothing, when the hub has no "Submit Update" (the caller goes on as
+// before). After the declaration CDC's home must no longer list this broker's corrections;
+// if it still does, the run stops for a person and nothing is marked.
+func (r *runner) sendCorrections(declaration worker.Handler, d store.Draft) (bool, error) {
+	r.phase("corrections")
+	sess, instance, release, err := openWarm(r.ctx, r.prov, SessionKey(r.job.Tenant, r.app.CNIC), r.p.Password)
+	if err != nil {
+		return false, sessionOpenError("submission", err)
+	}
+	op, ok := sess.(cgp.HubUpdateOpener)
+	if !ok {
+		release()
+		return false, nil
+	}
+	hub := cgp.HubPath
+	if instance != "" {
+		hub += "?session=" + instance
+	}
+	dialog, err := op.OpenHubUpdate(r.ctx, hub)
+	release()
+	if err != nil {
+		if e := classify(err); worker.IsTerminal(e) {
+			return false, r.actionRequired("corrections", []Problem{{Section: "corrections", Message: e.Error()}})
+		}
+		return false, fmt.Errorf("submission: the hub's Submit Update: %w", err)
+	}
+	if dialog == "" {
+		r.log("corrections: the hub shows no \"%s\"", cgp.HubUpdateLabel)
+		return false, nil
+	}
+	r.log("corrections: the hub's \"%s\" opened the declaration", cgp.HubUpdateLabel)
+	name := strings.TrimSpace(r.p.ApplicantName)
+	if name == "" {
+		name = applicantName(d)
+	}
+	if err := r.page("declaration", declaration, json.RawMessage(`{}`), map[string]any{
+		"dialog_url": dialog, "applicant_name": name,
+		"documents_confirmed": true, "declaration_accepted": true,
+	}); err != nil {
+		return false, err
+	}
+	after, err := r.readHome()
+	if err != nil {
+		return false, err
+	}
+	recordCDC(r.ctx, r.st, r.job.Tenant, r.job.ApplicationID, after)
+	if mine := brokerHome(after, r.app); mine.HasDiscrepancy() || anyTBR(mine) {
+		// What CDC does after the corrected profile is sent was never read live: if it
+		// keeps the notes, a person looks (and the 30-minute status scan reads home again).
+		setJobResult(r.ctx, r.st, r.job.ID, mustJSON(map[string]any{"ok": false, "next": "check", "detail": "CDC took the declaration but its home still lists the corrections. pyPSX marked nothing; check CDC's status."}))
+		return false, worker.Terminal("submission: CDC's home still lists the corrections after the declaration")
+	}
+	r.markSubmitted()
+	return true, nil
 }
 
 // submitProfile is CDC's final step since 2026-10-30: the hub's "Submit Asset

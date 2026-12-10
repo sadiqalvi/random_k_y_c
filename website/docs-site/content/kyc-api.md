@@ -191,10 +191,12 @@ curl -s -X POST https://brokerapi.pypsx.com/v1/kyc/applications \
    write correct name as per cnic"}`. A correction CDC lists is open even while CDC's status still
    says "Approval Pending at Intermediary"; `history` `true` marks a remark CDC no longer asks
    about (the application was approved or rejected with it); without `history` the correction is
-   open. A handoff link shows the user CDC's notes on the onboarding page. Sending corrections
-   from pyPSX is not open yet (the journey's `submit_corrections` stays off, and a try answers
-   `409` `PYPSX-2425` `corrections_protected`): for now the user makes them on CDC's portal, and
-   the application moves on when CDC's next reading no longer lists them.
+   open. Send the user back through a new handoff link: the onboarding page shows CDC's notes on
+   the parts to fix, the user corrects them and presses "Submit corrections", and pyPSX sends the
+   corrected application to CDC. The journey's `submit_corrections` is enabled while CDC asks for
+   corrections; at any other time a try answers `409` `PYPSX-2425` `no_corrections_requested`.
+   The application leaves `needs_correction` when CDC's next reading lists no notes, and only
+   then goes to the broker.
 
    An application started in pyPSX's secure fields (before 2026-12-08) is read in a masked view:
    `status` is then one of `in_progress`, `submitting`, `submitted`, `under_review`,
@@ -510,7 +512,7 @@ Errors are JSON with a `PYPSX-2xxx` code:
 | `PYPSX-2422` | the account type is not `ASN` (Sahulat) or `NOR` (Normal) |
 | `PYPSX-2423` | CDC's questions changed; read them again before answering |
 | `PYPSX-2424` | this call is not for your KYC key: the user does it on the onboarding page |
-| `PYPSX-2425` | the step cannot run now; `state` says why: `busy`, `password_needed`, `contact_needed`, `registration_pending`, `no_pending_registration`, `already_registered`, `account_type_locked`, `corrections_protected` (sending CDC's corrections from your app or the onboarding page is not open yet) |
+| `PYPSX-2425` | the step cannot run now; `state` says why: `busy`, `password_needed`, `contact_needed`, `registration_pending`, `no_pending_registration`, `already_registered`, `account_type_locked`, `no_corrections_requested` (CDC is not asking for corrections, so there are none to send) |
 | `PYPSX-2426` | an agreement or declaration must be accepted (`state` `declaration_needed`), or its text changed |
 | `PYPSX-2427` | on the onboarding page: the link was used or expired, or the CNIC was wrong three times; make a new link |
 | `PYPSX-2428` | pyPSX holds this CNIC with another email or mobile; the answer shows the right ones, mostly hidden |
@@ -558,7 +560,7 @@ gives one application's errors (`?since=` an RFC 3339 time, `?limit=` up to 5000
 | `cdc_unavailable` | CDC did not answer; tried again by itself (with `outcome: failed`, the last try: the user submits again) |
 | `iban_not_verified` | CDC did not take the application because it has not verified the bank account; the user checks the IBAN, or submits again later |
 | `cdc_held` | CDC did not take the application yet, for a reason it does not show; nothing was sent, the user submits again later |
-| `cdc_correction` | CDC asked for corrections; the user sees CDC's notes on the onboarding page and, for now, makes them on CDC's portal |
+| `cdc_correction` | CDC asked for corrections; the user sees CDC's notes on the onboarding page, corrects them there and sends them |
 | `cdc_rejected` | CDC rejected the application |
 | `pypsx_fault` | the step could not finish; safe to try again. Also when CDC refuses a question the user never answers (one filled for them, such as the province); `field` names it |
 

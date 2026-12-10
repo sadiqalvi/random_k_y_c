@@ -348,10 +348,11 @@ func journey11Hosted(t *testing.T, s *stack, b *browser11) {
 	e := s.call(t, "GET", "/v1/kyc/applications/"+app+"/errors", nil)
 	// White-label since Step 1b (issue #8, owner 2026-12-04): the hosted sentence names the
 	// hosted verification page, never pyPSX's.
-	if !strings.Contains(string(e.Body), "on the hosted verification page") || strings.Contains(string(e.Body), "pyPSX's page") || !strings.Contains(string(e.Body), "not open yet") || strings.Contains(string(e.Body), "makes them") {
+	// Since 2026-12-09 (owner, known-issues #531) corrections are sent from the hosted page.
+	if !strings.Contains(string(e.Body), "on the hosted verification page") || strings.Contains(string(e.Body), "pyPSX's page") || strings.Contains(string(e.Body), "not open yet") || !strings.Contains(string(e.Body), "sends them to CDC") {
 		t.Fatalf("#10 hosted /errors: %d %.500s", e.Code, e.Body)
 	}
-	t.Log("#9 hosted answers plain; #10 hosted: the corrections point at the hosted verification page, not sendable yet")
+	t.Log("#9 hosted answers plain; #10 hosted: the corrections point at the hosted verification page, where they are sent")
 }
 
 // gateOf is a gate's status in a journey ("" when the gate is not known yet).

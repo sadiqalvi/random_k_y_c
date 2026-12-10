@@ -1681,7 +1681,7 @@ async function renderForms() {
     (!corrections.length &&
       !String(a.cdc_status || '')
         .toLowerCase()
-        .includes('tbr')); // D11: drawn from Evaluate's action; while it is protected (corrections_protected) there is no button
+        .includes('tbr')); // D11: drawn from Evaluate's action, enabled while CDC asks for corrections (#531)
   statusPanel($('cdcStatus'));
   statusPanel($('reviewStatus'));
   if ((a.remarks || []).length) $('correctionNotes').textContent = ''; // the panel lists them

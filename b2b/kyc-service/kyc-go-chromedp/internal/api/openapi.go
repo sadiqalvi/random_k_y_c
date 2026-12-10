@@ -211,7 +211,7 @@ func kycApplicationSchema() map[string]any {
 		"resolved_application_id": "Present when the id asked for was made before the CNIC and stands for an earlier application of the same user: keep this id.",
 	})
 	s["properties"].(map[string]any)["remarks"] = map[string]any{"type": "array", "items": map[string]string{"$ref": "#/components/schemas/KYCRemark"},
-		"description": "CDC's corrections and the broker request's remarks. Sending corrections from pyPSX is not open yet (submit_corrections is not enabled): the user makes them on CDC's portal."}
+		"description": "CDC's corrections and the broker request's remarks. While CDC asks for corrections the journey's submit_corrections is enabled: the user corrects them on the onboarding page (a new handoff link) and pyPSX sends them to CDC."}
 	return s
 }
 

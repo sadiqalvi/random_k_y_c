@@ -73,7 +73,7 @@ unlocked `CGP_BASE_URL` (run by hand on a laptop, not in the image).
 | E2 | Submit needs `P50_RAAST_CHECK` = `Y` | `10bcfca1` was submitted on 2026-11-23 with `N`; CDC answered "Approval Pending at Intermediary". Still `N` on 2026-11-24 |
 | E3 | Add "Account Opened", "Approved", "Active" to `HasSubmittedApplication` | `internal/steps/resume.go` marks applications submitted with it, and the submission and existing-broker paths use it. "Active" as a substring also matches "Inactive" |
 | E4 | A required new personal question: hold and escalate | The agent asks it through the API (owner, 2026-10-30 and 2026-11-08) |
-| E5 | The `TBR` resubmission presses `Submit_Update` | Protected, never pressed (#258). On opened accounts the hub draws "Submit Update" in place of "Submit Asset Class" (read 2026-11-24) |
+| E5 | The `TBR` resubmission presses `Submit_Update` | Protected, never pressed (#258). On opened accounts the hub draws "Submit Update" in place of "Submit Asset Class" (read 2026-11-24). **2026-12-10 (owner, #531):** corrections are sent another way, read live on 7009: the hub's "Submit Update" opens the declaration (86), whose Update sends them; page 62's `Submit_Update` stays protected |
 | E6 | A fresh render before actions; `login_probe` after Register | Register on 66 must not render again (CDC_PROTECTED P6: it can strand the codes). CDC signs the person in after Register by itself |
 | E7 | Block the drafts on 2509 | They covered pages 76 and 81 (#315). Moot today: `KYC_CDC_TEST_PROFILES` is not set in production (§3), so no drafts run at all |
 

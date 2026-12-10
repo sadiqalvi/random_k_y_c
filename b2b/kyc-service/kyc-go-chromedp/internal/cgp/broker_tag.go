@@ -159,6 +159,25 @@ func (f BrokerTagFlow) Submit(ctx context.Context, cnic, instance string, a Brok
 // broker, the risk answers and the consents in one submit.
 const HubForwardLabel = "Submit Asset Class"
 
+// HubUpdateLabel is the hub's button on a submitted profile CDC asks to correct
+// ("Discrepant"), in place of "Submit Asset Class". Read live 2026-12-10 on test account
+// request-sent-needs-fix (CNIC ...7009), read only: pressing it sends nothing and opens
+// CDC's "CGP Profile Submission" dialog, the declaration page (86, "info"), whose own
+// Submit (request Update) sends the corrected profile (known-issues #531). It is not page
+// 62's "Submit Update Request" (request Submit_Update, still protected, E5).
+const HubUpdateLabel = "Submit Update"
+
+// HubUpdateOpener presses the hub's "Submit Update" and returns the declaration dialog's
+// address it opens, "" when the hub has no such button. The press sends nothing to CDC.
+type HubUpdateOpener interface {
+	OpenHubUpdate(ctx context.Context, hubURL string) (string, error)
+}
+
+// IsDeclarationDialog: a dialog address of CDC's declaration page (86, slug "info").
+func IsDeclarationDialog(u string) bool {
+	return strings.Contains(strings.SplitN(u, "?", 2)[0], "centralized-gateway-portal/info")
+}
+
 // HubBrokerStep names page 62 as the hub's "Submit Asset Class" opens it for an
 // applicant not yet submitted. CDC's address names no sub-step there; the
 // daily walk records its reading under this one so the map's shape of that

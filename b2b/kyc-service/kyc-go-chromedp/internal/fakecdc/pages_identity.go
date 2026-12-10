@@ -62,11 +62,15 @@ func (s *Server) getHome(ss *session, a *Account, qv url.Values) (string, string
 		body.WriteString(`<table class="t-Report-report"><tr><th id="TRAN_ID">Tran ID</th><th id="STATUS">Status</th><th id="REMARKS">Remarks</th><th id="BUTTON"></th></tr>`)
 		fmt.Fprintf(&body, `<tr><td headers="TRAN_ID">%s-%s</td><td headers="ELEMENT_ID">SM</td><td headers="ELEMENT_ID_DISPLAY">%s</td><td headers="STATUS">%s</td><td headers="STATUS_DATE">%s</td><td headers="ACCNUMBER"></td><td headers="REMARKS">%s</td><td headers="BUTTON"><a href="%s">View</a></td></tr></table>`,
 			app.Year, app.TranID, esc(brokerName(app.Broker)), esc(app.Status), app.Submitted.Format("02-Jan-2006"), esc(app.Remarks), esc(pageURL("cgp-asset-class", v)))
-		if app.Status == "TBR" {
+		if app.Status == "TBR" || app.Discrepant {
 			p.Values["P1_DISCREPANCY_CHECK"] = "1"
+			note, field, section := app.Note, app.Field, app.Section
+			if !app.Discrepant {
+				note, field, section = app.Remarks, "CNIC Back", "Documents"
+			}
 			// CDC's discrepancy grid: field, section, the reviewer's note, a link.
-			fmt.Fprintf(&body, `<table class="a-GV-table"><tr class="a-GV-row"><td class="a-GV-cell">CNIC Back</td><td class="a-GV-cell">Documents</td><td class="a-GV-cell">%s</td><td class="a-GV-cell"><a href="%s">Resolve</a></td></tr></table>`,
-				esc(app.Remarks), esc(pageURL("investor-documents", q("session", ss.ID))))
+			fmt.Fprintf(&body, `<table class="a-GV-table"><tr class="a-GV-row"><td class="a-GV-cell">%s</td><td class="a-GV-cell">%s</td><td class="a-GV-cell">%s</td><td class="a-GV-cell"><a href="%s">Resolve</a></td></tr></table>`,
+				esc(field), esc(section), esc(note), esc(pageURL("investor-documents", q("session", ss.ID))))
 		}
 	}
 	p.Body = body.String()

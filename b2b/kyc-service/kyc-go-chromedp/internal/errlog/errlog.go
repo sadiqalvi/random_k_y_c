@@ -300,15 +300,15 @@ func RefusedField(err error) (r Refusal, ok bool) {
 // DescribeFor is Describe for an application's onboarding mode (plain, sealed,
 // hosted or ""): where the person reads CDC's corrections depends on it (partner
 // report #10, 2026-11-30: the sentence said "on pyPSX's page" to partners whose
-// people never see pyPSX's page, and that they make them there, which is not open:
-// Submit_Update is protected, kycstate.CorrectionsProtected).
+// people never see pyPSX's page. Since 2026-12-09 (owner, known-issues #531) the person
+// sends the corrections from the hosted verification page.
 func DescribeFor(kind, mode string) string {
 	if kind == CDCCorrection {
 		switch mode {
 		case "hosted":
-			return "CDC reviewed the application and asked for corrections. The person sees CDC's notes on the hosted verification page; sending corrections from pyPSX is not open yet."
+			return "CDC reviewed the application and asked for corrections. The person sees CDC's notes on the hosted verification page, makes the corrections there and sends them to CDC."
 		case "plain", "sealed":
-			return "CDC reviewed the application and asked for corrections. CDC's notes are in the application's remarks; sending corrections from pyPSX is not open yet."
+			return "CDC reviewed the application and asked for corrections. CDC's notes are in the application's remarks; the person makes and sends the corrections on the hosted verification page (open it with a new handoff link)."
 		}
 	}
 	return Describe(kind)
@@ -333,7 +333,7 @@ func Describe(kind string) string {
 		CDCWaiting:      "CDC needs the person to finish a check before it continues.",
 		CDCChanged:      "CDC changed this part of its form. The step continues once pyPSX has updated it; nothing to do.",
 		CDCDown:         "CDC's portal did not answer. pyPSX tries again by itself.",
-		CDCCorrection:   "CDC reviewed the application and asked for corrections. CDC's notes are on the application; sending corrections from pyPSX is not open yet.",
+		CDCCorrection:   "CDC reviewed the application and asked for corrections. CDC's notes are on the application; the person makes and sends the corrections on the hosted verification page.",
 		CDCRejected:     "CDC rejected the application.",
 		PyPSXFault:      "pyPSX could not finish this step. It is safe to try again.",
 		IBANNotVerified: "CDC has not verified the bank account yet, so it did not take the application. Check the IBAN, or submit again later.",

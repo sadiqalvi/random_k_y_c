@@ -140,6 +140,19 @@ type Application struct {
 	Broker       string
 	Submitted    time.Time
 	Resubmits    int
+	// Discrepant: CDC asks to correct the submitted profile, as read live (7009 since
+	// 15-SEP, b4931fa1 on 2026-12-09): the row keeps "Approval Pending at Intermediary",
+	// the profile reads "Discrepant", home lists Note in its grid, the form pages and
+	// the document hub take changes, and the hub's "Submit Update" opens the declaration.
+	Discrepant bool
+	Note       string // the grid's note on Field in Section
+	Field      string
+	Section    string
+}
+
+// correctable: CDC takes changes to a submitted profile (asked to correct it).
+func (a *Account) correctable() bool {
+	return a.App != nil && (a.App.Status == "TBR" || a.App.Discrepant)
 }
 
 func (a *Account) itemOr(id, def string) string {
@@ -150,6 +163,9 @@ func (a *Account) itemOr(id, def string) string {
 }
 
 func (a *Account) profileStatus() string {
+	if a.App != nil && a.App.Discrepant {
+		return "Discrepant"
+	}
 	if a.App != nil {
 		return a.App.Status
 	}

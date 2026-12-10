@@ -57,6 +57,10 @@ func walkSummary(status string, started time.Time, reports []WalkReport, out wal
 	for _, r := range reports {
 		row++
 		fwd := r.Forward
+		if fwd == "" && r.Correction != "" {
+			// A Discrepant profile's hub: the correction path (walk_correction.go).
+			fwd = "submit_update:" + r.Correction
+		}
 		if fwd == "" {
 			fwd = "-"
 		}

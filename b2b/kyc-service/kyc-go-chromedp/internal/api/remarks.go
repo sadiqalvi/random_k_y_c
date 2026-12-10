@@ -83,5 +83,5 @@ func (s *Server) correctionsOpenNow(ctx context.Context, a store.Application) bo
 }
 
 func refuseCorrections(w http.ResponseWriter) {
-	refuse(w, 409, "PYPSX-2425", kycstate.CorrectionsProtected, "Sending CDC's corrections from here is not open yet. Your application and CDC's remarks are kept.")
+	refuse(w, 409, "PYPSX-2425", kycstate.NoCorrectionsAsked, "CDC is not asking for corrections on this application now.")
 }

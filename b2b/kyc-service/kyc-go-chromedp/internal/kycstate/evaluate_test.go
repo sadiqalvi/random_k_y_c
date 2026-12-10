@@ -146,10 +146,16 @@ func TestEvaluateEdgeCases(t *testing.T) {
 				if len(j.Remarks) != 2 || j.Remarks[0].Step != "documents" || j.Remarks[1].Step != "personal" {
 					t.Fatalf("remarks %+v", j.Remarks)
 				}
+				// Corrections are sent from pyPSX since 2026-12-09 (owner, #531): the hub's
+				// "Submit Update" and the declaration, not page 62's Submit_Update (E5).
+				open := false
 				for _, a := range j.Actions {
-					if a.Key == "submit_corrections" && a.Enabled {
-						t.Fatal("Submit_Update offered (E5)")
+					if a.Key == "submit_corrections" {
+						open = a.Enabled && a.Reason == "" && a.Contract == "56/Submit Update+86/Update"
 					}
+				}
+				if !open {
+					t.Fatalf("submit_corrections not offered while CDC asks for corrections: %+v", j.Actions)
 				}
 			}}},
 		{"expired bytes, CDC holds the file", Input{Truth: func() CDCTruth {

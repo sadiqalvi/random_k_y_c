@@ -1058,11 +1058,12 @@ func actions(j Journey, normal, beforeCDC, afterCDC bool) []Action {
 		// during registration and identity while form_open said the form was open.
 		Action{Key: "upload_documents", Enabled: j.FormOpen, Contract: "56/upload_commit"},
 		Action{Key: "submit", Enabled: j.CanSubmit, Contract: "86/Submit", Reason: strings.Join(j.SubmitBlockers, ",")},
-		// Corrections are sent with Submit_Update, which is protected and never pressed
-		// until a real TBR has been read (E5, A6).
-		// Reason is the refusal's state word (owner, 2026-11-29), so a page draws no live
-		// button and words the reason itself: kyc.correct() answers 409 with the same.
-		Action{Key: "submit_corrections", Enabled: false, Contract: "62/Submit_Update", Reason: CorrectionsProtected},
+		// Corrections (owner, 2026-12-09, #531): open while CDC asks for them. The
+		// submission sends the corrected pages and documents, then the hub's "Submit
+		// Update" opens the declaration (read live on 7009, 2026-12-10) and its Update
+		// sends them. Page 62's Submit_Update stays protected (E5). Reason is the
+		// refusal's state word (owner, 2026-11-29): kyc.correct() answers 409 with it.
+		correctionsAction(j.Stage),
 		// #510: an approved CDC account connects to this broker by page 62's broker
 		// request (the existing broker job), never by the whole form.
 		Action{Key: "connect_broker", Enabled: j.Stage == StageBrokerConnect, Contract: "62/broker_request"},
@@ -1115,7 +1116,15 @@ func postCDCSwitch(in Input, j Journey) bool {
 	return false
 }
 
-// CorrectionsProtected is submit_corrections' reason and kyc.correct()'s refusal
-// state while CDC's Submit_Update is protected (ERRATA E5, A6: never pressed until a
-// real TBR has been read).
-const CorrectionsProtected = "corrections_protected"
+// NoCorrectionsAsked is submit_corrections' reason and kyc.correct()'s refusal state
+// when CDC asks for no corrections. Until 2026-12-09 the action was always off with
+// reason corrections_protected (ERRATA E5, A6); the owner opened it (known-issues #531).
+const NoCorrectionsAsked = "no_corrections_requested"
+
+// correctionsAction is submit_corrections: enabled while CDC asks for corrections.
+func correctionsAction(stage string) Action {
+	if stage == StageNeedsCorrection {
+		return Action{Key: "submit_corrections", Enabled: true, Contract: "56/Submit Update+86/Update"}
+	}
+	return Action{Key: "submit_corrections", Enabled: false, Contract: "56/Submit Update+86/Update", Reason: NoCorrectionsAsked}
+}

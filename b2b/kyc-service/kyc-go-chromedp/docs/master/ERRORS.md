@@ -69,7 +69,7 @@ What a partner's error log says (`docs/ERROR_LOG.md`). Never change a kind's mea
 | `waiting_on_person` | CDC needs the person to finish a check before it continues. |
 | `cdc_changed` | CDC changed this part of its form. The step continues once pyPSX has updated it; nothing to do. |
 | `cdc_unavailable` | CDC's portal did not answer. pyPSX tries again by itself. |
-| `cdc_correction` | CDC reviewed the application and asked for corrections. CDC's notes are on the application; sending corrections from pyPSX is not open yet. |
+| `cdc_correction` | CDC reviewed the application and asked for corrections. CDC's notes are on the application; the person makes and sends the corrections on the hosted verification page. |
 | `cdc_rejected` | CDC rejected the application. |
 | `pypsx_fault` | pyPSX could not finish this step. It is safe to try again. |
 | `iban_not_verified` | CDC has not verified the bank account yet, so it did not take the application. Check the IBAN, or submit again later. |

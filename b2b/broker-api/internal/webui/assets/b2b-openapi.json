@@ -13423,7 +13423,7 @@
             "type": "string"
           },
           "remarks": {
-            "description": "CDC's corrections and the broker request's remarks. Sending corrections from pyPSX is not open yet (submit_corrections is not enabled): the user makes them on CDC's portal.",
+            "description": "CDC's corrections and the broker request's remarks. While CDC asks for corrections the journey's submit_corrections is enabled: the user corrects them on the onboarding page (a new handoff link) and pyPSX sends them to CDC.",
             "items": {
               "$ref": "#/components/schemas/KYCRemark"
             },
