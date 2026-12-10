@@ -300,9 +300,50 @@ func (s ResumeState) FurthestOpenPage() string {
 	return last
 }
 
-// HasDiscrepancy mirrors HomeStatus.HasDiscrepancy.
+// HasDiscrepancy mirrors HomeStatus.HasDiscrepancy: home lists correction notes (or
+// raises its flag). After a correction is sent CDC keeps listing them: NotesOpen says
+// whether they are still asked for.
 func (s ResumeState) HasDiscrepancy() bool {
 	return s.DiscrepancyCheck || len(s.Discrepancies) > 0
+}
+
+// ProfileDiscrepant: CDC's profile card reads "Discrepant" (it asks to correct the
+// submitted profile; 7009 since 15-SEP, b4931fa1 on 2026-12-09).
+func (s ResumeState) ProfileDiscrepant() bool {
+	for _, p := range s.ProfileDrafts {
+		if strings.Contains(strings.ToLower(p.Status), "discrepan") {
+			return true
+		}
+	}
+	return false
+}
+
+// NotesOpen reports whether the correction notes home lists are still asked for. CDC
+// keeps listing a note after the corrected profile is sent: read live on b4931fa1 on
+// 2026-12-10 (11:48 PKT profile "Discrepant", one note; 11:50, after pyPSX sent the
+// corrected pages and the declaration, profile "Approval Pending", the same note and the
+// discrepancy flag still on home; then CDC emailed the person that the profile was
+// reviewed and approved). So the profile card decides: listed notes are open while it
+// reads "Discrepant", and history once it reads anything else. With no profile card
+// read, a listed note counts (owner, 2026-12-09: "a note CDC lists now is open").
+func (s ResumeState) NotesOpen() bool {
+	if !s.HasDiscrepancy() {
+		return false
+	}
+	if len(s.ProfileDrafts) == 0 {
+		return true
+	}
+	return s.ProfileDiscrepant()
+}
+
+// OpenNotesOnly is s without notes CDC keeps listing after their correction was sent
+// (NotesOpen false): what every reading that asks "does CDC ask for corrections now"
+// should see.
+func (s ResumeState) OpenNotesOnly() ResumeState {
+	if s.HasDiscrepancy() && !s.NotesOpen() {
+		s.Discrepancies, s.DiscrepancyCheck = nil, false
+	}
+	return s
 }
 
 // HasSubmittedApplication is true when any application or profile draft is submitted.

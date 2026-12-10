@@ -114,7 +114,7 @@ func (s *Server) admin(w http.ResponseWriter, r *http.Request) {
 				http.Error(w, "nothing submitted", http.StatusConflict)
 				return
 			}
-			a.App.Discrepant, a.App.Note, a.App.Field, a.App.Section = true, t.Return, "CNIC Back", "Documents"
+			a.App.Discrepant, a.App.Note, a.App.Field, a.App.Section, a.App.NoteKept = true, t.Return, "CNIC Back", "Documents", false
 		}
 		if t.ExpireCodes {
 			old := s.now().Add(-a.Scenario.codeTTL() - 1)
