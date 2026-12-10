@@ -531,6 +531,11 @@ func TestJourney7TBR(t *testing.T) {
 	if st.Account.App.Discrepant || st.Account.App.Resubmits != 1 {
 		t.Fatalf("CDC holds no corrected profile: %+v (result %v)", st.Account.App, res["detail"])
 	}
+	// As read live on b4931fa1 (2026-12-10, #533): CDC still lists the note after the Update.
+	// pyPSX must read it as history, not as a correction asked again.
+	if !st.Account.App.NoteKept {
+		t.Fatalf("fake-cdc no longer keeps the note after the Update (M6): %+v", st.Account.App)
+	}
 	if n := st.pressed("86", "Update"); n != 2 {
 		t.Fatalf("86 Update pressed %d times, want twice (the submission and the corrections)", n)
 	}
