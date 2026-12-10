@@ -19,7 +19,10 @@ Opens CDC accounts as an API by driving CDC's portal (CGP) with chromedp. The co
   broker email goes to them (`custody.Contact`).
 - The hosted onboarding page is on kyc.pypsx.com (partner link only; the CNIC is asked again when
   the partner sent one, and asked once when it did not (option (a), deployed 2026-12-08); a
-  remembered browser skips both for 30 days).
+  remembered browser skips both for 30 days, and since 2026-12-10 (owner, #532) a partner link
+  for an application whose person passed the email code for it skips them on any device until
+  their details change; same partner, same application only,
+  `custody/partner_trust.go`).
 - Sealed partner UI ("Your own app" KYC keys, Elements): removed in code by HOSTED_ROADMAP Step 2b
   (2026-12-08; the live build still has it until a deploy, `docs/STATUS.md`). Old keys and their
   applications: masked reads and the hosted handoff only (`internal/api/own_app_retired.go`).

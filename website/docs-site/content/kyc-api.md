@@ -160,9 +160,14 @@ curl -s -X POST https://brokerapi.pypsx.com/v1/kyc/applications \
    Coming back: after the email code, the browser is remembered for this application for 30
    days from its last visit. Opening a new link (or the page itself) in that browser goes straight
    to the user's page with no CNIC and no code, for example to see the status after submitting.
-   Another device asks for both again, and the email and mobile number must be the ones from the
-   user's KYC application: any other contact is refused, and the page shows the right one partly
-   hidden (for example s•••@gmail.com). The page has a "Sign out on this device" link.
+   Once the user has passed the email code for an application, a new link from your app for that
+   application also opens their page on any other device or browser, with no CNIC and no code: your
+   app's own sign-in vouches for them, and that device is remembered too. This lasts until their
+   details change. A new application, or another partner's application for the same CNIC, still
+   asks for the code. Otherwise a new device asks for both again, and the email and mobile number must be the ones from the user's KYC application:
+   any other contact is refused, and the page shows the right one partly hidden (for example
+   s•••@gmail.com). Make handoff links only for the signed-in user they belong to. The page has a
+   "Sign out on this device" link.
 
    On that page the user confirms their email with a code, signs up with CDC (or signs in if
    they already have a CDC account), answers the form, uploads their documents and submits. Your
@@ -231,8 +236,8 @@ user types the CNIC once, on pyPSX's page.
 
 The CNIC is then typed once, on pyPSX's page, and never passes through your app. A link opened by
 someone else can be used with their own CNIC; the link is still made only by your server, works
-once and lasts 10 minutes, and a user pyPSX already knows still needs the code sent to their email
-of record.
+once and lasts 10 minutes. A user who has not passed the code for this application yet still needs
+the one sent to their email of record; one who has is let in by the link alone.
 
 ## The onboarding page inside your web page
 

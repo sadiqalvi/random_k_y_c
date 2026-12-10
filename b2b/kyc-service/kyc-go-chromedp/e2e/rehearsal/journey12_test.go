@@ -36,9 +36,9 @@ import (
 //   - Case B (owner, 2026-12-01): "I already have a CDC account" asks no date of issue
 //     or IBAN; after pyPSX's code the CDC sign-in comes first, with the form closed;
 //     CDC's home then routes (#510 above) or opens the account's draft.
-//   - Case A (owner, 2026-12-01): a new browser on a fresh link, for an application
-//     whose intake is saved, is not asked the date of issue or IBAN again and lands
-//     on the form.
+//   - Case A (owner, 2026-12-01; since 2026-12-10, #532): a new browser on a fresh link,
+//     for a person who passed the code and saved the intake, opens their form at once:
+//     no sign-in, and no date of issue or IBAN asked or sent again.
 
 func TestJourney12FormFirstAndPriorAccount(t *testing.T) {
 	if os.Getenv("REHEARSAL_BROWSER") != "1" {
@@ -400,8 +400,9 @@ func (s *stack) jobSteps(t *testing.T, app string) string {
 
 // Case A (owner, 2026-12-01): a person who gave the intake opens a fresh link in a new
 // browser (here: the same one signed out with "Not you?", which forgets the device and
-// the session). The first card asks the CNIC, email and mobile (the email code proves
-// who it is, Q3), never the saved date of issue or IBAN, and the form opens at once.
+// the session). Until 2026-12-10 the first card asked the CNIC, email and mobile again;
+// since #532 (owner) the partner's link vouches for a person who passed the email code,
+// so the form opens at once and the saved date of issue and IBAN are never asked or sent.
 func journey12NewBrowser(t *testing.T, s *stack, b *browser11) {
 	a := newApplicant(155, "ASN")
 	s.fakePost(t, "/_admin/scenario", map[string]any{"cnic": a.CNIC, "issue_date": a.IssueDate})
@@ -424,24 +425,24 @@ func journey12NewBrowser(t *testing.T, s *stack, b *browser11) {
 		a.CNIC, a.Email, a.Mobile, a.IssueDate, a.IBAN), nil)
 	code()
 	b.poll("the intake kept", `appState.canonical?.intake_saved===true`, 30*time.Second)
-	// A new browser: no session, no remembered device.
+	// A new browser: no session, no remembered device. Since 2026-12-10 (owner, #532) the
+	// partner's fresh link vouches for a person who passed the code: the page opens at once,
+	// with no CNIC, no code and no saved intake asked or sent again.
 	b.eval(`call('forget_device').then(()=>1)`, nil)
-	time.Sleep(61 * time.Second) // pyPSX's email code: one a minute per CNIC (custody.Begin)
-	open()
-	var boxes string
-	b.eval(`JSON.stringify({path:$('path').value,date:$('intakeIssueDate').hidden,iban:$('intakeIBAN').hidden,dateRequired:$('intakeIssueDate').required})`, &boxes)
-	if boxes != `{"path":"new","date":true,"iban":true,"dateRequired":false}` {
-		t.Fatalf("a new browser is asked the saved intake again: %s", boxes)
+	r := s.call(t, "POST", "/v1/kyc/applications/"+app+"/handoff", map[string]any{})
+	if r.Code != 201 {
+		t.Fatalf("handoff: %d %s", r.Code, r.Body)
 	}
-	b.eval(fmt.Sprintf(`(()=>{intakeSent=0;const c=call;call=(a,x)=>{if(a==='intake')intakeSent++;return c(a,x)};$('cnic').value=%q;$('email').value=%q;$('mobile').value=%q;$('consent').checked=true;$('entry').requestSubmit();return 1})()`,
-		a.CNIC, a.Email, a.Mobile), nil)
-	code()
+	b.navigate("about:blank", `true`)
+	b.navigate(str(r.json(t), "url"), `typeof call==='function'`)
+	b.eval(`(()=>{window.intakeSent=0;const c=call;call=(a,x)=>{if(a==='intake')window.intakeSent++;return c(a,x)};return 1})()`, nil)
+	b.poll("the form at once, no sign-in", `!busy&&$('entry').hidden&&$('verification').hidden&&!$('work').hidden&&current==='profile'`, 90*time.Second)
 	var sent int
-	b.eval(`intakeSent`, &sent)
+	b.eval(`window.intakeSent`, &sent)
 	if sent != 0 {
 		t.Fatalf("the intake was sent again from the new browser: %d", sent)
 	}
-	t.Log("Case A: a new browser on a fresh link asked no saved intake and opened the form")
+	t.Log("Case A: a new browser on a fresh partner link opened the person's form at once (#532)")
 }
 
 func mustJSONAny(v any) string { b, _ := json.Marshal(v); return string(b) }

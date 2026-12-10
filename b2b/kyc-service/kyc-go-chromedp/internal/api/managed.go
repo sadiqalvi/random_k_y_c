@@ -192,7 +192,14 @@ func (s *Server) hosted(w http.ResponseWriter, r *http.Request) {
 		http.SetCookie(w, &http.Cookie{Name: "kyc_user", Value: t, Path: "/kyc/hosted/", HttpOnly: true, Secure: strings.HasPrefix(s.hostedOrigin, "https:"), SameSite: http.SameSiteStrictMode, MaxAge: 1800})
 		// The same browser verified this application before: straight to its page,
 		// no CNIC and no code again (owner, 2026-11-12).
-		s.managed.VerifyOnDevice(r.Context(), t, s.deviceToken(r))
+		if !s.managed.VerifyOnDevice(r.Context(), t, s.deviceToken(r)) && s.managed.VerifyByPartner(r.Context(), t) {
+			// Any other device: the partner's link vouches for a person pyPSX proved
+			// before (owner, 2026-12-10, custody/partner_trust.go). This browser is
+			// remembered too, so its idle limit resumes without a new link.
+			if d, err := s.managed.RememberDevice(r.Context(), t, s.deviceToken(r)); err == nil {
+				s.setDeviceCookie(w, r, d, 30*24*3600)
+			}
+		}
 		// Review handoffs retain a still-valid proof; ordinary entry transfers do not.
 		_, proofErr := s.managed.Authorize(r.Context(), t)
 		out := map[string]any{"ready": true, "verified": proofErr == nil}
