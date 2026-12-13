@@ -297,6 +297,8 @@ func walkAccounts(ctx context.Context, rc RuntimeConfig, path string, only map[s
 			Stage: id.Stage, Pages: pages, Changes: changes, ProofMissing: missing, HubMissing: len(res.HubMissing)})
 		// The hub's button on a form-saved account (hub_forward_alert.go).
 		alertHubForward(ctx, rc.Store, id, walkLabel(id, i), res, time.Now())
+		// The correction path on an account CDC asks to correct (walk_correction.go).
+		alertCorrectionPath(ctx, rc.Store, id, walkLabel(id, i), res, time.Now())
 		// After the read-only walk, the response checks (cdc_response_checks.go),
 		// nightly only.
 		if responseChecksWanted(ctx) {
@@ -421,7 +423,9 @@ type walkResult struct {
 	Forward         forwardResult // the hub's "Submit Asset Class" (Kind "" when not pressed)
 	Discrepant      bool          // CDC's home lists corrections for the profile
 	Correction      string        // the correction path's outcome (walk_correction.go), "" when not run
-	SubmittedAfter  bool          // CDC's home shows a submitted application after the press
+	// CorrectionDetail: what the correction press opened and tried to send (owner's email).
+	CorrectionDetail string
+	SubmittedAfter   bool // CDC's home shows a submitted application after the press
 }
 
 // ledgerEntries names fixture identities for the repair ledger, never with a
@@ -674,7 +678,7 @@ func walkRegisteredIdentity(ctx context.Context, rc RuntimeConfig, id walkIdenti
 	// A profile CDC asks to correct: the correction path, read only (walk_correction.go;
 	// owner, 2026-12-10: 7009 runs it every night).
 	if hubURL != "" && res.SubmittedBefore && res.Discrepant && walkForwardEnabled() {
-		res.Correction = s.walkCorrectionPath(ctx, browser, walkLabel(id, index), hubURL)
+		res.Correction, res.CorrectionDetail = s.walkCorrectionPath(ctx, browser, walkLabel(id, index), hubURL)
 	}
 	if hubURL == "" || res.SubmittedBefore || !walkForwardEnabled() {
 		return res, nil

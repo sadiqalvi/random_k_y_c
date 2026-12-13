@@ -59,7 +59,7 @@ One lane per CDC page. A job's `step` picks its lane; each lane has its own work
 | `page-86-declaration` | page 86 (declaration / final submit) | `declaration` | 1 | 5m0s |
 | `page-62-broker-tag` | page 62 (broker tag) | `broker_tag` | 1 | 4m0s |
 | `submission-runner` | pages 52 → 54 → 55 → documents → 90 → 86 → 62 (whole application) | `submission` | 2 | 20m0s |
-| `post-submit-status` | home (application status after submit) | `refresh_hub`, `status_scan` | 1 | 4m0s |
+| `post-submit-status` | home (application status after submit) | `refresh_hub`, `status_scan` | 2 | 4m0s |
 
 ## Background loops
 

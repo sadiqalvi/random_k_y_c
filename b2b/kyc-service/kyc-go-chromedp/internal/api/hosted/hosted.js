@@ -649,6 +649,17 @@ async function refresh() {
   await renderForms();
   if (s.stage === 'review') renderSealedReview();
   showStep();
+  // CDC's status is being read because this page was opened (status_check.go): look again
+  // every 5 s until the read ends (about a minute; at most 40 looks), then show it.
+  if (s.status_check?.checking) {
+    if (!statusPoll && statusPolls < 40) {
+      statusPolls++;
+      statusPoll = setTimeout(() => {
+        statusPoll = 0;
+        whenFree(refresh);
+      }, 5000);
+    }
+  } else statusPolls = 0;
 }
 
 // Back to the details (another email, mobile or path).
@@ -2398,7 +2409,9 @@ function goTo(item) {
 }
 let checkingPoll = 0,
   sentPoll = 0,
-  formPoll = 0;
+  formPoll = 0,
+  statusPoll = 0,
+  statusPolls = 0;
 // The newest submission job, once Submit was pressed (not a prepare-only one).
 function sentJob() {
   const j = (appState.jobs || []).find((j) => j.step === 'submission');
@@ -2424,11 +2437,20 @@ function statusPanel(box) {
     rows.push(['Broker request reference', a.broker_request_reference]);
   const at = a.broker_request_checked_at || a.cdc_checked_at;
   if (at) rows.push(['Last checked with CDC', new Date(at).toLocaleString()]);
-  if (rows.length) {
+  // Opening this page asks CDC for the latest (status_check.go, owner 2026-12-13): while that
+  // read runs, say so; the rows above change when it ends.
+  const checking = !!appState.status_check?.checking;
+  if (rows.length || checking) {
     box.append(node('h3', 'Your application on CDC'));
     const dl = node('dl');
     for (const [k, v] of rows) dl.append(node('dt', k), node('dd', v));
     box.append(dl);
+    if (checking) {
+      const p = node('p', 'Checking with CDC for the latest status…');
+      p.className = 'muted';
+      p.setAttribute('role', 'status');
+      box.append(p);
+    }
   }
   const rem = (a.remarks || []).filter((r) => r && r.note);
   if (rem.length) {
@@ -2442,7 +2464,7 @@ function statusPanel(box) {
     }
     box.append(ul);
   }
-  box.hidden = !rows.length && !rem.length;
+  box.hidden = !rows.length && !rem.length && !checking;
 }
 // What the "Application sent" page says about the background job, in words.
 function sentText(j) {
@@ -2591,7 +2613,7 @@ function showStatusPage(prof, notice) {
   $('route').textContent = '';
   $('statusLead').textContent = notice
     ? notice.message
-    : 'Nothing more is needed from you right now. pyPSX checks with CDC every 30 minutes on weekdays, and CDC or ' +
+    : 'Nothing more is needed from you right now. pyPSX asks CDC for the latest each time you open this page, and every 30 minutes on weekdays. CDC or ' +
       broker +
       ' will contact you by email or SMS. You can close this page.';
   statusPanel($('waitingStatus'));

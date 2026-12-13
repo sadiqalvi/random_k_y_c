@@ -175,7 +175,8 @@ func OpenAPI() map[string]any {
 				"KYCApplication":     kycApplicationSchema(),
 				"KYCRemark":          kycRemarkSchema(),
 				"KYCWebhookEvent":    kycWebhookEventSchema(),
-				"KYCJourney":         obj(nil, map[string]string{"next": "string", "canonical": "object"}),
+				"KYCJourney":         kycJourneySchema(),
+				"KYCStatusCheck":     kycStatusCheckSchema(),
 				"KYCElementsSession": obj([]string{"session", "expires_at", "script", "integrity"}, map[string]string{"session": "string", "expires_at": "string", "script": "string", "integrity": "string"}),
 				"KYCHandoff":         obj([]string{"url", "expires_in"}, map[string]string{"url": "string", "expires_in": "integer", "stage": "string"}),
 				"KYCLegalDocuments":  obj([]string{"documents", "forms"}, map[string]string{"documents": "array", "forms": "array"}),
@@ -212,6 +213,7 @@ func kycApplicationSchema() map[string]any {
 	})
 	s["properties"].(map[string]any)["remarks"] = map[string]any{"type": "array", "items": map[string]string{"$ref": "#/components/schemas/KYCRemark"},
 		"description": "CDC's corrections and the broker request's remarks. While CDC asks for corrections the journey's submit_corrections is enabled: the user corrects them on the onboarding page (a new handoff link) and pyPSX sends them to CDC."}
+	s["properties"].(map[string]any)["status_check"] = statusCheckRef()
 	return s
 }
 
@@ -233,6 +235,28 @@ func kycWebhookEventSchema() map[string]any {
 		"stage":     "The journey's stage.",
 		"timestamp": "RFC 3339, UTC. The body is signed: X-PyPSX-Signature t=<unix seconds>,v1=<HMAC-SHA256 of <t>.<raw body>>.",
 	})
+}
+
+// kycJourneySchema is GET /applications/{id}/journey's answer, as far as the description goes.
+func kycJourneySchema() map[string]any {
+	s := obj(nil, map[string]string{"next": "string", "canonical": "object"})
+	s["properties"].(map[string]any)["status_check"] = statusCheckRef()
+	return s
+}
+
+// statusCheckRef is status_check on a submitted application (status_check.go, owner 2026-12-13).
+func statusCheckRef() map[string]any {
+	return map[string]any{"$ref": "#/components/schemas/KYCStatusCheck"}
+}
+
+// kycStatusCheckSchema: reading a submitted application asks CDC for its status.
+func kycStatusCheckSchema() map[string]any {
+	s := described(obj([]string{"checking", "checked_at"}, map[string]string{"checking": "boolean", "checked_at": "string"}), map[string]string{
+		"checking":   "true while pyPSX reads the application's status on CDC. Reading a submitted application starts that read when the last one is older than 10 minutes; it takes about a minute. Read the application again afterwards, or wait for the webhook.",
+		"checked_at": "When pyPSX last read the application on CDC (RFC 3339), or null.",
+	})
+	s["description"] = "Present only on a submitted application (status SUBMITTED)."
+	return s
 }
 
 func obj(required []string, props map[string]string) map[string]any {

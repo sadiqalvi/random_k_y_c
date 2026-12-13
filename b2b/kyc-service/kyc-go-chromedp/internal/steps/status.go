@@ -36,7 +36,13 @@ func StatusLane(d Deps) worker.Lane {
 			StatusScanStep: StatusScan(d.Identity, d.Store),
 			"refresh_hub":  RefreshHub(&LeasedHubClient{Prov: d.Identity}, d.Store),
 		},
-		Workers:    1,
+		// Two since 2026-12-13 (owner): a read a person asks for by opening their status
+		// (api/status_check.go) shares this lane with the 30-minute scans, which queue every
+		// due application at once, oldest first. With one worker it waited for each of them
+		// (about a minute a read, up to 4 minutes when CDC is slow); with two, at most for
+		// one. Each holds one browser of KYC_MAX_BROWSERS for its read, and jobs of one
+		// person never run together (store.ClaimJobFor), so two scans are two people.
+		Workers:    2,
 		JobTimeout: 4 * time.Minute,
 	}
 }

@@ -203,6 +203,12 @@ type Store interface {
 	// MarkStatusScanned stamps last_status_scan_at (success or failure — the cadence
 	// applies to failures too, so a broken row is not retried every tick).
 	MarkStatusScanned(ctx context.Context, id string, at time.Time) error
+	// ClaimStatusCheck stamps last_status_scan_at with now for a SUBMITTED
+	// application whose last status scan and last stored CDC read are both older
+	// than every (or never happened), and reports whether it did. Only the caller
+	// that gets true queues the read, so two reads of the application at once
+	// queue one (the status check on view, api/status_check.go, owner 2026-12-13).
+	ClaimStatusCheck(ctx context.Context, id string, now time.Time, every time.Duration) (bool, error)
 	// SetCredentialLinked sets (linked=true; keeps the first timestamp) or clears
 	// credential_linked_at. ErrNotFound for a missing or other-tenant application.
 	SetCredentialLinked(ctx context.Context, tenant, id string, linked bool) error

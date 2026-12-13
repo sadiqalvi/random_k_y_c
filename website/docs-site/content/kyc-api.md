@@ -190,6 +190,14 @@ curl -s -X POST https://brokerapi.pypsx.com/v1/kyc/applications \
 | `REJECTED` | CDC refused it |
 | `FAILED` | something went wrong on our side; pyPSX support follows it up |
 
+   A `SUBMITTED` application also has `status_check`. Reading the application or its journey asks
+   CDC for its latest status when pyPSX last read it more than 10 minutes ago, on any day:
+   `status_check.checking` is `true` while that read runs (about a minute), and
+   `status_check.checked_at` is when CDC was last read. Read the application again once `checking`
+   is `false`, or wait for the webhook, which comes when the status changes. A Refresh button in
+   your app only needs to read the application again. The user's status page on pyPSX does the
+   same each time it is opened.
+
    When CDC asks for corrections, `remarks` lists them, one object each: `source` (`cdc`, or
    `broker_request` for the broker's remarks), `section`, `field`, and CDC's `note`, for example
    `{"source":"cdc","section":"Personal Information","field":"Father's/Husband's Name","note":"Pls
