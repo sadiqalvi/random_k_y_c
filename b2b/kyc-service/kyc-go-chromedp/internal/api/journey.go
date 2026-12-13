@@ -40,6 +40,7 @@ func (s *Server) getJourney(w http.ResponseWriter, r *http.Request) {
 	s.withCanonical(r.Context(), app, out, false) // additive (canonical.go)
 	s.journeyParity(r.Context(), app, out)        // read only (journey_parity.go)
 	partnerView(out)                              // no CDC item ids or contract names (PR 2)
+	s.withStatusCheck(r.Context(), app, out)      // a submitted application's CDC status, read on view
 	if asked := aliasFrom(r.Context()); asked != "" {
 		out["resolved_application_id"] = app.ID
 	}

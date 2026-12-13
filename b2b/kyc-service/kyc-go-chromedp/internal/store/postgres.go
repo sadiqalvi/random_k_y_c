@@ -249,6 +249,19 @@ func (p *Postgres) MarkStatusScanned(ctx context.Context, id string, at time.Tim
 	return err
 }
 
+func (p *Postgres) ClaimStatusCheck(ctx context.Context, id string, now time.Time, every time.Duration) (bool, error) {
+	tag, err := p.pool.Exec(ctx, `
+		UPDATE kyc_applications SET last_status_scan_at=$2
+		WHERE id=$1 AND status='SUBMITTED'
+		  AND (last_status_scan_at IS NULL OR last_status_scan_at < $2::timestamptz - $3 * interval '1 second')
+		  AND (cdc_checked_at IS NULL OR cdc_checked_at < $2::timestamptz - $3 * interval '1 second')`,
+		id, now.UTC(), every.Seconds())
+	if err != nil {
+		return false, err
+	}
+	return tag.RowsAffected() == 1, nil
+}
+
 func (p *Postgres) SetCredentialLinked(ctx context.Context, tenant, id string, linked bool) error {
 	var tag pgconn.CommandTag
 	var err error

@@ -590,6 +590,8 @@ type applicationResp struct {
 	CDCAccountExists bool `json:"cdc_account_exists"`
 	// Remarks: every remark on the submission in one list (remarksOf).
 	Remarks []Remark `json:"remarks,omitempty"`
+	// StatusCheck: a submitted application's CDC status read on view (status_check.go).
+	StatusCheck *StatusCheck `json:"status_check,omitempty"`
 }
 
 func publicApp(a store.Application) applicationResp {

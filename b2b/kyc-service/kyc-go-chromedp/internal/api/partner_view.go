@@ -132,9 +132,13 @@ func (s *Server) safeApp(ctx context.Context, a store.Application) map[string]an
 }
 func (s *Server) partnerApplication(r *http.Request, a store.Application) any {
 	if s.isSealed(r.Context(), a.Tenant, a.ID) {
-		return s.safeApp(r.Context(), a)
+		m := s.safeApp(r.Context(), a)
+		s.withStatusCheck(r.Context(), a, m) // a submitted application's CDC status, read on view
+		return m
 	}
-	return publicApp(a)
+	out := publicApp(a)
+	out.StatusCheck = s.statusCheck(r.Context(), a)
+	return out
 }
 
 // submissionState is the newest submission job's state: "running" while it is
