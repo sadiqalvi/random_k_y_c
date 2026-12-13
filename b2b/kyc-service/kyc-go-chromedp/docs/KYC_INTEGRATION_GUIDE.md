@@ -1132,7 +1132,8 @@ When CDC compliance flags an application:
 
 The backend automatically monitors submitted applications:
 - **Rescan Rule:** Enforces `ledger.DecideBackgroundRescan` (interval: 30 minutes / 1800s, configured via `KYC_BACKGROUND_RESCAN_INTERVAL`).
-- **Worker Execution:** Every 30 minutes, the background sweeper queries all applications in `SUBMITTED` or `BIOMETRIC_PENDING` status and executes `refresh_hub` / `biometric` to check for CDC approvals or discrepancy notices without requiring user presence.
+- **Worker Execution:** Every 30 minutes on weekdays (Asia/Karachi), kyc-worker queues a `status_scan` for each `SUBMITTED` application whose last scan is older than that (`steps.StatusScheduler`, tick `KYC_STATUS_SCAN_TICK`), to read CDC's approvals, rejections and correction notes without the user. (Corrected 2026-12-13: this line said `refresh_hub` / `biometric` and `BIOMETRIC_PENDING`, which the code never did.)
+- **On view (since 2026-12-13, owner):** reading a `SUBMITTED` application (the hosted page's state, `GET /v1/kyc/applications/{id}`, its journey) queues the same `status_scan` when the last read is older than 10 minutes (`KYC_STATUS_CHECK_EVERY`, `off` to stop) and no job of the application runs, on any day. The answer carries `status_check` (`checking`, `checked_at`); `api/status_check.go`, known-issues #534.
 
 ---
 

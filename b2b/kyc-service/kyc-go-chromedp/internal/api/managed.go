@@ -547,6 +547,7 @@ func (s *Server) verifiedCommand(w http.ResponseWriter, r *http.Request, action 
 		if codes != nil {
 			state["codes"] = codes // the code form's expiry and Resend (code_timing.go)
 		}
+		s.withStatusCheck(r.Context(), app, state) // a submitted application's CDC status, read on view (status_check.go)
 		if hosted, _ := r.Context().Value(hostedPageKey{}).(bool); hosted {
 			state["verify_inputs"] = s.verifyInputs(r.Context(), v)
 		}

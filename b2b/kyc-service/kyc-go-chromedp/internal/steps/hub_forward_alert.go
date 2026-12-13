@@ -74,11 +74,20 @@ func hubForwardFault(stage string, res walkResult) string {
 // hubAlertDue reports whether the owner is told tonight, and keeps what they were
 // told. A button that works again clears it, so the next fault is told at once.
 func hubAlertDue(ctx context.Context, repo store.ManagedRepository, fingerprint, fault string, now time.Time) (bool, error) {
+	return alertStateDue(ctx, repo, hubAlertsKey, fingerprint, fault, now)
+}
+
+// alertStateDue is hubAlertDue for any of the walk's lasting alerts, each kept under its
+// own key (hubAlertsKey, correctionAlertsKey): told when a fault starts or changes, and
+// once every hubAlertEvery while it lasts; a fault that ends is forgotten.
+func alertStateDue(ctx context.Context, repo store.ManagedRepository, key, fingerprint, fault string, now time.Time) (bool, error) {
 	due := false
-	err := repo.ManagedUpdate(ctx, hubAlertsKey, func(raw *json.RawMessage) error {
+	err := repo.ManagedUpdate(ctx, key, func(raw *json.RawMessage) error {
 		told := map[string]hubAlertState{}
-		if err := json.Unmarshal(*raw, &told); err != nil {
-			return errors.New("invalid hub alert state")
+		if len(*raw) > 0 && string(*raw) != "null" {
+			if err := json.Unmarshal(*raw, &told); err != nil {
+				return errors.New("invalid alert state")
+			}
 		}
 		last, had := told[fingerprint]
 		switch {

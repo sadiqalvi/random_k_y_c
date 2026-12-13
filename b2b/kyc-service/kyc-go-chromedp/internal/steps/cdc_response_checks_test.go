@@ -377,3 +377,44 @@ func TestResponseChecksNeverTouchEmailMobileOrALockedIBAN(t *testing.T) {
 		t.Fatalf("four IBAN checks not offered, got %d", locked)
 	}
 }
+
+// 2026-12-13: submitted-correction (Normal), listed as submitted, read "no application"
+// on CDC's home after six nights of Account Opened and Rejected rows, and the night sent
+// it an IBAN with wrong check digits. An account listed as submitted or later is never
+// written, whatever its home shows; the owner is told the night its words change.
+func TestResponseChecksNeverWriteAnAccountListedAsSubmitted(t *testing.T) {
+	ctx := context.Background()
+	st := store.NewMemory()
+	opened := unsubmitted()
+	opened.home.Applications = []cgp.ApplicationRow{{Status: "Account Opened"}}
+	acct := responseAccount{Fingerprint: "fp-2429", Label: "submitted-correction", Stage: store.StageSubmitted, OwnIBAN: ownIBAN, OtherIBAN: otherIBAN}
+	runResponseChecks(ctx, st, opened, acct, &responseNight{})
+	// The night its home lists nothing.
+	empty := unsubmitted()
+	night := &responseNight{}
+	runResponseChecks(ctx, st, empty, acct, night)
+	if len(empty.sent) != 0 {
+		t.Fatalf("an account listed as submitted was sent %v", empty.sent)
+	}
+	if len(night.Alerts) != 1 || !strings.Contains(night.Alerts[0], "submitted-correction") || !strings.Contains(night.Alerts[0], "nothing was sent") {
+		t.Fatalf("alerts %v", night.Alerts)
+	}
+	if subject, _, send := responseNightEmail(*night); !send || !strings.Contains(subject, "need a look") {
+		t.Fatalf("the night's email: %q %v", subject, send)
+	}
+	// The next night, the same words: nothing sent, no new alert.
+	again := unsubmitted()
+	night2 := &responseNight{}
+	runResponseChecks(ctx, st, again, acct, night2)
+	if len(again.sent) != 0 || len(night2.Alerts) != 0 {
+		t.Fatalf("second night: sent %v, alerts %v", again.sent, night2.Alerts)
+	}
+	// Each stage the owner can give.
+	for stage, written := range map[string]bool{store.StageRegistered: true, store.StageFormSaved: true, store.StageSubmitted: false, store.StageApproved: false, store.StageBrokerDone: false} {
+		cdc := unsubmitted()
+		runResponseChecks(ctx, store.NewMemory(), cdc, responseAccount{Fingerprint: "fp-" + stage, Label: stage, Stage: stage}, &responseNight{})
+		if (len(cdc.sent) > 0) != written {
+			t.Errorf("stage %s: sent %v", stage, cdc.sent)
+		}
+	}
+}

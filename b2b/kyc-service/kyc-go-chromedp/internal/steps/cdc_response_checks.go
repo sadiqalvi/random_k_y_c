@@ -94,8 +94,10 @@ type responseAccount struct {
 	Fingerprint string
 	Label       string
 	AccountType string
-	OwnIBAN     string
-	OtherIBAN   string
+	// Stage is how far the owner lists the account (store.Stage*, admin page).
+	Stage     string
+	OwnIBAN   string
+	OtherIBAN string
 }
 
 // responseNight collects one night's answers for the owner's email.
@@ -260,10 +262,26 @@ func runResponseChecks(ctx context.Context, st store.Store, c responseCDC, acct 
 		acct.AccountType = strings.ToUpper(home.AccountType)
 	}
 	words, verdict := homeStatusWords(home)
+	known := 0
+	if night != nil {
+		known = len(night.New)
+	}
 	rec(store.CDCResponse{Check: checkHomeStatus, Sent: "read only", Outcome: store.ResponseAccepted, Words: words, Verdict: verdict})
 	if home.LockedForTests() {
 		// Page 50 is read-only after a submit, and an opened account is not ours to
 		// test on (owner, 2026-11-24): nothing more is sent.
+		return
+	}
+	// An account the owner lists as submitted or later is not written either, whatever
+	// its home shows that night. 2026-12-13: submitted-correction (Normal), whose home had
+	// shown Account Opened twice and Rejected twice every night, read "no application",
+	// so LockedForTests was false and the night sent it an IBAN with wrong check digits
+	// (CDC refused it). The owner is told once, the night the words change.
+	if pastSubmitStage(acct.Stage) {
+		lvlog("response checks on %s: listed as %s, CDC's home shows %s; nothing sent", acct.Label, acct.Stage, words)
+		if night != nil && len(night.New) > known {
+			night.Alerts = append(night.Alerts, fmt.Sprintf("%s is listed as %s, but CDC's home shows %q tonight; nothing was sent to it. If CDC really removed its applications, give the account its new stage on Admin > KYC > CDC test accounts.", acct.Label, acct.Stage, words))
+		}
 		return
 	}
 	before, err := c.State(ctx)
@@ -550,13 +568,23 @@ func checkAccountResponses(ctx context.Context, rc RuntimeConfig, id walkIdentit
 	}
 	s := newLiveSession(browser, rc.Endpoints.BaseURL, rc.Pace)
 	c := cgp.IdentityContext{CNIC: cgp.Digits(id.CNIC), Instance: readProfileInstance(browser), AccountType: accountType}
-	acct := responseAccount{Fingerprint: store.TestIdentityFingerprint(id.CNIC), Label: walkLabel(id, index), AccountType: accountType, OwnIBAN: id.OwnIBAN, OtherIBAN: id.OtherIBAN}
+	acct := responseAccount{Fingerprint: store.TestIdentityFingerprint(id.CNIC), Label: walkLabel(id, index), AccountType: accountType, Stage: id.Stage, OwnIBAN: id.OwnIBAN, OtherIBAN: id.OtherIBAN}
 	runResponseChecks(ctx, rc.Store, liveResponseCDC{f: cgp.IdentityFlow{S: s}, c: c}, acct, night)
 	// One account a night, in turn, is also read whole by Gemini (cdc_page_audit.go).
 	if pageAuditWanted(ctx, index) {
 		runPageAudit(ctx, rc.Store, s, c, acct, night)
 	}
 	return nil
+}
+
+// pastSubmitStage: a test account the owner lists as submitted or later. The night
+// never writes to it, even on a night its home lists no application.
+func pastSubmitStage(stage string) bool {
+	switch stage {
+	case store.StageSubmitted, store.StageApproved, store.StageBrokerDone:
+		return true
+	}
+	return false
 }
 
 // ibanLocked: CDC verified the IBAN and locked its box (P50_IBAN_DISABLE_CHECK

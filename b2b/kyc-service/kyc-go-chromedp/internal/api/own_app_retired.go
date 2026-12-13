@@ -108,9 +108,13 @@ func (s *Server) retiredRead(w http.ResponseWriter, r *http.Request, p Principal
 	}
 	switch {
 	case route == "":
-		writeJSON(w, 200, withResolved(s.safeApp(r.Context(), a), asked, a.ID))
+		m := s.safeApp(r.Context(), a)
+		s.withStatusCheck(r.Context(), a, m) // a submitted application's CDC status, read on view
+		writeJSON(w, 200, withResolved(m, asked, a.ID))
 	case route == "journey":
-		writeJSON(w, 200, withResolved(s.safeJourney(r.Context(), a), asked, a.ID))
+		m := s.safeJourney(r.Context(), a)
+		s.withStatusCheck(r.Context(), a, m)
+		writeJSON(w, 200, withResolved(m, asked, a.ID))
 	case route == "handoff":
 		if s.managed == nil {
 			writeErr(w, 503, "PYPSX-2901", "hosted onboarding is not enabled")

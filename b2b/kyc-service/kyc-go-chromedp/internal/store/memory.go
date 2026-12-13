@@ -211,6 +211,25 @@ func (m *Memory) MarkStatusScanned(_ context.Context, id string, at time.Time) e
 	return nil
 }
 
+func (m *Memory) ClaimStatusCheck(_ context.Context, id string, now time.Time, every time.Duration) (bool, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	a, ok := m.apps[id]
+	if !ok {
+		return false, ErrNotFound
+	}
+	cutoff := now.UTC().Add(-every)
+	if a.Status != "SUBMITTED" ||
+		(a.LastStatusScanAt != nil && !a.LastStatusScanAt.Before(cutoff)) ||
+		(a.CDCCheckedAt != nil && !a.CDCCheckedAt.Before(cutoff)) {
+		return false, nil
+	}
+	t := now.UTC()
+	a.LastStatusScanAt = &t
+	m.apps[id] = a
+	return true, nil
+}
+
 func (m *Memory) ListApplications(_ context.Context, tenant string, f ApplicationFilter) ([]Application, int, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
