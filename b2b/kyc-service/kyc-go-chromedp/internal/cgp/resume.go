@@ -479,7 +479,7 @@ func parseApplicationRows(html string) []ApplicationRow {
 			if m == nil {
 				return ""
 			}
-			return stripTags(m[1])
+			return cellText(m[1]) // CDC's HTML codes decoded (text.go)
 		}
 		tranID, status := cell("TRAN_ID"), cell("STATUS")
 		if tranID == "" && status == "" {
@@ -509,7 +509,7 @@ func parseProfileDrafts(html string) []ProfileDraft {
 			continue
 		}
 		seen[pid] = true
-		out = append(out, ProfileDraft{ProfileID: pid, Status: strings.TrimSpace(m[2])})
+		out = append(out, ProfileDraft{ProfileID: pid, Status: cellText(m[2])})
 	}
 	return out
 }

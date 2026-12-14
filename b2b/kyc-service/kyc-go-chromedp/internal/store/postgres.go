@@ -708,6 +708,10 @@ func scanApp(r scanner) (Application, error) {
 	if len(disc) > 0 {
 		a.Discrepancies = disc
 	}
+	// CDC's words as a person reads them, also where an older reader saved its HTML
+	// codes (cdcWords); every comparison with a new reading then sees the same words.
+	a.CDCStatus, a.CDCRemarks = cdcWords(a.CDCStatus), cdcWords(a.CDCRemarks)
+	a.BrokerRequestStatus, a.BrokerRequestRemarks = cdcWords(a.BrokerRequestStatus), cdcWords(a.BrokerRequestRemarks)
 	a.ScansTodayDate = d
 	a.LastStatusScanAt = scanned
 	a.CredentialLinkedAt = linked
