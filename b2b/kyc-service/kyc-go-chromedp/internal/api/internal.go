@@ -46,6 +46,7 @@ func (s *Server) registerInternal(r chi.Router) {
 	r.Get("/v1/internal/kyc/submitted", s.internalSubmitted) // trading_key.go: the brokers' account-opening queue
 	r.Get("/v1/internal/kyc/applications/{id}", s.internalGetApplication)
 	r.Get("/v1/internal/kyc/limits", s.internalLimits)
+	s.registerOpsHold(r) // ops_hold.go: submissions held for pyPSX's team (owner, 2026-12-14)
 }
 
 func (s *Server) internalListKeys(w http.ResponseWriter, r *http.Request) {

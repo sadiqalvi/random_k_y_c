@@ -2355,7 +2355,7 @@ function submitState() {
     missing = todoItems().length > 0;
   $('submitProfile').disabled = sending || missing || !$('finalAccepted').checked || !consentVersions['86'];
   $('finalNote').textContent = sending
-    ? 'Sending your application to CDC. This can take a few minutes; you can stay on this page.'
+    ? job.notice || 'Sending your application to CDC. This can take a few minutes; you can stay on this page.'
     : job?.result?.held
       ? job.result.detail
       : job && job.done && !job.succeeded
@@ -2473,7 +2473,8 @@ function sentText(j) {
     return 'Submitted to CDC' + (j.result?.reference_id ? ' (reference ' + j.result.reference_id + ')' : '') + '.';
   if (j.status === 'WAITING_CDC')
     return 'Status: being submitted. pyPSX is adjusting to a change CDC made; it continues by itself.';
-  return 'Status: being submitted to CDC.';
+  // A send still on its way after two hours (D4, owner 2026-12-14): the server's calm line.
+  return 'Status: being submitted to CDC.' + (j.notice ? ' ' + j.notice : '');
 }
 function showStep() {
   const prof = appState.cdc_profile;

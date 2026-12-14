@@ -71,7 +71,7 @@ func (s *Server) statusCheck(ctx context.Context, a store.Application) *StatusCh
 	out := &StatusCheck{CheckedAt: a.CDCCheckedAt}
 	busy := false
 	for _, j := range jobs {
-		if !activeJob(j.Status) && j.Status != store.JobWaitingCDC {
+		if !activeJob(j.Status) && !store.JobHeld(j.Status) {
 			continue
 		}
 		busy = true

@@ -58,14 +58,16 @@ done
 # of them: the first list in the journeys service, then kyc-api-direct and kyc-worker restart (journey
 # 5 spans it: #441, E15), then the second list, then the third in journeys-browser (Chromium).
 J_BEFORE="1Sahulat 2Normal 3AsyncIBAN 4ExistingAccountAndCodes 4bExistingAccountDrawer 5Abandon"
-J_AFTER="5Resume 6TypeSwitch 7TBR 8FormFirstDrawer 9HostedAndSealedCanonical 15CNICTypedOnce"
+J_AFTER="5Resume 6TypeSwitch 7TBR 8FormFirstDrawer 9HostedAndSealedCanonical 15CNICTypedOnce 16OpsHold"
 J_BROWSER="11PhaseAUIContract 12FormFirstAndPriorAccount 13TypeSwitchOnCDCAndEmbed 14BrandingPreviewWebhooks"
 J_ALL="$J_BEFORE $J_AFTER $J_BROWSER"
 # --shard=K/4 (2026-12-08, roadmap §1 item 8): four parts of about the same length, from each
 # journey's time in Tier 2 runs (seconds; 48060473961, 48013280700, 47998901777 before Step 2,
 # and journey 12 ~307 on the laptop after it, 2026-12-08): 12 ~291, 2 ~191, 7 ~148, 3 ~145, 1 ~137, 5Resume ~133, 9 ~120, the rest
-# under 25 each. Journey 5's two parts and the restart between them stay in one shard.
-SHARD_1="12FormFirstAndPriorAccount 14BrandingPreviewWebhooks 15CNICTypedOnce"
+# under 25 each. Journey 5's two parts and the restart between them stay in one shard. Journey 16
+# (the ops hold, 2026-12-14: a Sahulat submission held, then replayed) went to shard 1, the
+# shortest in the last runs (6 min 23 s on 49093105207).
+SHARD_1="12FormFirstAndPriorAccount 14BrandingPreviewWebhooks 15CNICTypedOnce 16OpsHold"
 SHARD_2="2Normal 7TBR"
 SHARD_3="3AsyncIBAN 5Abandon 5Resume 8FormFirstDrawer"
 SHARD_4="1Sahulat 4ExistingAccountAndCodes 4bExistingAccountDrawer 6TypeSwitch 9HostedAndSealedCanonical 11PhaseAUIContract 13TypeSwitchOnCDCAndEmbed"
@@ -235,6 +237,9 @@ KYC_STATUS_SCAN_TICK=2s
 KYC_BACKGROUND_RESCAN_INTERVAL=15s
 # An idle lane looks for a job every 100 ms (production 500 ms, cmd/worker; owner 2026-12-07).
 KYC_WORKER_POLL_INTERVAL=100ms
+# Journey 16 (the ops hold): the worker's ops loop looks every 2 s, not 30, so a hold is seen and a
+# replay finished at once.
+KYC_OPS_HOLD_TICK=2s
 # Journey 14: kyc-worker delivers the webhook to the journeys' container (a private address), so it
 # has the same local hosted origin and dev toggle as kyc-api-direct (it serves no hosted page), and
 # looks for changes every 2 s instead of 15.

@@ -68,6 +68,12 @@ Opens CDC accounts as an API by driving CDC's portal (CGP) with chromedp. The co
   never changes it; only CDC changing its portal does. Run `go test ./internal/cgp -run CDCContract`
   after the change.
 - Keep live CDC tests read-only.
+- **A submission pyPSX must fix is held, never failed** (owner, 2026-12-14; `kyc-go-chromedp/docs/OPS_HOLD.md`):
+  `kyc_jobs.status` `WAITING_PYPSX`, read as "Sending to CDC" by the person and the partner, no webhook,
+  no partner error-log entry. A new stop in the submission is either the person's (`actionRequired`) or
+  pyPSX's (`holdForOps`): never put a pyPSX fault to the person. Every partner view of a job goes through
+  `api.jobStatus` / `publicJobStatus`. Before rolling back past migration 0033, replay or release every
+  hold (`ops-hold list`).
 - Never log CNICs, passwords, OTPs or session ids. Losing `KYC_VAULT_KEY` makes every parked
   password unreadable; it is in `docs/SECRETS.md` §5.1 and is **not** in the nightly backup (#194).
 - Tests that pass their own "now" into code using `store.Memory` must move the store's clock too

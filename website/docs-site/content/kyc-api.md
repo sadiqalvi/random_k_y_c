@@ -216,6 +216,12 @@ curl -s -X POST https://brokerapi.pypsx.com/v1/kyc/applications \
    `status` is then one of `in_progress`, `submitting`, `submitted`, `under_review`,
    `needs_correction`, `approved` or `rejected`, with `stage_key` and `stage` beside it.
 
+   After the user submits, the application is being sent to CDC (`submitting`, "Sending to CDC";
+   the submission job reads as running) until CDC has it, usually a few minutes. It can take
+   longer; nothing is needed from your app or the user meanwhile, and after two hours the user's
+   page says that it is taking longer than usual and that they can close it. The status moves to
+   `SUBMITTED`, and the `kyc.application.submitted` webhook comes, once CDC has the application.
+
 5. **The account is open.** The user hears from CDC and the broker by email or SMS. Connecting the
    account to live trading through the Broker API is set up with pyPSX when your organisation
    goes live.

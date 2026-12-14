@@ -13,6 +13,7 @@ import (
 
 	"github.com/pypsx/kyc-go-chromedp/internal/errlog"
 	"github.com/pypsx/kyc-go-chromedp/internal/kycstate"
+	"github.com/pypsx/kyc-go-chromedp/internal/opshold"
 	"github.com/pypsx/kyc-go-chromedp/internal/policy"
 	"github.com/pypsx/kyc-go-chromedp/internal/store"
 )
@@ -158,7 +159,7 @@ func (s *Server) submissionState(ctx context.Context, tenant, id string) string 
 	switch {
 	case newest == nil:
 		return ""
-	case activeJob(newest.Status) || newest.Status == store.JobWaitingCDC:
+	case activeJob(newest.Status) || store.JobHeld(newest.Status): // held for CDC's form or for pyPSX's team (opshold): still being sent
 		return "running"
 	case newest.Status == store.JobFailed:
 		return "failed"
@@ -367,6 +368,12 @@ func (s *Server) pageJob(ctx context.Context, j store.Job) jobStatusResp {
 	if j.Step == "submission" && j.Status == store.JobFailed {
 		js.Kind = s.submissionFailureKind(ctx, j)
 		js.Message = submissionFailureMessage(js.Kind)
+	}
+	// D4 (owner, 2026-12-14): a submission still on its way after opshold.LongWait (held for
+	// pyPSX's team, as a rule) gets one calm line; never a reason. A wait for CDC's form has
+	// its own sentence on the page.
+	if j.Step == "submission" && !js.Done && j.Status != store.JobWaitingCDC && jobNow().Sub(j.CreatedAt) >= opshold.LongWait {
+		js.Notice = opshold.LongWaitNotice
 	}
 	return js
 }

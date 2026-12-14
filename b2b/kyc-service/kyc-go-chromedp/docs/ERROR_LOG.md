@@ -64,6 +64,14 @@ its own takes its hidden `_CODE` item's. CDC's words are never stored. When the 
 answers that question (the list's `pypsx` is `filled` or `cdc`), the entry's kind is
 `pypsx_fault`: there is nothing for them to change.
 
+**A submission never writes `pypsx_fault` (owner, 2026-12-14, D8; `docs/OPS_HOLD.md`).** A submission
+whose stop is pyPSX's to fix (that refusal of a question pyPSX fills, an error pyPSX cannot name after
+three tries, a panic, one of the submission's own stops the person cannot fix, CDC not answering after
+every try) is held for pyPSX's team and replayed after the fix; the partner reads it as being sent, and
+this log gets nothing for it, its retries included (`opshold.QuietInPartnerLog`). Every other step still
+writes `pypsx_fault` as above. A submission the team hands back to the person (`ops-hold release`) gets its
+entry then, with outcome `failed`.
+
 The kinds and their sentences are in `internal/errlog` (`docs/master/ERRORS.md` lists them from
 the code). A kind's meaning never changes; new kinds may be added.
 

@@ -341,6 +341,9 @@ func (s *Server) ajax(w http.ResponseWriter, r *http.Request) {
 		iban := strings.ToUpper(strings.ReplaceAll(args["P50_IBAN"], " ", ""))
 		items = append(items, map[string]string{"id": "P50_BANK_NAME", "value": bankFor(iban)})
 	case "GET_PROVINCE":
+		if ss := s.sessions[r.PostForm.Get("p_instance")]; ss != nil && s.accounts[ss.CNIC] != nil && s.accounts[ss.CNIC].Scenario.NoProvinceAnswer {
+			break // journey 16: no province comes back (Scenario.NoProvinceAnswer)
+		}
 		// CDC writes the code into the hidden *_PROVINCE_CODE item, which is what its
 		// submit carries (the select beside it is display-only and goes empty; live
 		// 2026-09-04, b2c onboarding_worker transport.derive_values). The fake fills

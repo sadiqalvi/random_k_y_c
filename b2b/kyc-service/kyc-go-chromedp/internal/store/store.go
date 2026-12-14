@@ -125,7 +125,7 @@ type Job struct {
 	ApplicationID     string `json:"application_id"`
 	Tenant            string `json:"-"`
 	Step              string `json:"step"`
-	Status            string `json:"status"` // PENDING|CLAIMED|COMPLETED|FAILED|RETRY
+	Status            string `json:"status"` // PENDING|CLAIMED|COMPLETED|FAILED|RETRY|SUPERSEDED|WAITING_CDC|WAITING_PYPSX
 	Payload           []byte `json:"-"`
 	Attempts          int    `json:"attempts"`
 	WorkerID          string `json:"worker_id,omitempty"`
@@ -149,7 +149,16 @@ const (
 	JobFailed     = "FAILED"
 	JobRetry      = "RETRY"
 	JobSuperseded = "SUPERSEDED" // a newer job for the same (application, step) replaced this one
+	// JobWaitingPyPSX: a submission held for pyPSX's team (internal/opshold, owner 2026-12-14):
+	// its stop was pyPSX's to fix, so the person and the partner read it as being sent while the
+	// team fixes the cause and replays it. Never claimed, never reaped, never coalesced away.
+	JobWaitingPyPSX = "WAITING_PYPSX"
 )
+
+// JobHeld: a job parked until something outside it changes, CDC's form mapped
+// (WAITING_CDC) or pyPSX's fault fixed (WAITING_PYPSX). Every reader that counts a
+// waiting job as one still going reads both.
+func JobHeld(status string) bool { return status == JobWaitingCDC || status == JobWaitingPyPSX }
 
 // APIKey is a KYC API credential, minted in and validated against the KYC
 // service's own database (the service owns its keys — it does not read the Broker

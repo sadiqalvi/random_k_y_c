@@ -555,3 +555,46 @@ under `b2b/kyc-service/kyc-go-chromedp/`: `internal/steps/draft_probe_weekly.go`
 | O18 | **#522 corrected by the owner's decision, not by the probe** (owner, 2026-12-08, in the chat; O4 keeps the probe from changing the map). Page 54's condition for zakat 7 and Sahulat's `zakat_conditionals` reveal and require only the status: the date is hidden on 7, as CDC drew it on `2009` (L12, O15) and as Z1 read on `9899` and `2509`. The map's conditions are not per account type, so Normal's side of the map follows Z1 too. `schema_NOR.json` keeps the old rule (the owner: note it, do not probe `9899`); it feeds only Normal's public field-rules list. Map `b4bf874eeb66` -> `d94da6a0e1ce`, deployed with "map yes, walk no" | `internal/cdcmap/pages/54.json`, `internal/reference/data/schema_ASN.json`; `TestZakat7HidesTheDeclarationDate` |
 
 **Rehearsal of `ee63e899`** (`scripts/rehearse.sh`, 2026-12-07 and 2026-12-08). The gate passed: 1253 top-level tests passed and 5 skipped, 411 ledger tests and 0 not passing, the CDC contract and `kyc-prelive.sh` PASS. The first run's journeys are not a result: another session started its own rehearsal on the same compose project (`kyc-rehearsal`) halfway through, and fake-cdc's name stopped resolving. The stack again (`--stack-only`, 23:53 to 00:26 PKT): steps 3 to 6 passed, 18 of 19 journeys passed, 80 parity lines with none unexplained, no panic, `Submit_Update` never pressed. Journey 12 failed: its first Verify count was 3 and the test wanted 4 or more. That failure is `8e000863`'s, not B2's: since the owner's rule of 2026-12-06 (`da5cd488`, kycstate `VerifyAuto`) the date of issue and the IBAN from the intake run in the background and are not counted, so a Sahulat intake shows 3 (the account and CDC's two codes), and journey 12 was last changed on 2026-12-04. `kyc/hosted-step0-lock` fixed the test (`b1b1e129`, `279ddc24`); this branch is cut from `8e000863`, below them. B2 changes no file journey 12 reads (nothing in `internal/api`, `internal/kycstate` or the hosted page). So `rehearse.sh` says FAILED on `ee63e899`; a PASS needs this branch on top of that line. **Rebased onto `main` `cc7768c5`** (2026-12-08, the zakat 7 issue renumbered #522: `main` took #521): `rehearse.sh` **PASS on `e8aac22e`** (11:54 to 12:43 PKT): the gate 1258 top-level tests passed and 5 skipped, 416 ledger tests and 0 not passing, the contract; the stack; 19 of 19 journeys (journey 12 too), 103 parity lines, 0 unexplained; no panic; `Submit_Update` never pressed. Nothing was deployed.
+
+## 4p. The silent ops hold for pyPSX-fault submissions (2026-12-14)
+
+Owner, 2026-12-14: after a read-only audit and a proposed design (the chat of that day), "Approved — go
+ahead and build the `WAITING_PYPSX` silent ops hold and replay system in `random_k_y_c`", with D1 to D9
+and two guardrails. Built on `kyc/ops-hold` (`docs/OPS_HOLD.md`, `internal/opshold`, migration 0033).
+Why: on 2026-12-09 `b4931fa1`'s submission was refused by CDC on "Mailing Address Province", a question
+pyPSX fills (#525), and the person was told to fix and submit again; the owner wants a pyPSX fault never
+to reach the person or the partner, and the team to fix and send it.
+
+| # | Decision (owner's words in quotes) | Where |
+|---|---|---|
+| P1 (D1) | CDC not answering after every try: "hold and auto-retry every 30 min for 24 h. After 24 h, stop auto-retrying, keep the job held, and fire the escalation alert (never auto-release to the user)" | `opshold.Classify` (`cdc_unavailable`), `store.HoldClaimedOpsJob` (`held_at` kept, `hold_retry_at`), `Loop.retries` |
+| P2 (D2) | "leave `CDCHeld` as is" (and `iban_not_verified`) | not held |
+| P3 (D3) | "3 tries for unclassified submission errors before holding" | `opshold.UnclassifiedTries`; also the reaper's hold of a submission the worker stopped during 3 times, and a panic at once (the same code runs again) |
+| P4 (D4) | the hosted line after 2 h: "This is taking longer than usual. You don't need to do anything; you can close this page." | `opshold.LongWaitNotice`, `api.pageJob` (`notice`), `hosted.js` |
+| P5 (D5) | "build `cmd/ops-hold` CLI + internal route ... now; admin console UI comes later" | `cmd/ops-hold`, `internal/api/ops_hold.go` (`/v1/internal/kyc/ops/*`, `PYPSX-2303`) |
+| P6 (D6) | the lane breaker at 3 holds of one signature in 60 min, with three guardrails: (1) "Pause submission jobs only (never pause `status_scan`, `identity`, `signup`, or `schema` jobs)"; (2) `ops-hold breaker-status` and `breaker-clear`, and the email says how to clear it; (3) "Coalesce/dedup alert emails once the breaker trips" | `opshold.Pauser` (submission lane only), `worker.Config.Paused`, `Loop.alert`, `breakerMail` |
+| P7 (D7) | "4 h reminder, 24 h escalation (and daily after), never auto-hand back to the person" | `Loop.remind`; release is `ops-hold release --to-person` only |
+| P8 (D8) | "no partner error-log entry for held submissions" | `opshold.QuietInPartnerLog`: a submission's `pypsx_fault` never, retries included |
+| P9 (D9) | "replay reads CDC home first before queuing a continuation job" | `Service.Replay` queues `status_scan` `ops_replay_check` (`steps.replayCheck`); `Loop.replays` |
+| P10 | Guardrail: "the `kyc-api` pending-submission-with-no-live-worker watchdog (15 min threshold) records/throttles alerts ... so it alerts once per outage" | `opshold.Watchdog` (kyc-api), `ops:submission-watchdog` |
+| P11 | Guardrail: the rollback warning in the deploy runbook; journey 16 in the 4-shard matrix with `unexplained=0` | `DEPLOY_SINGAPORE.md`, `scripts/rehearse.sh` (shard 1) |
+
+Choices made in the build, within those decisions (no new product rule):
+
+- **What is held** is listed in `docs/OPS_HOLD.md`. Besides the cases of the 2026-12-14 design, the
+  submission's two "check CDC's status" stops (home not showing the application after the declaration, home
+  still listing corrections after they were sent) and "the session does not support document uploads" are
+  held: the person can do nothing about them.
+- **A held job reads `CLAIMED`** on every partner job view, with its progress only; the canonical stage is
+  `submitting` because `feed`'s running set includes it, as `WAITING_CDC` was, so the parity compares like
+  with like (no new stage).
+- **A replay continuation reuses `cdc_continuation_of`** (a partner polling the old job id reads the new
+  one, as for a CDC continuation) and carries no map pin. A newer submission of the application wins over a
+  replay. A replay on the build the job was held on needs `same_build` and a reason (the build is the
+  sha256 of the worker binary: the deploy builds from a git archive, so the binary has no commit).
+- **The runbook's "unfinished jobs"** now counts running jobs only (`PENDING`, `CLAIMED`, `RETRY`) and lists
+  the held ones apart, so the deploy of a fix is never blocked by the holds it fixes.
+- **`KYC_OPS_HOLD=off`** is an emergency switch back to the old behaviour (not asked for; it changes
+  nothing unless set).
+- Two leaks the tests found and closed in the same change: the retired-key masked job list
+  (`own_app_retired.go`) and the admin key's raw read (`adminGetApplication`) showed a job's own status.

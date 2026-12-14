@@ -211,7 +211,9 @@ func jobSignals(s *kycstate.Signals, all []store.Job, signIn custody.AppSignIn, 
 		}
 	}
 	running := func(j *store.Job) bool {
-		return j != nil && (j.Status == store.JobPending || j.Status == store.JobClaimed || j.Status == store.JobRetry || j.Status == store.JobWaitingCDC)
+		// A held job (WAITING_CDC, or WAITING_PYPSX: held for pyPSX's team, owner 2026-12-14)
+		// is still on its way: the person reads "being sent", never a failure.
+		return j != nil && (j.Status == store.JobPending || j.Status == store.JobClaimed || j.Status == store.JobRetry || store.JobHeld(j.Status))
 	}
 	s.SubmissionRunning = running(submission)
 	s.SubmissionFailed = submission != nil && submission.Status == store.JobFailed

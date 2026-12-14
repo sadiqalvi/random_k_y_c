@@ -136,7 +136,7 @@ func (s *Server) driveVerification(ctx context.Context, v custody.Session, app s
 		return
 	}
 	for _, j := range jobs {
-		if activeJob(j.Status) || j.Status == store.JobWaitingCDC {
+		if activeJob(j.Status) || store.JobHeld(j.Status) {
 			return
 		}
 	}

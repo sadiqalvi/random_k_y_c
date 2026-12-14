@@ -63,6 +63,11 @@ type Scenario struct {
 	// CDC had changed its rules (Phase B2: the weekly draft probe's test must see it,
 	// steps/draft_probe_weekly_test.go). A test's switch, never a reading of CDC.
 	DocDrift []DocDrift `json:"doc_drift,omitempty"`
+	// NoProvinceAnswer: the city's action (GET_PROVINCE) answers nothing for this CNIC, so
+	// page 52.2 is sent with no province and refused, as on 2026-12-09 (b4931fa1, #525) when
+	// pyPSX read the province too early. A test's switch (rehearsal journey 16, the ops hold),
+	// never a reading of CDC; turned off again with the same call.
+	NoProvinceAnswer bool `json:"no_province_answer,omitempty"`
 }
 
 // DocDrift: while the saved item Item is Value, document Page is listed as Need

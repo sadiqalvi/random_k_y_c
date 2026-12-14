@@ -19,7 +19,8 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/server ./cmd/serve
     CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/cdc-walk ./cmd/cdc-walk && \
     CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/cdcmap-release ./cmd/cdcmap-release && \
     CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/state-backfill ./cmd/state-backfill && \
-    CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/custody-repair ./cmd/custody-repair &&     CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/draft-probe ./cmd/draft-probe
+    CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/custody-repair ./cmd/custody-repair &&     CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/draft-probe ./cmd/draft-probe && \
+    CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/ops-hold ./cmd/ops-hold
 
 FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -34,7 +35,9 @@ COPY --from=build /out/worker /usr/local/bin/worker
 # draft-probe: off unless KYC_CDC_DRAFT_PROBE=on; -mode restore puts back a draft the
 # weekly probe left on 2009, -mode weekly-status / weekly-resume read and clear its
 # pause with no CDC contact (Phase B2, steps/draft_probe_weekly.go).
-COPY --from=build /out/cdc-walk /out/cdcmap-release /out/state-backfill /out/custody-repair /out/draft-probe /usr/local/bin/
+# ops-hold: the team's tool for submissions held for pyPSX (list, show, replay, release, the
+# breaker; internal/opshold, docs/OPS_HOLD.md); runs no migration, never contacts CDC itself.
+COPY --from=build /out/cdc-walk /out/cdcmap-release /out/state-backfill /out/custody-repair /out/draft-probe /out/ops-hold /usr/local/bin/
 # Chromium's own sandbox needs user namespaces Docker's seccomp profile blocks;
 # the container is the isolation boundary.
 ENV CHROME_PATH=/usr/bin/chromium \

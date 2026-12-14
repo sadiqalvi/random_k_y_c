@@ -14,17 +14,18 @@ Every code the code returns, where, and the kind a partner's error log gives it 
 | `PYPSX-2101` | — | yes | internal/api/api.go, internal/api/own_app_retired.go, internal/errlog/errlog.go |
 | `PYPSX-2102` | — | yes | internal/api/api.go, internal/errlog/errlog.go |
 | `PYPSX-2201` | — | yes | internal/api/api.go, internal/api/api_paths.go, internal/api/credentials_link.go, internal/api/draft.go, internal/api/error_log.go, internal/api/internal.go, internal/api/journey.go, internal/api/managed.go, internal/api/own_app_retired.go, internal/errlog/errlog.go, pkg/devengine/devengine.go |
-| `PYPSX-2202` | — | yes | internal/api/api.go, internal/errlog/errlog.go |
+| `PYPSX-2202` | — | yes | internal/api/api.go, internal/api/ops_hold.go, internal/errlog/errlog.go |
 | `PYPSX-2203` | — | yes | internal/api/api.go, internal/api/internal.go, internal/api/test_accounts.go, internal/api/test_code_runs.go, internal/errlog/errlog.go |
 | `PYPSX-2204` | — | yes | internal/api/api.go, internal/errlog/errlog.go |
 | `PYPSX-2205` | — | yes | internal/api/api_paths.go |
 | `PYPSX-2301` | — | yes | internal/api/agents.go, internal/api/api.go, internal/api/unbound.go |
 | `PYPSX-2302` | — | yes | internal/api/test_accounts.go, internal/api/test_code_runs.go |
-| `PYPSX-2401` | wrong_format | yes | internal/api/agents.go, internal/api/api.go, internal/api/credentials_link.go, internal/api/draft.go, internal/api/error_log.go, internal/api/forgot_password.go, internal/api/hosted_actions.go, internal/api/journey.go, internal/api/managed.go, internal/api/run_log.go, internal/api/test_accounts.go, internal/api/test_code_runs.go, internal/errlog/errlog.go |
+| `PYPSX-2303` | — | yes | internal/api/ops_hold.go, internal/opshold/service.go |
+| `PYPSX-2401` | wrong_format | yes | internal/api/agents.go, internal/api/api.go, internal/api/credentials_link.go, internal/api/draft.go, internal/api/error_log.go, internal/api/forgot_password.go, internal/api/hosted_actions.go, internal/api/journey.go, internal/api/managed.go, internal/api/ops_hold.go, internal/api/run_log.go, internal/api/test_accounts.go, internal/api/test_code_runs.go, internal/errlog/errlog.go |
 | `PYPSX-2402` | wrong_format | yes | internal/api/account_type_check.go, internal/api/api.go, internal/errlog/errlog.go |
 | `PYPSX-2404` | — | yes | internal/api/legal_pages.go, internal/errlog/errlog.go |
 | `PYPSX-2412` | wrong_format | yes | internal/api/api.go, internal/api/managed.go, internal/api/test_accounts.go, internal/errlog/errlog.go |
-| `PYPSX-2413` | missing | yes | internal/api/api.go, internal/api/credentials_link.go, internal/api/email_studio.go, internal/api/forgot_password.go, internal/api/hosted_actions.go, internal/api/internal.go, internal/api/journey.go, internal/api/managed.go, internal/api/partner_settings.go, internal/errlog/errlog.go |
+| `PYPSX-2413` | missing | yes | internal/api/api.go, internal/api/credentials_link.go, internal/api/email_studio.go, internal/api/forgot_password.go, internal/api/hosted_actions.go, internal/api/internal.go, internal/api/journey.go, internal/api/managed.go, internal/api/ops_hold.go, internal/api/partner_settings.go, internal/errlog/errlog.go |
 | `PYPSX-2414` | not_accepted | yes | internal/api/api.go, internal/errlog/errlog.go |
 | `PYPSX-2415` | refused | yes | internal/api/draft.go |
 | `PYPSX-2416` | not_accepted | yes | internal/api/draft.go, internal/api/hosted_actions.go, internal/errlog/errlog.go |
@@ -44,7 +45,7 @@ Every code the code returns, where, and the kind a partner's error log gives it 
 | `PYPSX-2430` | refused | yes | internal/api/api.go, internal/api/own_app_retired.go |
 | `PYPSX-2431` | refused | yes | internal/api/request_body.go |
 | `PYPSX-2433` | refused | yes | internal/api/unbound.go |
-| `PYPSX-2901` | pypsx_fault | yes | internal/api/agents.go, internal/api/api.go, internal/api/canonical.go, internal/api/credentials_link.go, internal/api/draft.go, internal/api/email_studio.go, internal/api/error_log.go, internal/api/hosted_actions.go, internal/api/internal.go, internal/api/journey.go, internal/api/legal_pages.go, internal/api/managed.go, internal/api/managed_brokers.go, internal/api/own_app_retired.go, internal/api/partner_settings.go, internal/api/run_log.go, internal/api/test_accounts.go, internal/api/test_code_runs.go, internal/api/trading_key.go, internal/api/unbound.go, internal/errlog/errlog.go |
+| `PYPSX-2901` | pypsx_fault | yes | internal/api/agents.go, internal/api/api.go, internal/api/canonical.go, internal/api/credentials_link.go, internal/api/draft.go, internal/api/email_studio.go, internal/api/error_log.go, internal/api/hosted_actions.go, internal/api/internal.go, internal/api/journey.go, internal/api/legal_pages.go, internal/api/managed.go, internal/api/managed_brokers.go, internal/api/ops_hold.go, internal/api/own_app_retired.go, internal/api/partner_settings.go, internal/api/run_log.go, internal/api/test_accounts.go, internal/api/test_code_runs.go, internal/api/trading_key.go, internal/api/unbound.go, internal/errlog/errlog.go |
 | `PYPSX-2903` | verification_needed | yes | internal/api/api.go, internal/api/credentials_link.go, internal/errlog/errlog.go |
 | `PYPSX-2904` | too_many_tries | yes | internal/api/code_timing.go, internal/api/credentials_link.go, internal/api/managed.go, internal/api/partner_settings.go, internal/api/unbound.go, internal/errlog/errlog.go |
 
@@ -116,6 +117,12 @@ What each package can fail with. A step's error decides retry or stop (`steps.cl
 | `internal/journey` | `var ErrMappingRequired` | gate.go | — |
 | `internal/journey` | `var ErrUnanswered` | gate.go | ErrUnanswered: a personal question on a page the agent mapped (AgentQuestions) has no answer yet. |
 | `internal/kycstate` | `type FieldError` | evaluate.go | — |
+| `internal/opshold` | `type HoldError` | policy.go | HoldError is a submission's own "hold this for pyPSX's team" (steps.runner.holdForOps): a stop the person cannot fix. |
+| `internal/opshold` | `var ErrBreakerTripped` | service.go | Errors a caller can tell apart (the route answers 404 or 409 with PYPSX-2303). |
+| `internal/opshold` | `var ErrNotHeld` | service.go | Errors a caller can tell apart (the route answers 404 or 409 with PYPSX-2303). |
+| `internal/opshold` | `var ErrReplayPending` | service.go | Errors a caller can tell apart (the route answers 404 or 409 with PYPSX-2303). |
+| `internal/opshold` | `var ErrSameBuild` | service.go | Errors a caller can tell apart (the route answers 404 or 409 with PYPSX-2303). |
+| `internal/opshold` | `var ErrWho` | service.go | Errors a caller can tell apart (the route answers 404 or 409 with PYPSX-2303). |
 | `internal/policy` | `var ErrAccountType` | account_type.go | — |
 | `internal/repair` | `type HTTPError` | model.go | — |
 | `internal/repair` | `var ErrModelTimeout` | model.go | ErrModelTimeout: the provider did not answer in time. |

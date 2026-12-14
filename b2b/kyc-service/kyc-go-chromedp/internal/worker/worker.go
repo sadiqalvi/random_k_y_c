@@ -27,6 +27,7 @@ import (
 
 	"github.com/pypsx/kyc-go-chromedp/internal/cdcmap"
 	"github.com/pypsx/kyc-go-chromedp/internal/errlog"
+	"github.com/pypsx/kyc-go-chromedp/internal/opshold"
 	"github.com/pypsx/kyc-go-chromedp/internal/store"
 )
 
@@ -66,6 +67,12 @@ func TerminalKind(kind, reason string) error { return &TerminalError{Reason: rea
 func IsTerminal(err error) bool {
 	var te *TerminalError
 	if errors.As(err, &te) {
+		return true
+	}
+	// A step's own final error of another type (opshold.HoldError, 2026-12-14): final too, so
+	// with the ops hold off (KYC_OPS_HOLD=off) it fails at once, as the stop it replaced did.
+	var final interface{ Terminal() bool }
+	if errors.As(err, &final) && final.Terminal() {
 		return true
 	}
 	// Retrying a human verification challenge can dispatch fresh OTPs and spend
@@ -134,6 +141,22 @@ type Config struct {
 	// submission is told to the owner; steps.SubmissionDeadLetter). It runs in its
 	// own goroutine, so a slow mail never holds the lane.
 	OnDeadLetter func(job store.Job, reason string)
+
+	// The silent ops hold (internal/opshold; owner 2026-12-14, D1 to D9). OpsHold on: a
+	// submission whose stop is pyPSX's to fix is held (WAITING_PYPSX) instead of failing,
+	// and its pyPSX faults never reach the partners' error log (D8). Build names this
+	// worker's binary on the hold (opshold.Build). HoldStaleTries > 0: a submission the
+	// worker stopped during that many times is held by the reaper instead of re-queued.
+	OpsHold        bool
+	Build          string
+	HoldStaleTries int
+	// OnOpsHold, when set, is told of every hold (it nudges opshold.Loop, which emails the
+	// team). It must not block.
+	OnOpsHold func(job store.Job)
+	// Paused, when set, is asked before every claim with the lane's steps; true: claim
+	// nothing now (the submission lane breaker, D6: opshold.Pauser answers true only for the
+	// submission lane).
+	Paused func(ctx context.Context, steps []string) bool
 }
 
 // DefaultConfig returns sane defaults.
@@ -156,6 +179,7 @@ func DefaultConfig() Config {
 		ClaimHeartbeat:    5 * time.Second,
 		JobTimeout:        3 * time.Minute,
 		Logger:            log.Default(),
+		OpsHold:           true,
 	}
 }
 
@@ -243,6 +267,12 @@ func (p *Pool) loop(ctx context.Context, id int) {
 		case <-ctx.Done():
 			return
 		default:
+		}
+		if p.cfg.Paused != nil && p.cfg.Paused(ctx, p.cfg.Steps) {
+			if sleepCtx(ctx, p.cfg.PollInterval) {
+				return
+			}
+			continue
 		}
 		job, err := p.st.ClaimJobFor(ctx, p.workerID, p.cfg.Steps)
 		if err != nil {
@@ -451,6 +481,9 @@ func (p *Pool) failSince(ctx context.Context, job store.Job, attempt int, err er
 			return
 		}
 	}
+	if p.holdForOps(ctx, job, attempt, err, started) {
+		return
+	}
 	terminal := IsTerminal(err) || attempt >= p.cfg.MaxAttempts
 	sctx, scancel := storeCtx(ctx)
 	defer scancel()
@@ -484,6 +517,42 @@ func (p *Pool) failSince(ctx context.Context, job store.Job, attempt int, err er
 	p.recordError(ctx, job, store.OutcomeRetry, err)
 }
 
+// holdForOps holds a submission whose stop is pyPSX's to fix (opshold.Classify), and
+// reports whether it did. Held: the person and the partner read it as being sent, nothing
+// goes to the partners' error log (D8), and the team is told (OnOpsHold). A hold that cannot
+// be written leaves the try to the usual retry or dead letter.
+func (p *Pool) holdForOps(ctx context.Context, job store.Job, attempt int, err error, started time.Time) bool {
+	if !p.cfg.OpsHold {
+		return false
+	}
+	hs, ok := p.st.(store.OpsHolds)
+	if !ok {
+		return false
+	}
+	spec, hold := opshold.Classify(job, attempt, p.cfg.MaxAttempts, err)
+	if !hold {
+		return false
+	}
+	spec.Build = p.cfg.Build
+	sctx, cancel := storeCtx(ctx)
+	defer cancel()
+	held, e := hs.HoldClaimedOpsJob(sctx, job.ID, p.workerID, attempt, spec)
+	if e != nil {
+		p.cfg.Logger.Printf("[kyc-worker %s] could not hold job %s for pyPSX (%v): handled as before", p.cfg.Name, job.ID, e)
+		return false
+	}
+	if !held {
+		p.cfg.Logger.Printf("[kyc-worker %s] hold %s ignored: claim no longer ours", p.cfg.Name, job.ID)
+		return true
+	}
+	p.cfg.Logger.Printf("[kyc-worker %s] job %s step=%s HELD for pyPSX: fault=%s signature=%s", p.cfg.Name, job.ID, job.Step, spec.Fault, spec.Signature)
+	p.recordTry(ctx, job, attempt, started, store.OutcomeHeld, spec.Page, err.Error())
+	if p.cfg.OnOpsHold != nil {
+		p.cfg.OnOpsHold(job)
+	}
+	return true
+}
+
 // recordError writes a failed, retried or held try to the partners' error log
 // (store.ErrorLog; owner, 2026-11-21: partners see every error their applicants
 // meet). Only the kind and category (internal/errlog): never the error's text,
@@ -513,6 +582,11 @@ func (p *Pool) recordError(ctx context.Context, job store.Job, outcome string, e
 				e.Kind = errlog.PyPSXFault
 			}
 		}
+	}
+	// A submission's own faults are pyPSX's team's, never the partner's (D8, 2026-12-14):
+	// retried, then held and replayed (opshold). The run log keeps every try.
+	if p.cfg.OpsHold && opshold.QuietInPartnerLog(job.Step, e.Kind) {
+		return
 	}
 	if e2 := el.RecordErrors(sctx, []store.ErrorEntry{e}); e2 != nil {
 		p.cfg.Logger.Printf("[kyc-worker %s] error log: %s not recorded", p.cfg.Name, job.ID)
@@ -549,6 +623,7 @@ func (p *Pool) reaperLoop(ctx context.Context) {
 			if p.cfg.DisableReaper {
 				continue
 			}
+			p.holdStale(ctx)
 			if n, err := p.st.RecoverStaleJobs(ctx, p.cfg.StaleAfter); err != nil {
 				if ctx.Err() == nil {
 					p.cfg.Logger.Printf("[kyc-worker] reaper error: %v", err)
@@ -556,6 +631,32 @@ func (p *Pool) reaperLoop(ctx context.Context) {
 			} else if n > 0 {
 				p.cfg.Logger.Printf("[kyc-worker] reaper recovered %d job(s)", n)
 			}
+		}
+	}
+}
+
+// holdStale holds, before the reaper re-queues them, the stale submissions the worker
+// stopped during HoldStaleTries times: a worker that dies on one each time would otherwise
+// run it for ever, since a re-queued job never meets the attempt limit.
+func (p *Pool) holdStale(ctx context.Context) {
+	if !p.cfg.OpsHold || p.cfg.HoldStaleTries <= 0 {
+		return
+	}
+	hs, ok := p.st.(store.OpsHolds)
+	if !ok {
+		return
+	}
+	held, err := hs.HoldStaleSubmissions(ctx, p.cfg.StaleAfter, p.cfg.HoldStaleTries, opshold.InterruptedSpec(p.cfg.Build))
+	if err != nil {
+		if ctx.Err() == nil {
+			p.cfg.Logger.Printf("[kyc-worker] reaper: stale submissions not held: %v", err)
+		}
+		return
+	}
+	for _, h := range held {
+		p.cfg.Logger.Printf("[kyc-worker] reaper: job %s step=submission HELD for pyPSX: the worker stopped during it %d times", h.JobID, h.Attempts)
+		if p.cfg.OnOpsHold != nil {
+			p.cfg.OnOpsHold(store.Job{ID: h.JobID, ApplicationID: h.ApplicationID, Tenant: h.Tenant, Step: h.Step})
 		}
 	}
 }

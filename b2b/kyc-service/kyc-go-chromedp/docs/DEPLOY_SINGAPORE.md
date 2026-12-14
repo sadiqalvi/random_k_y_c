@@ -27,11 +27,14 @@ if the change needs one, use the sections further down for that part.
 git switch main && git pull --ff-only && git log -1 --oneline
 
 # 2. Read only (VM): the two containers as they run, work in flight, the active CDC map, the
-#    last daily walk. Restart the worker only when no job is running (unfinished jobs = 0).
+#    last daily walk. Restart the worker only when no job is running (unfinished jobs = 0). A job
+#    held (for CDC's form, or for pyPSX: docs/OPS_HOLD.md) is not running and does not block the
+#    deploy, which is often the fix for it (2026-12-14); its line counts them.
 sudo docker inspect kyc-api kyc-worker --format '{{.Name}} img={{slice .Image 7 19}} net={{.HostConfig.NetworkMode}} restart={{.HostConfig.RestartPolicy.Name}} init={{.HostConfig.Init}} binds={{json .HostConfig.Binds}}'
 PGU=$(sudo docker exec b2b-postgres printenv POSTGRES_USER)
 sudo docker exec b2b-postgres psql -U "$PGU" -d pypsx_kyc -At \
-  -c "SELECT 'unfinished jobs', count(*) FROM kyc_jobs WHERE status NOT IN ('COMPLETED','FAILED','SUPERSEDED')" \
+  -c "SELECT 'unfinished jobs', count(*) FROM kyc_jobs WHERE status IN ('PENDING','CLAIMED','RETRY')" \
+  -c "SELECT 'held jobs', status, count(*) FROM kyc_jobs WHERE status IN ('WAITING_CDC','WAITING_PYPSX') GROUP BY 2" \
   -c "SELECT 'active map', left(active_version,12) FROM kyc_cdc_release" \
   -c "SELECT 'last daily walk', max(last_walk_at) FROM kyc_cdc_test_identities"
 
@@ -144,7 +147,23 @@ the hosted page's script `/kyc/hosted/assets/hosted.<hash>.js` (its name is in t
 and after ten minutes no `error`, `panic` or `fatal` in `sudo docker logs --since 10m kyc-api` or
 `kyc-worker`.
 
+### Held submissions (the ops hold, since 2026-12-14)
+
+A submission pyPSX must fix is held, not failed (`docs/OPS_HOLD.md`): the person and the partner read
+"Sending to CDC", the team is emailed. After the deploy of a fix, replay each hold from the VM:
+
+```bash
+sudo docker exec kyc-worker ops-hold list
+sudo docker exec kyc-worker ops-hold replay <job> --by <name> --why "<the fix, its commit>"
+sudo docker exec kyc-worker ops-hold breaker-status   # tripped: breaker-clear --by <name> --why "<the fix>", then replay
+```
+
 ### Rollback, and the records
+
+**Before a rollback to an image from before migration 0033 (the ops hold, 2026-12-14):** run
+`sudo docker exec kyc-worker ops-hold list` and replay or release every hold first (`docs/OPS_HOLD.md`,
+"Deploy and rollback"). An older image does not know `WAITING_PYPSX`: it never runs those jobs and shows
+the application on the form.
 
 `sudo docker tag pypsx-kyc:prev pypsx-kyc:prod`, then steps 6 and 7 again. Migrations stay; old
 code ignores new tables and columns. The same day, in a pull request: `docs/STATUS.md` (commit,
@@ -400,6 +419,9 @@ itself since 2026-11-08; before that the 2026-11-07 deploy left the old map acti
 when the line says `released` or `the shipped map is active`.
 
 ## Rollback
+
+First, from 2026-12-14: `sudo docker exec kyc-worker ops-hold list`, and replay or release every hold
+when the image rolled back to is older than migration 0033 (`docs/OPS_HOLD.md`).
 
 ```bash
 sudo docker tag pypsx-kyc:prev pypsx-kyc:prod
