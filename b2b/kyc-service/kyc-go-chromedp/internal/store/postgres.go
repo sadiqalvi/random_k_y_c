@@ -68,7 +68,7 @@ type Postgres struct {
 
 // migrations is the schema, in order. Each file is idempotent and runs at every start.
 func migrations() []string {
-	return []string{schemaSQL, vaultSchemaSQL, jobResultSQL, portalFactsSQL, lanesSQL, retainedCredsSQL, draftsSQL, trackingSQL, agentRunsSQL, agentScheduleSQL, brokerApplicationsSQL, identityClaimSQL, managedSQL, tradingKeySQL, partnerUISchema, cdcMapsSQL, cdcObservationsSQL, documentSealingSQL, cdcRepairsSQL, repairUsageSQL, brokerRequestSQL, testAccountsSQL, legalDocumentsSQL, runLogSQL, errorLogSQL, cdcResponsesSQL, canonicalStateSQL, onboardingModeSQL, custodySplitSQL, partnerSettingsSQL, listsSavedDedupSQL, unboundSQL}
+	return []string{schemaSQL, vaultSchemaSQL, jobResultSQL, portalFactsSQL, lanesSQL, retainedCredsSQL, draftsSQL, trackingSQL, agentRunsSQL, agentScheduleSQL, brokerApplicationsSQL, identityClaimSQL, managedSQL, tradingKeySQL, partnerUISchema, cdcMapsSQL, cdcObservationsSQL, documentSealingSQL, cdcRepairsSQL, repairUsageSQL, brokerRequestSQL, testAccountsSQL, legalDocumentsSQL, runLogSQL, errorLogSQL, cdcResponsesSQL, canonicalStateSQL, onboardingModeSQL, custodySplitSQL, partnerSettingsSQL, listsSavedDedupSQL, unboundSQL, opsHoldSQL}
 }
 
 // migrationLock is the Postgres advisory lock a KYC process holds while it applies

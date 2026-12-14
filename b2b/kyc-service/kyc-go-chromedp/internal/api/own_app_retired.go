@@ -147,7 +147,7 @@ func (s *Server) retiredRead(w http.ResponseWriter, r *http.Request, p Principal
 			} else if j.Status == store.JobCompleted && ibanUnconfirmed(j.Result) {
 				state = "iban_not_verified" // done, with CDC's warning (#453)
 			}
-			out = append(out, map[string]any{"job_id": j.ID, "status": j.Status, "state": state, "created_at": j.CreatedAt, "updated_at": j.UpdatedAt})
+			out = append(out, map[string]any{"job_id": j.ID, "status": publicJobStatus(j.Status), "state": state, "created_at": j.CreatedAt, "updated_at": j.UpdatedAt})
 		}
 		writeJSON(w, 200, map[string]any{"jobs": out})
 	}

@@ -299,12 +299,16 @@ func TestPool_FailedStepInTheErrorLog(t *testing.T) {
 // inside a submission, and the log said only "CDC refused this answer". The entry now
 // names the question by pyPSX's key, and, as pyPSX fills the province itself, says
 // the fault is pyPSX's rather than telling the person to change an answer.
+//
+// Since 2026-12-14 (owner, the ops hold) a submission's refusal of a question pyPSX fills is
+// held for pyPSX's team, never logged for the partner (TestPoolHoldsPyPSXFilledRefusal); the
+// naming is what every other step's entry still gets, so this test runs page 52's own step.
 func TestPool_RefusedQuestionIsNamed(t *testing.T) {
 	m := store.NewMemory()
-	j := seed(t, m, "submission")
+	j := seed(t, m, "personal")
 	reg := NewRegistry()
-	reg.Register("submission", func(ctx context.Context, job store.Job) error {
-		return Terminal("submission: action required in personal: " + cgp.NewValidationError("52", "Proceed_mobile", []string{"Mailing Address Province must be filled"}).Error())
+	reg.Register("personal", func(ctx context.Context, job store.Job) error {
+		return Terminal(cgp.NewValidationError("52", "Proceed_mobile", []string{"Mailing Address Province must be filled"}).Error())
 	})
 	p := New(m, reg, testConfig(), nil)
 	runUntil(t, p, func() bool { return jobStatus(m, "t1", j.ApplicationID, j.ID) == store.JobFailed })

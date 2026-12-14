@@ -645,7 +645,9 @@ func (s *Server) verifiedCommand(w http.ResponseWriter, r *http.Request, action 
 		return
 	} else {
 		for _, j := range jobs {
-			if activeJob(j.Status) {
+			// A submission held for pyPSX's team (opshold) is still being sent: the person's
+			// page refuses other steps as it does while it runs, and a second Submit gets it back.
+			if activeJob(j.Status) || (j.Step == "submission" && j.Status == store.JobWaitingPyPSX) {
 				running = &j
 				break
 			}
@@ -888,7 +890,7 @@ func (s *Server) verifiedCommand(w http.ResponseWriter, r *http.Request, action 
 		}
 		_ = json.Unmarshal(running.Payload, &cur)
 		if want, _ := payload["sub_step"].(string); running.Step == step && cur.SubStep == want {
-			writeJSON(w, 202, enqueueResp{JobID: running.ID, Step: running.Step, Status: running.Status})
+			writeJSON(w, 202, enqueueResp{JobID: running.ID, Step: running.Step, Status: publicJobStatus(running.Status)})
 			return
 		}
 		refuseRunning(w, *running)

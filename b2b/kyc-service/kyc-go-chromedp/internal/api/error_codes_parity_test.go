@@ -36,9 +36,10 @@ func TestErrorCodesAreDocumented(t *testing.T) {
 	if err != nil {
 		t.Skip("the docs site is not in this checkout")
 	}
-	// Codes no partner request can meet: pyPSX's own service-to-service token, and the
-	// operator console's test-account walk.
-	operatorOnly := map[string]bool{"PYPSX-2007": true, "PYPSX-2302": true}
+	// Codes no partner request can meet: pyPSX's own service-to-service token, the
+	// operator console's test-account walk, and the team's ops-hold routes (2026-12-14,
+	// /v1/internal/kyc/ops/*, docs/OPS_HOLD.md).
+	operatorOnly := map[string]bool{"PYPSX-2007": true, "PYPSX-2302": true, "PYPSX-2303": true}
 	for c, where := range emitted {
 		if !strings.Contains(string(internal), "`"+c+"`") {
 			t.Errorf("%s (%s) is not in docs/ERROR_CODES.md", c, where)

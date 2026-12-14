@@ -32,6 +32,7 @@ import (
 	"github.com/pypsx/kyc-go-chromedp/internal/eventmail"
 	"github.com/pypsx/kyc-go-chromedp/internal/kycstate/feed"
 	"github.com/pypsx/kyc-go-chromedp/internal/legal"
+	"github.com/pypsx/kyc-go-chromedp/internal/opshold"
 	"github.com/pypsx/kyc-go-chromedp/internal/proxy"
 	"github.com/pypsx/kyc-go-chromedp/internal/ratelimit"
 	"github.com/pypsx/kyc-go-chromedp/internal/repair"
@@ -143,6 +144,22 @@ func main() {
 	// sets 100 ms (scripts/rehearse.sh, owner 2026-12-07: a faster gate); production leaves it unset.
 	cfg.PollInterval = envDuration("KYC_WORKER_POLL_INTERVAL", cfg.PollInterval)
 	cfg.OnDeadLetter = steps.SubmissionDeadLetter(st) // a failed submission is told to the owner (2026-11-23)
+	// The silent ops hold (owner, 2026-12-14, D1 to D9; internal/opshold, docs/OPS_HOLD.md): a
+	// submission whose stop is pyPSX's to fix is held, not failed; the loop tells the team, trips
+	// the submission lane breaker, retries CDC being down, finishes replays and writes the
+	// heartbeat kyc-api's watchdog reads. KYC_OPS_HOLD=off puts the old behaviour back (every
+	// such stop fails to the person); it is an emergency switch, not a setting.
+	opsLoop := &opshold.Loop{Store: st, Build: opshold.Build(), Every: envDuration("KYC_OPS_HOLD_TICK", 30*time.Second)}
+	cfg.OpsHold = os.Getenv("KYC_OPS_HOLD") != "off"
+	if cfg.OpsHold {
+		cfg.Build = opsLoop.Build
+		cfg.HoldStaleTries = opshold.UnclassifiedTries
+		cfg.OnOpsHold = func(store.Job) { opsLoop.Nudge() }
+		cfg.Paused = (&opshold.Pauser{Store: st}).Paused // the submission lane only (guardrail 1)
+		log.Printf("ops hold: on (build %s); submissions pyPSX must fix are held and replayed, never failed to the person", opsLoop.Build)
+	} else {
+		log.Println("ops hold: OFF (KYC_OPS_HOLD=off): a submission pyPSX must fix fails to the person as before")
+	}
 	rc := steps.RuntimeConfig{
 		Store:         st,
 		Pool:          pool,
@@ -227,6 +244,7 @@ func main() {
 	// Same address and sending key as the repair summaries.
 	if to := os.Getenv("KYC_REPAIR_OWNER_EMAIL"); to != "" {
 		steps.SetOwnerAlert(autorepair.Email{Key: os.Getenv("KYC_VERIFICATION_RESEND_KEY"), From: os.Getenv("KYC_VERIFICATION_FROM"), To: to}.Notify)
+		opsLoop.Send = autorepair.Email{Key: os.Getenv("KYC_VERIFICATION_RESEND_KEY"), From: os.Getenv("KYC_VERIFICATION_FROM"), To: to}.Notify
 	}
 	// Emails made in the Email Studio for CDC's readings (owner, 2026-11-08; internal/eventmail). Only with
 	// the Studio and KYC's own sending key; the applicant's verified address comes from managed custody.
@@ -240,6 +258,9 @@ func main() {
 	// after a mid-draft stop must still give 2009 back). With no copy kept, no CDC contact.
 	steps.RestorePendingDraftProbe(ctx, rc, os.Getenv("TEST_IDS_FILE"))
 	steps.StartRuntime(ctx, rc)
+	if cfg.OpsHold {
+		go opsLoop.Run(ctx)
+	}
 	// Partner webhooks (Stage 3, internal/webhooks): changes of each application of a partner
 	// with a webhook, signed with its secret (sealed with the vault key, as kyc-api sealed it),
 	// retried for 24 hours. Needs the vault; KYC_WEBHOOKS=off stops it.

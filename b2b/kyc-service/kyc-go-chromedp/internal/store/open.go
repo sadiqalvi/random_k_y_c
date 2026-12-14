@@ -14,7 +14,7 @@ var ErrSchemaNotMigrated = errors.New("store: the database schema is not at this
 // schemaMarker is the object the newest migration adds.
 // OpenPostgres reads it to know the schema is there without running any DDL. A new
 // migration moves the marker to its own object (TestOpenPostgresSeesTheNewestMigration).
-var schemaMarker = struct{ table, column string }{"kyc_external_users", "application_id"}
+var schemaMarker = struct{ table, column string }{"kyc_ops_audit", "note"} // 0033 (the ops hold)
 
 // OpenPostgres opens a pool for an operator tool (state-backfill, cdc-walk,
 // cdcmap-release, cdc-repair, legal-sync) and runs no migration.

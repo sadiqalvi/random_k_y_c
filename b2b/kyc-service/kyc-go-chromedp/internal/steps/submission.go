@@ -39,6 +39,7 @@ import (
 	"fmt"
 	"log"
 	"maps"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -49,6 +50,7 @@ import (
 	"github.com/pypsx/kyc-go-chromedp/internal/errlog"
 	"github.com/pypsx/kyc-go-chromedp/internal/journey"
 	"github.com/pypsx/kyc-go-chromedp/internal/ledger"
+	"github.com/pypsx/kyc-go-chromedp/internal/opshold"
 	"github.com/pypsx/kyc-go-chromedp/internal/reference"
 	"github.com/pypsx/kyc-go-chromedp/internal/store"
 	"github.com/pypsx/kyc-go-chromedp/internal/worker"
@@ -466,7 +468,7 @@ func Submission(prov IdentitySessionProvider, st store.Store, h SubmissionHandle
 			// SUBMITTED on "Submit Profile" while CDC's home still showed only a
 			// saved draft.
 			if declURL == "" {
-				return r.actionRequired("submit_profile", []Problem{{Section: "submit_profile", Message: "CDC did not open its declaration after \"Submit Profile\"; nothing more was sent. A person must check the page."}})
+				return r.holdForOps("submit_profile", []Problem{{Section: "submit_profile", Message: "CDC did not open its declaration after \"Submit Profile\"; nothing more was sent. A person must check the page."}})
 			}
 			name := strings.TrimSpace(p.ApplicantName)
 			if name == "" {
@@ -484,8 +486,9 @@ func Submission(prov IdentitySessionProvider, st store.Store, h SubmissionHandle
 				return err
 			}
 			if !brokerHome(after, app).HasSubmittedApplication() && !after.HasSubmittedApplication() {
-				setJobResult(ctx, st, job.ID, mustJSON(map[string]any{"ok": false, "next": "check", "detail": "CDC took the declaration, but its home does not show the application as submitted yet. pyPSX did not mark it submitted; check CDC's status."}))
-				return worker.Terminal("submission: CDC's home does not show the application after the declaration")
+				// pyPSX's team checks it (owner, 2026-12-14): the person can do nothing, and a
+				// replay reads home first (D9), so it is never sent twice.
+				return r.holdForOps("submit_profile", []Problem{{Section: "submit_profile", Message: "CDC took the declaration, but its home does not show the application as submitted yet. pyPSX did not mark it submitted; check CDC's status."}})
 			}
 			r.markSubmitted()
 			return r.finish("submitted to CDC with the broker request")
@@ -576,7 +579,7 @@ func (r *runner) page(section string, h worker.Handler, raw json.RawMessage, ext
 	body := map[string]any{}
 	if len(raw) > 0 {
 		if err := json.Unmarshal(raw, &body); err != nil {
-			return r.actionRequired(section, []Problem{{Section: section, Message: "saved answers are not valid JSON"}})
+			return r.holdForOps(section, []Problem{{Section: section, Message: "saved answers are not valid JSON"}})
 		}
 	}
 	for k, v := range extra {
@@ -659,6 +662,13 @@ func (r *runner) actionRequired(section string, probs []Problem) error {
 // report H53): the result carries it as "reason", and the worker's error log entry
 // gets it instead of the generic "refused".
 func (r *runner) actionRequiredKind(section, kind string, probs []Problem) error {
+	// CDC refused a question the person never answers (pyPSX or CDC fills it): pyPSX's to
+	// fix, so held for the team, never put to the person (owner, 2026-12-14; #525).
+	if kind == "" {
+		if f, ok := pyPSXFilled(probs); ok {
+			return r.holdFault(section, opshold.FaultPyPSXField, f, probs)
+		}
+	}
 	msgs := make([]string, 0, len(probs))
 	for _, p := range probs {
 		msgs = append(msgs, p.Message)
@@ -679,6 +689,52 @@ func (r *runner) actionRequiredKind(section, kind string, probs []Problem) error
 	}
 	return worker.Terminal("submission: action required in " + section + ": " + strings.Join(msgs, "; "))
 }
+
+// pyPSXFilled: every problem is CDC refusing a question the person never answers (pyPSX or
+// CDC fills it, errlog.RefusedField). field is the first one's: pyPSX's key and CDC's page.
+func pyPSXFilled(probs []Problem) (field errlog.Refusal, ok bool) {
+	for i, p := range probs {
+		r, found := errlog.RefusedField(errors.New(p.Message))
+		if !found || !r.PyPSXFills {
+			return errlog.Refusal{}, false
+		}
+		if i == 0 {
+			field = r
+		}
+	}
+	return field, len(probs) > 0
+}
+
+// holdForOps stops the job for pyPSX's team (internal/opshold, owner 2026-12-14): a stop the
+// person cannot fix (pyPSX's code or setup, or a CDC answer only the team can read). Unlike
+// actionRequired, nothing reaches the person or the partner: no "action required" on the
+// application, no last error, no error-log entry. The worker holds the job (WAITING_PYPSX),
+// the person reads "being sent", and the team replays it after the fix. The result keeps the
+// problems for the team; the job's partner view never shows it (api jobStatus).
+func (r *runner) holdForOps(section string, probs []Problem) error {
+	return r.holdFault(section, opshold.FaultInternal, errlog.Refusal{}, probs)
+}
+
+func (r *runner) holdFault(section, fault string, field errlog.Refusal, probs []Problem) error {
+	msgs := make([]string, 0, len(probs))
+	for _, p := range probs {
+		msgs = append(msgs, p.Message)
+	}
+	r.log("held for pyPSX in %s (%s): %s", section, fault, strings.Join(msgs, "; "))
+	setJobResult(r.ctx, r.st, r.job.ID, mustJSON(map[string]any{
+		"ok": false, "sub_step": "submission", "phase": r.cur, "completed": r.done,
+		"held_for_ops": true, "fault": fault, "section": section, "problems": probs,
+	}))
+	page := section
+	if m := reCDCPage.FindStringSubmatch(strings.Join(msgs, " ")); m != nil {
+		page = m[1]
+	}
+	return &opshold.HoldError{Fault: fault, Section: section, Page: page, Field: field.Field,
+		Reason: "submission: held for pyPSX in " + section + ": " + strings.Join(msgs, "; ")}
+}
+
+// reCDCPage is CDC's page in pyPSX's own validation prefix ("cgp validation 52/...").
+var reCDCPage = regexp.MustCompile(`cgp validation (\d+)/`)
 
 // readHome reads CDC's home (resume state) on the applicant's session.
 func (r *runner) readHome() (cgp.ResumeState, error) {
@@ -737,7 +793,7 @@ func (r *runner) documents(resolve bool) error {
 	defer release()
 	docSess, ok := sess.(cgp.DocumentSession)
 	if !ok {
-		return worker.Terminal("submission: session does not support document uploads")
+		return r.holdForOps("documents", []Problem{{Section: "documents", Message: "the CDC session does not support document uploads"}})
 	}
 	flow := cgp.DocumentsFlow{S: docSess}
 	hubURL := cgp.HubPath
@@ -772,7 +828,7 @@ func (r *runner) documents(resolve bool) error {
 	for _, doc := range saved {
 		pageID := cgp.DocumentPages[doc.Kind]
 		if pageID == "" {
-			return r.actionRequired("documents", []Problem{{Section: "documents", Field: doc.Kind, Message: "unknown document kind " + doc.Kind}})
+			return r.holdForOps("documents", []Problem{{Section: "documents", Field: doc.Kind, Message: "unknown document kind " + doc.Kind}})
 		}
 		// Checked before CDC's copy is deleted (2026-10-30: a CNIC back PDF was
 		// refused after CDC's file had been deleted, leaving none on CDC).
@@ -965,8 +1021,7 @@ func (r *runner) sendCorrections(declaration worker.Handler, d store.Draft) (boo
 	if mine := brokerHome(after, r.app); mine.HasDiscrepancy() || anyTBR(mine) {
 		// What CDC does after the corrected profile is sent was never read live: if it
 		// keeps the notes, a person looks (and the 30-minute status scan reads home again).
-		setJobResult(r.ctx, r.st, r.job.ID, mustJSON(map[string]any{"ok": false, "next": "check", "detail": "CDC took the declaration but its home still lists the corrections. pyPSX marked nothing; check CDC's status."}))
-		return false, worker.Terminal("submission: CDC's home still lists the corrections after the declaration")
+		return false, r.holdForOps("corrections", []Problem{{Section: "corrections", Message: "CDC took the declaration but its home still lists the corrections. pyPSX marked nothing; check CDC's status."}})
 	}
 	r.markSubmitted()
 	return true, nil
@@ -1012,7 +1067,7 @@ func (r *runner) submitProfile(d store.Draft, notSubmitted bool) (string, error)
 		if home, herr := r.readHome(); herr == nil && home.HasSubmittedApplication() && notSubmitted {
 			alertOwner(r.ctx, "pyPSX KYC: CDC submitted an application on \"Submit Asset Class\"",
 				"An applicant's run pressed the document hub's \"Submit Asset Class\". CDC did not open the broker page (62), and its home now shows the application as submitted, so the broker request and the risk answers were not sent. The run stopped for a person.\n\nPlease check that application on CDC by hand and give a new CNIC for testing (owner, 2026-10-31).")
-			return "", r.actionRequired("asset_class", []Problem{{Section: "asset_class", Message: "CDC submitted the application when \"Submit Asset Class\" was pressed, without the broker page; the broker request was not sent. A person must check it on CDC."}})
+			return "", r.holdForOps("asset_class", []Problem{{Section: "asset_class", Message: "CDC submitted the application when \"Submit Asset Class\" was pressed, without the broker page; the broker request was not sent. A person must check it on CDC."}})
 		}
 		if e := classify(err); worker.IsTerminal(e) {
 			return "", r.actionRequired("asset_class", []Problem{{Section: "asset_class", Message: e.Error()}})
@@ -1025,7 +1080,7 @@ func (r *runner) submitProfile(d store.Draft, notSubmitted bool) (string, error)
 	}
 	broker, ok := reference.BrokerByCode(r.app.BrokerCode)
 	if !ok {
-		return "", r.actionRequired("asset_class", []Problem{{Section: "asset_class", Message: "the application's broker is not configured"}})
+		return "", r.holdForOps("asset_class", []Problem{{Section: "asset_class", Message: "the application's broker is not configured"}})
 	}
 	r.log("page 62 read: %s", schemaShape(items))
 	if sentRequestView(items) && notSubmitted {
@@ -1051,14 +1106,14 @@ func (r *runner) submitProfile(d store.Draft, notSubmitted bool) (string, error)
 			}
 		}
 		r.log("page 62 shows the broker request recorded and offers no declaration (dialogs=%s)", strings.Join(slugs, ","))
-		return "", r.actionRequired("asset_class", []Problem{{Section: "asset_class", Message: "CDC shows the broker request as already sent. pyPSX does not send updates to it yet, so nothing was pressed.", Ref: "known-issues #258"}})
+		return "", r.holdForOps("asset_class", []Problem{{Section: "asset_class", Message: "CDC shows the broker request as already sent. pyPSX does not send updates to it yet, so nothing was pressed.", Ref: "known-issues #258"}})
 	}
 	if sentRequestView(items) {
-		return "", r.actionRequired("asset_class", []Problem{{Section: "asset_class", Message: "CDC shows the broker request as already sent and the application submitted. pyPSX does not send updates to it yet, so nothing was pressed.", Ref: "known-issues #258"}})
+		return "", r.holdForOps("asset_class", []Problem{{Section: "asset_class", Message: "CDC shows the broker request as already sent and the application submitted. pyPSX does not send updates to it yet, so nothing was pressed.", Ref: "known-issues #258"}})
 	}
 	category, categoryCode, ok := categoryItem(items)
 	if !ok {
-		return "", r.actionRequired("asset_class", []Problem{{Section: "asset_class", Message: "CDC's broker request offers no \"Both Conventional & Shariah Compliant\" category, so nothing was sent. pyPSX's team checks it."}}) // page 62
+		return "", r.holdForOps("asset_class", []Problem{{Section: "asset_class", Message: "CDC's broker request offers no \"Both Conventional & Shariah Compliant\" category, so nothing was sent. pyPSX's team checks it."}}) // page 62
 	}
 	answers := cgp.BrokerTagAnswers{
 		AssetClass: "SM", IntermediaryCategory: categoryCode, CategoryItem: category, BrokerCode: broker.Code, IntermediaryCode: broker.IntermediaryID,

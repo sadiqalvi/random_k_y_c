@@ -75,7 +75,7 @@ func (s *Server) queuePage50Read(ctx context.Context, a store.Application) bool 
 		return false
 	}
 	for _, j := range jobs {
-		if activeJob(j.Status) || j.Status == store.JobWaitingCDC {
+		if activeJob(j.Status) || store.JobHeld(j.Status) {
 			return false
 		}
 		if j.Step == "identity" && feed.Page50ReadSubStep(j.Payload) && time.Since(j.CreatedAt) < page50ReadEvery {

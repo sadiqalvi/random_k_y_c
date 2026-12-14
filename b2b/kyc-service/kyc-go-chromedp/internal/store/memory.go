@@ -23,7 +23,10 @@ type Memory struct {
 	// partner: partner settings and webhooks (partner_settings.go, migration 0030).
 	partner *memSettings
 	// unbound: applications started without a CNIC (unbound.go, migration 0032).
-	unbound       *memUnbound
+	unbound *memUnbound
+	// opsHolds: each held submission's hold record, by job id (ops_hold.go, migration 0033).
+	opsHolds      map[string]*OpsHold
+	opsAudit      []OpsAudit
 	agentSchedule *AgentSchedule
 	agentRuns     map[string]AgentRun
 	mu            sync.Mutex

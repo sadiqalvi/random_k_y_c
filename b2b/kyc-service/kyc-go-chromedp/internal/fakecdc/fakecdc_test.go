@@ -533,3 +533,42 @@ func TestFake_MailingProvinceFollowsTheCity(t *testing.T) {
 		t.Fatalf("no mailing city: taken as before: %v", r)
 	}
 }
+
+// Journey 16's switch (the ops hold, owner 2026-12-14): with NoProvinceAnswer the city's
+// lookup answers nothing for that CNIC, so 52.2 stays refused; turned off, it answers again.
+func TestFake_NoProvinceAnswer(t *testing.T) {
+	s := quiet(New(nil))
+	s.ProvinceDelay = 0
+	c := registered(t, s, ASN)
+	lookup := func() string {
+		t.Helper()
+		res, err := c.c.PostForm(c.srv.URL+"/cdc/wwv_flow.ajax", url.Values{"p_request": {"APPLICATION_PROCESS=GET_PROVINCE"}, "p_instance": {c.ctx["instance"].(string)},
+			"p_arg_names": {"P52_CURRENT_MAILING_CITY"}, "p_arg_values": {"0133"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		var out struct {
+			Item []struct{ ID, Value string } `json:"item"`
+		}
+		_ = json.NewDecoder(res.Body).Decode(&out)
+		for _, it := range out.Item {
+			if it.ID == "P52_CURRENT_MAILING_PROVINCE_CODE" {
+				return it.Value
+			}
+		}
+		return ""
+	}
+	s.mu.Lock()
+	s.account(cnic).Scenario.NoProvinceAnswer = true
+	s.mu.Unlock()
+	if got := lookup(); got != "" {
+		t.Fatalf("the lookup answered %q with the switch on", got)
+	}
+	s.mu.Lock()
+	s.account(cnic).Scenario.NoProvinceAnswer = false
+	s.mu.Unlock()
+	if got := lookup(); got == "" {
+		t.Fatal("the lookup answers nothing with the switch off")
+	}
+}

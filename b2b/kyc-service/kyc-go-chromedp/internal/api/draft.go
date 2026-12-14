@@ -160,6 +160,13 @@ func (s *Server) deleteDraftDocument(w http.ResponseWriter, r *http.Request) {
 func (s *Server) submitApplication(w http.ResponseWriter, r *http.Request) {
 	principal, _ := principalFrom(r)
 	applicationID := chi.URLParam(r, "id")
+	// A submission held for pyPSX's team (internal/opshold, owner 2026-12-14) is still being
+	// sent: a second Submit gets it back, whatever the draft says now, as a second press
+	// while it runs would. Nothing new is queued.
+	if held := s.heldSubmission(r.Context(), principal.Tenant, applicationID); held != nil {
+		writeJSON(w, http.StatusAccepted, enqueueResp{JobID: held.ID, Step: held.Step, Status: publicJobStatus(held.Status)})
+		return
+	}
 	if err := journey.Gate(cdcmap.WithSnapshot(r.Context(), s.activeCDCMap(r.Context())), s.st, principal.Tenant, applicationID); err != nil {
 		if errors.Is(err, journey.ErrMappingRequired) || errors.Is(err, journey.ErrUnanswered) {
 			writeErr(w, 422, "PYPSX-2423", err.Error())

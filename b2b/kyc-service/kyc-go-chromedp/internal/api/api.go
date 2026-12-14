@@ -705,6 +705,14 @@ func (s *Server) enqueueNamedStep(w http.ResponseWriter, r *http.Request, step s
 		payload = []byte("{}")
 	}
 	s.touch(r.Context(), p.Tenant, id)
+	// A submission held for pyPSX's team (opshold) is still being sent: submitting again
+	// returns it, as a second press while it runs would (owner, 2026-12-14).
+	if step == "submission" {
+		if held := s.heldSubmission(r.Context(), p.Tenant, id); held != nil {
+			writeJSON(w, http.StatusAccepted, enqueueResp{JobID: held.ID, Step: step, Status: publicJobStatus(held.Status)})
+			return
+		}
+	}
 	payload, err := s.parkPassword(r.Context(), p.Tenant, id, payload)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, "PYPSX-2901", "could not secure the CGP password")
@@ -720,7 +728,7 @@ func (s *Server) enqueueNamedStep(w http.ResponseWriter, r *http.Request, step s
 	if step == "submission" {
 		s.submissionEmail(r.Context(), p.Tenant, id)
 	}
-	writeJSON(w, http.StatusAccepted, enqueueResp{JobID: j.ID, Step: step, Status: j.Status})
+	writeJSON(w, http.StatusAccepted, enqueueResp{JobID: j.ID, Step: step, Status: publicJobStatus(j.Status)})
 }
 
 func (s *Server) enqueueResume(w http.ResponseWriter, r *http.Request) {
@@ -1010,8 +1018,11 @@ type jobStatusResp struct {
 	// A failed submission, in the secure fields' model only (partner report H52,
 	// 2026-11-23): the error log's kind and the sentence the review section shows,
 	// never the job's own error text.
-	Kind      string    `json:"kind,omitempty"`
-	Message   string    `json:"message,omitempty"`
+	Kind    string `json:"kind,omitempty"`
+	Message string `json:"message,omitempty"`
+	// Notice: the hosted page's calm line for a submission still on its way after
+	// opshold.LongWait (D4, owner 2026-12-14; pageJob).
+	Notice    string    `json:"notice,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
 }
@@ -1029,7 +1040,59 @@ func publicJobError(e string) string {
 	return reJobErrorPrefix.ReplaceAllString(strings.TrimSpace(e), "")
 }
 
+// publicJobStatus is a job's status as a partner and the person read it: a submission held
+// for pyPSX's team (WAITING_PYPSX, internal/opshold) reads as running (owner, 2026-12-14:
+// the person and the partner never see a pyPSX fault).
+func publicJobStatus(status string) string {
+	if status == store.JobWaitingPyPSX {
+		return store.JobClaimed
+	}
+	return status
+}
+
+// publicJob is a stored job as a partner's raw read shows it: a submission held for pyPSX's
+// team reads as running, without its error or the team's result (jobStatus's rule, for the
+// routes that answer the stored row itself).
+func publicJob(j store.Job) store.Job {
+	if j.Status != store.JobWaitingPyPSX {
+		return j
+	}
+	v := jobStatus(j)
+	j.Status, j.LastError, j.Result = v.Status, "", string(v.Result)
+	return j
+}
+
+// heldSubmission is the application's submission held for pyPSX's team, if it has one.
+func (s *Server) heldSubmission(ctx context.Context, tenant, id string) *store.Job {
+	jobs, err := s.st.ListJobs(ctx, tenant, id)
+	if err != nil {
+		return nil
+	}
+	for i, j := range jobs {
+		if j.Step == "submission" && j.Status == store.JobWaitingPyPSX {
+			return &jobs[i]
+		}
+	}
+	return nil
+}
+
+// jobNow is the clock pageJob's long-wait line reads (tests move it).
+var jobNow = time.Now
+
 func jobStatus(j store.Job) jobStatusResp {
+	if j.Status == store.JobWaitingPyPSX {
+		// Held for pyPSX's team: shown as a send in progress. Its error and its result (the
+		// team's: the fault and the problems) never leave pyPSX; only where the send is.
+		var res struct {
+			SubStep   string   `json:"sub_step"`
+			Phase     string   `json:"phase"`
+			Completed []string `json:"completed"`
+		}
+		_ = json.Unmarshal([]byte(j.Result), &res)
+		progress, _ := json.Marshal(map[string]any{"ok": false, "sub_step": res.SubStep, "phase": res.Phase, "completed": res.Completed})
+		return jobStatusResp{JobID: j.ID, Step: j.Step, Status: publicJobStatus(j.Status), Attempts: j.Attempts,
+			Result: progress, CreatedAt: j.CreatedAt, UpdatedAt: j.UpdatedAt}
+	}
 	resp := jobStatusResp{
 		JobID:     j.ID,
 		Step:      j.Step,
@@ -1239,6 +1302,9 @@ func (s *Server) adminGetApplication(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	jobs, _ := s.st.ListJobs(r.Context(), p.Tenant, id)
+	for i := range jobs {
+		jobs[i] = publicJob(jobs[i])
+	}
 	writeJSON(w, http.StatusOK, map[string]any{"application": a, "jobs": jobs})
 }
 

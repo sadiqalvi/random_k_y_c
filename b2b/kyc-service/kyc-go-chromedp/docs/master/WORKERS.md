@@ -24,6 +24,7 @@
 | `cmd/kyc-master` | Command kyc-master writes the generated half of the KYC master file (docs/KYC_MASTER.md, owner 2026-11-21: "every function every worker, every error log, map question changes"): docs/master/FUNCTIONS.md, TESTS.md, WOR... |
 | `cmd/legal-sync` | Command legal-sync reads the legal documents from the owner's GitHub repo once and stores them. |
 | `cmd/localbench` | Command localbench compares the Go worker's browser machinery with the Python worker's, on this machine, against a local CDC-like test site — no CDC traffic. |
+| `cmd/ops-hold` | ops-hold is pyPSX's team's tool for submissions held for pyPSX (internal/opshold; owner, 2026-12-14, D5): a submission whose stop is pyPSX's to fix is held instead of failing, the person and the partner read "Sending ... |
 | `cmd/probe-flow` | Command probe-flow is a READ-ONLY capture of what a logged-in applicant sees: the page login lands on, home, and every page-50 sub-step. |
 | `cmd/repair-shadow` | repair-shadow runs one free-only synthetic diagnosis and records safe telemetry. |
 | `cmd/server` | Command server is the lean KYC HTTP service (SOP-12 §5). |
@@ -71,16 +72,18 @@ Each `go` statement in a command's `main`, with the comment above it.
 | `cmd/devservice` | `func() {` | main.go:28 | — |
 | `cmd/disposable` | `p.sweep` | livepanel.go:50 | ptrb renders a *bool as verified/not/unknown for logs. |
 | `cmd/localbench` | `func(i int) { defer wg.Done(); f(i) }(i)` | main.go:168 | — |
-| `cmd/worker` | `vaultSweeper` | main.go:180 | vaultSweeper periodically erases credentials past their TTL (defence-in-depth beside the vault's per-read expiry check). |
-| `cmd/worker` | `documentSweeper` | main.go:191 | documentSweeper deletes uploaded documents past their keep date. |
-| `cmd/worker` | `func() { defer close(done); scheduler.Run(ctx) }()` | main.go:223 | The synthetic agent scheduler: runs the scheduled agent runs until shutdown. |
-| `cmd/worker` | `webhooks.Run` | main.go:256 | Partner webhooks (Stage 3, internal/webhooks): changes of each application of a partner with a webhook, signed with its secret (sealed with the vault key, as kyc-api sealed it), retried for 24 hours. |
-| `cmd/worker` | `sweepUnbound` | main.go:262 | sweepUnbound deletes applications that waited past their 24 hours for a CNIC, once at start and then every interval; an error is logged and the next tick tries again. |
-| `cmd/worker` | `func() {` | main.go:288 | One read-only walk of the test accounts right after a map release. |
-| `cmd/worker` | `steps.RunWeeklyDraftProbe` | main.go:307 | The weekly draft probe on test account 2009 (Phase B2, steps/draft_probe_weekly.go; owner H13, HOSTED_ROADMAP.md Step 5). |
-| `cmd/worker` | `steps.RunDailyCDCWalk` | main.go:318 | Test accounts: the admin dashboard's (database, vault key) and/or TEST_IDS_FILE; the walk reports when it has none. |
-| `cmd/worker` | `steps.RunTestCodeRuns` | main.go:324 | The owner's email and SMS code runs from the admin page (owner, 2026-11-23; steps/test_code_runs.go): with the database and the vault key. |
-| `cmd/worker` | `legal.Run` | main.go:331 | pyPSX's legal documents, from the owner's GitHub repo, weekly (owner, 2026-11-07). |
-| `cmd/worker` | `runlog.Run` | main.go:342 | Every person's runs (the run log), reviewed by Gemini every KYC_RUN_LOG_REVIEW_HOURS (owner, 2026-11-07). |
-| `cmd/worker` | `runner.Run` | main.go:358 | Autonomous repair (AUTONOMOUS_REPAIR_PLAN phases 4-7), opt-in. |
+| `cmd/server` | `wd.Run` | main.go:165 | The ops hold's watchdog (owner, 2026-12-14; internal/opshold): kyc-api tells the team when a submission has waited 15 minutes with no live worker, once per outage, because a dead worker cannot tell it. |
+| `cmd/worker` | `vaultSweeper` | main.go:197 | vaultSweeper periodically erases credentials past their TTL (defence-in-depth beside the vault's per-read expiry check). |
+| `cmd/worker` | `documentSweeper` | main.go:208 | documentSweeper deletes uploaded documents past their keep date. |
+| `cmd/worker` | `func() { defer close(done); scheduler.Run(ctx) }()` | main.go:240 | The synthetic agent scheduler: runs the scheduled agent runs until shutdown. |
+| `cmd/worker` | `opsLoop.Run` | main.go:262 | The draft probe's restore at start (Phase B2, owner 2026-12-07, ERRATA §4o O10): a sealed copy a stopped run left on test account 2009 is put back now, before the job lanes and the walk start, with KYC_CDC_DRAFT_PROB... |
+| `cmd/worker` | `webhooks.Run` | main.go:277 | Partner webhooks (Stage 3, internal/webhooks): changes of each application of a partner with a webhook, signed with its secret (sealed with the vault key, as kyc-api sealed it), retried for 24 hours. |
+| `cmd/worker` | `sweepUnbound` | main.go:283 | sweepUnbound deletes applications that waited past their 24 hours for a CNIC, once at start and then every interval; an error is logged and the next tick tries again. |
+| `cmd/worker` | `func() {` | main.go:309 | One read-only walk of the test accounts right after a map release. |
+| `cmd/worker` | `steps.RunWeeklyDraftProbe` | main.go:328 | The weekly draft probe on test account 2009 (Phase B2, steps/draft_probe_weekly.go; owner H13, HOSTED_ROADMAP.md Step 5). |
+| `cmd/worker` | `steps.RunDailyCDCWalk` | main.go:339 | Test accounts: the admin dashboard's (database, vault key) and/or TEST_IDS_FILE; the walk reports when it has none. |
+| `cmd/worker` | `steps.RunTestCodeRuns` | main.go:345 | The owner's email and SMS code runs from the admin page (owner, 2026-11-23; steps/test_code_runs.go): with the database and the vault key. |
+| `cmd/worker` | `legal.Run` | main.go:352 | pyPSX's legal documents, from the owner's GitHub repo, weekly (owner, 2026-11-07). |
+| `cmd/worker` | `runlog.Run` | main.go:363 | Every person's runs (the run log), reviewed by Gemini every KYC_RUN_LOG_REVIEW_HOURS (owner, 2026-11-07). |
+| `cmd/worker` | `runner.Run` | main.go:379 | Autonomous repair (AUTONOMOUS_REPAIR_PLAN phases 4-7), opt-in. |
 

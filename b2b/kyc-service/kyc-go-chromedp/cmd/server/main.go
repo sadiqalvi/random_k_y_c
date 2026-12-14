@@ -22,7 +22,9 @@ import (
 
 	"github.com/pypsx/kyc-go-chromedp/internal/api"
 	"github.com/pypsx/kyc-go-chromedp/internal/auth"
+	"github.com/pypsx/kyc-go-chromedp/internal/autorepair"
 	"github.com/pypsx/kyc-go-chromedp/internal/custody"
+	"github.com/pypsx/kyc-go-chromedp/internal/opshold"
 	"github.com/pypsx/kyc-go-chromedp/internal/steps"
 	"github.com/pypsx/kyc-go-chromedp/internal/store"
 	"github.com/pypsx/kyc-go-chromedp/internal/vault"
@@ -151,6 +153,17 @@ func main() {
 	}
 	if err := srv.ConfigureManagedFromEnv(); err != nil {
 		log.Fatal(err)
+	}
+	// The ops hold's watchdog (owner, 2026-12-14; internal/opshold): kyc-api tells the team when a
+	// submission has waited 15 minutes with no live worker, once per outage, because a dead worker
+	// cannot tell it. Needs the shared database (the worker's heartbeat is there).
+	if _, ok := st.(*store.Postgres); ok && os.Getenv("KYC_OPS_HOLD") != "off" {
+		wd := &opshold.Watchdog{Store: st, Every: envDuration("KYC_OPS_WATCHDOG_TICK", time.Minute)}
+		if to := os.Getenv("KYC_REPAIR_OWNER_EMAIL"); to != "" {
+			wd.Send = autorepair.Email{Key: os.Getenv("KYC_VERIFICATION_RESEND_KEY"), From: os.Getenv("KYC_VERIFICATION_FROM"), To: to}.Notify
+		}
+		go wd.Run(ctx)
+		log.Println("ops hold: watchdog on (a submission waiting 15 minutes with no live worker is told once)")
 	}
 	addr := env("KYC_ADDR", ":8088")
 	h := &http.Server{Addr: addr, Handler: srv.Router(), ReadHeaderTimeout: 5 * time.Second}

@@ -21,6 +21,7 @@ import (
 
 	"github.com/pypsx/kyc-go-chromedp/internal/cgp"
 	"github.com/pypsx/kyc-go-chromedp/internal/ledger"
+	"github.com/pypsx/kyc-go-chromedp/internal/opshold"
 	"github.com/pypsx/kyc-go-chromedp/internal/store"
 	"github.com/pypsx/kyc-go-chromedp/internal/worker"
 )
@@ -56,6 +57,10 @@ func StatusScan(prov IdentitySessionProvider, st store.Store) worker.Handler {
 	return func(ctx context.Context, job store.Job) error {
 		var p payload
 		_ = json.Unmarshal(job.Payload, &p)
+		var mode struct {
+			SubStep string `json:"sub_step"`
+		}
+		_ = json.Unmarshal(job.Payload, &mode)
 		app, err := st.GetApplication(ctx, job.Tenant, job.ApplicationID)
 		if err != nil {
 			return worker.Terminal("status_scan: application not found")
@@ -82,6 +87,9 @@ func StatusScan(prov IdentitySessionProvider, st store.Store) worker.Handler {
 		state, err := cgp.ParseHome(html, instance)
 		if err != nil {
 			return classify(err)
+		}
+		if mode.SubStep == opshold.ReplayCheckSubStep {
+			return replayCheck(ctx, st, job, app, state)
 		}
 		profiles := []string{} // CDC's profile card(s): "Discrepant" asks for corrections (cgp.NotesOpen)
 		for _, d := range state.ProfileDrafts {
@@ -111,6 +119,27 @@ func StatusScan(prov IdentitySessionProvider, st store.Store) worker.Handler {
 		recordBrokerRequest(ctx, st, sess, instance, job, app, state)
 		return st.UpdateProgress(ctx, job.Tenant, job.ApplicationID, "status:"+strings.ToLower(firstNonEmpty(string(verdict), "under_review")))
 	}
+}
+
+// replayCheck is the read of CDC's home a replay of a held submission needs first (owner,
+// 2026-12-14, D9; internal/opshold). It records what home shows (the canonical truth), and
+// when home already shows the application sent to its broker (submitted, the broker request
+// on it), marks it submitted as the submission runner would have; result "submitted" tells
+// opshold.Loop to close the hold instead of sending again. Nothing else: no status move to
+// under review, no broker-request read, no progress change for an application not sent.
+func replayCheck(ctx context.Context, st store.Store, job store.Job, app store.Application, home cgp.ResumeState) error {
+	recordCDC(ctx, st, job.Tenant, job.ApplicationID, home)
+	mine := brokerHome(home, app)
+	sent := mine.HasSubmittedApplication() && brokerTagged(mine)
+	if sent {
+		if moved, err := st.TransitionStatus(ctx, job.Tenant, job.ApplicationID, ledger.Submitted); err == nil && moved {
+			log.Printf("[status] application %s -> SUBMITTED (CDC's home read before a replay)", job.ApplicationID)
+		}
+		_ = st.SetLastError(ctx, job.Tenant, job.ApplicationID, "")
+		_ = st.UpdateProgress(ctx, job.Tenant, job.ApplicationID, "submitted")
+	}
+	setJobResult(ctx, st, job.ID, mustJSON(map[string]any{"ok": true, "sub_step": opshold.ReplayCheckSubStep, "submitted": sent}))
+	return nil
 }
 
 // InterpretHomeStatus maps home's applications table to a terminal ledger status
