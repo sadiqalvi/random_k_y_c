@@ -6,12 +6,52 @@ for KYC; it goes back there with the code when the product is final.
 
 | When (PKT) | Commit | Image | What |
 |---|---|---|---|
+| 2026-12-14 15:07 | `de6b04f` (PR #10) | `7ced04d0ec0a`; rollback `prev` `6c407169dbdb` | CDC's status and remarks reach partners and the hosted page without HTML codes ("Validated/ Approved", #537); checked that after Submit the person sees "being submitted" until CDC has it, kept by two tests (#538) |
 | 2026-12-13 15:05 | `413787e` (PR #9) | `6c407169dbdb`; rollback `prev` `07c98b265777` | A submitted application's CDC status is read when someone opens it, at most every 10 minutes, any day (#534); the status lane has two workers; the nightly correction-path alert is told once and weekly, not nightly (#535); the nightly checks never write to an account listed as submitted (#536) |
 | 2026-12-10 16:06 | `70e2b72` (PR #8) | `07c98b265777`; rollback `prev` `18a661f78082` | A note CDC keeps listing after the corrected profile was sent is history: CDC's profile card decides (#533) |
 | 2026-12-10 10:06 | `a47ddf7` (PRs #5, #6) | `18a661f78082`; rollback `prev` `ed3dff09d551` | Corrections are sent from pyPSX while CDC asks for them, and 7009's nightly walk presses the hub's Submit Update read-only (#531); a partner's link opens the person's page on any device for the application they passed the email code for (#532) |
 | 2026-12-09 22:24 | `5f7cb0f` (PR #2) | `ed3dff09d551`; rollback `prev` `0ab58c557f26` | An application CDC asks to correct stays off the brokers' desks (#529); CDC's `\u` escapes read (#530) |
 | 2026-12-09 21:16 | `c15df8d` (PR #1) | `0ab58c557f26`; rollback `prev` `167985474bd6` | A correction CDC lists now is open (#527, owner, replacing D9); the webhook status agrees; GET by the pre-CNIC id names the resolved id on sealed applications (#528) |
 | 2026-12-09 17:19 | `6be9d6d` (pypsx-cleaned `0b912156`) | `pypsx-kyc:prod` `167985474bd6`; rollback `pypsx-kyc:prev` `f597ff4f4d45` | The mailing-province fix (known-issues #525) and the error log naming a refused question (#526) |
+
+## 2026-12-14 15:07 PKT: `de6b04f`
+
+Asked by the owner in the chat (2026-12-14: "fix the above issue", answering "Should I fix the CDC status text
+in random_k_y_c and deploy it before your test?"; and "check the logs and confirm" whether the application
+reopening on the form after Submit was already fixed).
+
+- #537: test3's read of `b4931fa1` (approved by CDC 2026-12-14 13:26 PKT) gave `cdc_status`
+  "Validated&#x2F; Approved". Only that row (and its canonical state's copy) held an HTML code, read across
+  every KYC table. Fixed: home rows decoded when read, saved texts decoded when loaded; no data change.
+- #538: checked, not a fault. nginx and `kyc_jobs` for `b4931fa1` on 12-09: sends at 14:13 (failed 14:14,
+  province), 17:32 (failed 17:35, a document), 17:38 (sent 17:42); both reopenings of the form (14:15,
+  17:37) followed a failed send. Two tests now keep the being-submitted screen.
+
+Checks: pre-live gate on `189ec1c` PASS (1231 tests passed, 5 skipped, Postgres included; 440 ledger
+tests; CDC contract); PR #10's KYC CI and the rehearsal's four shards with `rehearsal-ok`. `de6b04f` is
+its merge, with the same tree.
+
+By `DEPLOY_SINGAPORE.md`:
+- Step 2: both containers on `6c407169dbdb`, unfinished jobs 0, active map `d94da6a0e1ce`, last walk
+  04:15 PKT.
+- Step 3: backup "done." (the day's MEGA upload had gone).
+- Step 4: "files with CR: 0".
+- Step 5: `pypsx-kyc:prev` and `prev-202612141003` = `6c407169dbdb`; built `pypsx-kyc:prod` `7ced04d0ec0a`.
+- Step 6: kyc-api log archived (`kyc-api-20261214T100646Z-6c407169dbdb`, 6 lines), recreated 15:06:48 PKT:
+  "KYC open to 1 partner(s) only", "listening on :8088".
+- Step 7: unfinished jobs 0; kyc-worker log archived (`kyc-worker-20261214T100707Z-6c407169dbdb`, 730
+  lines), recreated 15:07:09 with `--init`. No map page changed.
+
+Checks a to c: both on `7ced04d0ec0a`, "same image", worker `init=true`; `lane post-submit-status
+workers=2`; "CDC map: the shipped map is active", the daily walk, run-log review, repair agent and weekly
+draft probe enabled, no Fatal or panic; active map `d94da6a0e1ce`.
+
+From outside: hosted page 200, `/` 404, run-log 404, seal-key 404, `registration.924a6da8e5e4.js` 200,
+`POST brokerapi.pypsx.com/v1/kyc/applications` 401, `broker.pypsx.com/health` 200. test3's key reads
+`b4931fa1` as `approved` | `Validated/ Approved` | `Approval Pending at Intermediary`.
+
+Docs: no partner-facing page described the codes; docs.pypsx.com, the dashboard's Documentation page and
+`/openapi.json` need no change.
 
 ## 2026-12-13 15:05 PKT: `413787e`
 
