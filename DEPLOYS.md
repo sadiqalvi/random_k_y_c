@@ -6,6 +6,7 @@ for KYC; it goes back there with the code when the product is final.
 
 | When (PKT) | Commit | Image | What |
 |---|---|---|---|
+| 2026-12-14 22:58 | `dea9570` (PR #12) | `588f5ec57c43`; rollback `prev` `7ced04d0ec0a` | The silent ops hold (#539, owner D1 to D9): a submission pyPSX must fix is held (`WAITING_PYPSX`), read as "Sending to CDC", told to the team and replayed after the fix; migration 0033; `ops-hold` in the image |
 | 2026-12-14 15:07 | `de6b04f` (PR #10) | `7ced04d0ec0a`; rollback `prev` `6c407169dbdb` | CDC's status and remarks reach partners and the hosted page without HTML codes ("Validated/ Approved", #537); checked that after Submit the person sees "being submitted" until CDC has it, kept by two tests (#538) |
 | 2026-12-13 15:05 | `413787e` (PR #9) | `6c407169dbdb`; rollback `prev` `07c98b265777` | A submitted application's CDC status is read when someone opens it, at most every 10 minutes, any day (#534); the status lane has two workers; the nightly correction-path alert is told once and weekly, not nightly (#535); the nightly checks never write to an account listed as submitted (#536) |
 | 2026-12-10 16:06 | `70e2b72` (PR #8) | `07c98b265777`; rollback `prev` `18a661f78082` | A note CDC keeps listing after the corrected profile was sent is history: CDC's profile card decides (#533) |
@@ -13,6 +14,53 @@ for KYC; it goes back there with the code when the product is final.
 | 2026-12-09 22:24 | `5f7cb0f` (PR #2) | `ed3dff09d551`; rollback `prev` `0ab58c557f26` | An application CDC asks to correct stays off the brokers' desks (#529); CDC's `\u` escapes read (#530) |
 | 2026-12-09 21:16 | `c15df8d` (PR #1) | `0ab58c557f26`; rollback `prev` `167985474bd6` | A correction CDC lists now is open (#527, owner, replacing D9); the webhook status agrees; GET by the pre-CNIC id names the resolved id on sealed applications (#528) |
 | 2026-12-09 17:19 | `6be9d6d` (pypsx-cleaned `0b912156`) | `pypsx-kyc:prod` `167985474bd6`; rollback `pypsx-kyc:prev` `f597ff4f4d45` | The mailing-province fix (known-issues #525) and the error log naming a refused question (#526) |
+
+## 2026-12-14 22:58 PKT: `dea9570`
+
+Asked by the owner in the chat (2026-12-14: "Yes, merge when green", then "Yes, deploy it"). The change is
+PR #12 (the ops hold, `docs/OPS_HOLD.md`, ERRATA §4p, known-issues #539): a submission that stops for a reason
+pyPSX must fix is held, not failed; the person and the partner read "Sending to CDC"; the team is emailed
+(`KYC_REPAIR_OWNER_EMAIL`), reminded at 4 h, escalated at 24 h and daily; a breaker pauses the submission lane only;
+kyc-api's watchdog tells an outage with no live worker once; `ops-hold` and `/v1/internal/kyc/ops/*` for the team.
+
+Checks: PR #12's KYC CI and the rehearsal's four shards with `rehearsal-ok` on `e5ef7bd` (journey 16 in shard 1,
+152.7 s, 23 parity lines, 0 unexplained); `main`'s KYC CI and rehearsal on `dea9570` (its merge, the same tree).
+Pre-live gate on `dea9570`: PASS (1270 tests passed, 5 skipped, Postgres included; 476 ledger tests, 0 not
+passing; CDC contract). No CDC map page changed since `de6b04f`, no Broker API file in this repository either.
+
+By `DEPLOY_SINGAPORE.md` (its step 2 as changed by this PR: running jobs only, held jobs listed):
+- Step 2: both containers on `7ced04d0ec0a` (worker `init=true`), running jobs 0, no held job, active map
+  `d94da6a0e1ce`, last walk 04:15 PKT; `KYC_REPAIR_OWNER_EMAIL` set, no `KYC_OPS_HOLD` (the hold is on).
+- Step 3: backup "done." (`pg-pypsx_kyc-20261214-174209.dump.age`, 3.3 MB; the day's MEGA upload had gone).
+- Step 4: "files with CR: 0".
+- Step 5: `pypsx-kyc:prev` and `prev-202612141754` = `7ced04d0ec0a`; built `pypsx-kyc:prod` `588f5ec57c43`, with
+  `/usr/local/bin/ops-hold`.
+- Step 6: kyc-api log archived (`kyc-api-20261214T175745Z-7ced04d0ec0a`, 6 lines), recreated 22:57:46 PKT: migration
+  0033 applied at start, "ops hold: watchdog on", "KYC open to 1 partner(s) only", "listening on :8088".
+- Step 7: running jobs 0 again; kyc-worker log archived (`kyc-worker-20261214T175805Z-7ced04d0ec0a`, 182 lines),
+  recreated 22:58:06 with `--init`: "ops hold: on (build 1426e2b00327)", lanes as before (`submission-runner`
+  workers=2, `post-submit-status` workers=2).
+
+Checks a to c: both on `588f5ec57c43`, worker `init=true`; "CDC map: the shipped map is active", the daily walk, run-log
+review, repair agent and weekly draft probe enabled, no Fatal or panic; active map `d94da6a0e1ce`. Migration 0033
+there (`kyc_ops_audit` and 10 `hold_*` columns); `ops:worker` written (build, start, heartbeat every 30 s);
+`ops-hold list` in kyc-worker: "No submission is held", breaker not tripped.
+
+From outside: hosted page 200, `/` 404, run-log 404, `/v1/internal/kyc/ops/holds` 404 on kyc.pypsx.com and
+brokerapi.pypsx.com, seal-key 404, `registration.924a6da8e5e4.js` 200, `POST brokerapi.pypsx.com/v1/kyc/applications`
+401, `broker.pypsx.com/health` 200; the live `hosted.3096776c71af.js` has `job.notice ||`.
+
+After: 0 error, panic or fatal lines in kyc-api and kyc-worker, 0 restarts; no partner error-log row since the
+deploy; nothing held.
+
+Docs (owner rule: every deploy ships its docs): pypsx-cleaned PR #278 (`f40ec70f`) adds the "submitting can take
+longer" paragraph to `kyc-api.md` and the dashboard's Documentation page. docs.pypsx.com deployed by hand (Worker
+version `f9755dd5`, rollback `9dee473b`) and `go-api` rebuilt from `f40ec70f` (image `1155a04049c7`, rollback
+`c485393477c7`; go-worker untouched): both read live with the paragraph. No OpenAPI change. pypsx-cleaned's
+`deploy-log.md` has those two.
+
+Rollback: before rolling back to `7ced04d0ec0a` (older than migration 0033), `ops-hold list` and replay or release
+every hold (`DEPLOY_SINGAPORE.md`, "Rollback").
 
 ## 2026-12-14 15:07 PKT: `de6b04f`
 
