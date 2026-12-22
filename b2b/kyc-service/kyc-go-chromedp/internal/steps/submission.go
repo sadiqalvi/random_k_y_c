@@ -1333,6 +1333,9 @@ func recordCDC(ctx context.Context, st store.Store, tenant, appID string, home c
 	if err != nil {
 		return
 	}
+	if emptyHome(app, home) { // every reader of home (status scan, resume, submission)
+		return
+	}
 	whole := home // noteHome reads every row: #510 tells another broker's apart (homeReading)
 	home = brokerHome(home, app)
 	for _, a := range home.Applications {

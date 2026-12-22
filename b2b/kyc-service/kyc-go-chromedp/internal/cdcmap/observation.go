@@ -401,13 +401,23 @@ func Blocking(kind string) bool {
 	return kind != "flag_changed" && kind != "redirect_changed" && kind != "address_changed" && kind != "known_tick_after_proceed" && kind != "document_added" && kind != "document_rule_changed" && kind != "first_reading" && kind != "normal_field_on_sahulat"
 }
 
+// cityLists are CDC's lists of about 400 cities. A change of one is recorded, assessed
+// and reported, and holds nobody (owner, 2026-12-22, known-issues #546): CDC wrote one
+// city's code (Tandlianwala) as 401, 0401 or both on 2026-12-08, 12-19 and 12-22, and
+// each time every applicant's page 52 would have waited for a list that was right for
+// them. A person whose own city CDC dropped is refused by CDC on their own save. Every
+// other list still holds its page: its codes decide what the form asks next.
+var cityLists = map[string]bool{"P52_CURRENT_MAILING_CITY": true, "P54_EMPLOYER_CITY": true}
+
+func cityListChange(c Change) bool { return c.Kind == "options_changed" && cityLists[c.Control] }
+
 // AnyBlocking reports whether one of the changes holds the page.
 func AnyBlocking(changes []Change) bool {
 	for _, c := range changes {
 		// A change only a Normal account showed holds nobody: no job is on that
 		// path (normal.go). Nor does one only a submitted application showed: that
 		// page is read-only, so nobody is writing it.
-		if c.Account == "" && !c.Submitted && Blocking(c.Kind) {
+		if c.Account == "" && !c.Submitted && Blocking(c.Kind) && !cityListChange(c) {
 			return true
 		}
 	}

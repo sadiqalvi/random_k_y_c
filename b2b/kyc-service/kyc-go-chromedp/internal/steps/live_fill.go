@@ -6,13 +6,28 @@ package steps
 // value the page submits (a raw el.value= can diverge for select/date/checkbox
 // widgets — not a risk worth taking on a regulator's form).
 //
+// cityCodeFn gives a city's code as the page lists it now. CDC writes one city's code
+// (Tandlianwala) with or without its leading zero, 401 or 0401, and changed it back and
+// forth between 2026-12-08 and 12-22 (known-issues #546). A code the list has is never
+// touched; one it has not is matched to the single code that is the same number.
+const cityCodeFn = `(n, v) => {
+    const el = document.getElementById(n), want = String(v == null ? '' : v).trim();
+    if (!/_CITY$/.test(n) || !el || el.tagName !== 'SELECT' || !/^[0-9]+$/.test(want)) return v;
+    const codes = Array.from(el.options).map(o => o.value.trim());
+    if (codes.includes(want)) return v;
+    const same = codes.filter(c => /^[0-9]+$/.test(c) && Number(c) === Number(want));
+    return same.length === 1 ? same[0] : v;
+  }`
+
 // fillQuietFn suppresses the change event (assembling a submit payload — no Dynamic
 // Action should mutate the page under us). fillLiveFn fires it (a live read/derive
 // wants the DA to run; that IS the thing being read).
 
 const fillQuietFn = `(pairs) => {
   const missing = [];
-  for (const [n, v] of pairs) {
+  const cityCode = ` + cityCodeFn + `;
+  for (const [n, given] of pairs) {
+    const v = cityCode(n, given);
     let found = false;
     const el = document.getElementById(n);
     if (el) {
@@ -71,7 +86,9 @@ const fillQuietFn = `(pairs) => {
 
 const fillLiveFn = `(pairs) => {
   const missing = [];
-  for (const [n, v] of pairs) {
+  const cityCode = ` + cityCodeFn + `;
+  for (const [n, given] of pairs) {
+    const v = cityCode(n, given);
     let el = document.getElementById(n);
     let matchedRadio = false;
     const docRadios = document.querySelectorAll('input[type="radio"][name="'+n+'"]');

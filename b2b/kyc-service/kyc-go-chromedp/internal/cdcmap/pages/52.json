@@ -163,14 +163,22 @@
           "readonly": false,
           "visible": true,
           "options_source": "P52_CURRENT_MAILING_CITY",
-          "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7"
+          "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7",
+          "known_digests": [
+            "95ffad4cb0444503714bb4c2a5f8566dffdbb1fba0a57174b0363784def95b86",
+            "4935fd03124872fa168e7c906e3e50ed31868f27720dbc03bec857e7c28969be"
+          ]
         },
         "NOR:52.2": {
           "kind": "select",
           "required": true,
           "readonly": false,
           "visible": true,
-          "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7"
+          "options_digest": "8a51950c6d1678ceab52a9602e8764d202c66628327f3b87cd8215a6e673afe7",
+          "known_digests": [
+            "95ffad4cb0444503714bb4c2a5f8566dffdbb1fba0a57174b0363784def95b86",
+            "4935fd03124872fa168e7c906e3e50ed31868f27720dbc03bec857e7c28969be"
+          ]
         }
       }
     },
