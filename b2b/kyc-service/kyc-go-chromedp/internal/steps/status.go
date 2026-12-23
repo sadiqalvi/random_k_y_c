@@ -80,16 +80,31 @@ func StatusScan(prov IdentitySessionProvider, st store.Store) worker.Handler {
 			release()
 		}()
 
-		html, err := cgp.MapGet(ctx, sess, homeURLFor(instance))
+		read := func() (cgp.ResumeState, error) {
+			html, err := cgp.MapGet(ctx, sess, homeURLFor(instance))
+			if err != nil {
+				return cgp.ResumeState{}, err
+			}
+			return cgp.ParseHome(html, instance)
+		}
+		state, err := read()
 		if err != nil {
 			return classify(err)
 		}
-		state, err := cgp.ParseHome(html, instance)
-		if err != nil {
-			return classify(err)
+		if emptyHome(app, state) {
+			cgp.SleepCtx(ctx, emptyHomeRetry)
+			if state, err = read(); err != nil {
+				return classify(err)
+			}
 		}
 		if mode.SubStep == opshold.ReplayCheckSubStep {
 			return replayCheck(ctx, st, job, app, state)
+		}
+		if emptyHome(app, state) {
+			// Nothing is stored: what CDC last said stands, with the time it was read.
+			log.Printf("[status] application %s: CDC's home showed nothing twice; the last status is kept", job.ApplicationID)
+			setJobResult(ctx, st, job.ID, mustJSON(map[string]any{"ok": true, "sub_step": StatusScanStep, "empty_home": true}))
+			return nil
 		}
 		profiles := []string{} // CDC's profile card(s): "Discrepant" asks for corrections (cgp.NotesOpen)
 		for _, d := range state.ProfileDrafts {
@@ -119,6 +134,21 @@ func StatusScan(prov IdentitySessionProvider, st store.Store) worker.Handler {
 		recordBrokerRequest(ctx, st, sess, instance, job, app, state)
 		return st.UpdateProgress(ctx, job.Tenant, job.ApplicationID, "status:"+strings.ToLower(firstNonEmpty(string(verdict), "under_review")))
 	}
+}
+
+// emptyHomeRetry is the wait before CDC's home is read again after an empty one.
+var emptyHomeRetry = 5 * time.Second
+
+// emptyHome reports that CDC's home opened with nothing of a submitted person on it: no
+// application, no profile card and no note, for an application whose status CDC has
+// already given. CDC does this now and then (12 of about 590 reads, 2026-12-14 to 12-22,
+// on two applications; the next read has everything again). Stored as it was, it cleared
+// CDC's status and notes, so the partner was told "submitted" and, half an hour later,
+// "needs_correction" again (11 false pairs, known-issues #547). An application CDC really
+// closed keeps its row on home (approved, rejected), so an empty home is never news.
+func emptyHome(app store.Application, home cgp.ResumeState) bool {
+	return app.Status == string(ledger.Submitted) && app.CDCStatus != "" &&
+		len(home.Applications) == 0 && len(home.ProfileDrafts) == 0 && !home.HasDiscrepancy()
 }
 
 // replayCheck is the read of CDC's home a replay of a held submission needs first (owner,

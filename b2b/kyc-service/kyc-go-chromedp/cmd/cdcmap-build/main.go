@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -31,6 +32,22 @@ func main() {
 	if err := writePages(pages); err != nil {
 		panic(err)
 	}
+}
+
+// knownLists are other lists CDC has shown for a control, recorded by the nightly walk
+// and checked against the captured one: the same choices, so no change to report.
+//
+// The mailing city (known-issues #546): the captured 405 cities with Tandlianwala's code
+// written 0401 instead of 401 (2026-12-08, 12-19 to 12-21), and with both (2026-12-22
+// 04:00). On 2026-12-22 12:30 PKT CDC showed the captured list again (2009 and 9899).
+var knownLists = []struct {
+	page, field string
+	steps       []string
+	digests     []string
+}{
+	{"52", "P52_CURRENT_MAILING_CITY", []string{"52.2", "NOR:52.2"}, []string{
+		"95ffad4cb0444503714bb4c2a5f8566dffdbb1fba0a57174b0363784def95b86",
+		"4935fd03124872fa168e7c906e3e50ed31868f27720dbc03bec857e7c28969be"}},
 }
 
 // buildPages is the inventory, without writing: run twice on one tree it gives the
@@ -433,6 +450,17 @@ func buildPages() (map[string]cdcmap.Page, error) {
 			p.Fields[key] = f
 		}
 		pages[id] = p
+	}
+	for _, k := range knownLists {
+		f := pages[k.page].Fields[k.field]
+		for _, step := range k.steps {
+			c, ok := f.Variants[step]
+			if !ok || c.OptionsDigest == "" {
+				return nil, fmt.Errorf("known list of %s on %s: the map records no list there", k.field, step)
+			}
+			c.KnownDigests = append([]string(nil), k.digests...)
+			f.Variants[step] = c
+		}
 	}
 	// CDC's document list by account type (owner, 2026-11-06: "a greater number
 	// of proof"). Read live 2026-11-06: 9899 as Sahulat, then as Normal with the
