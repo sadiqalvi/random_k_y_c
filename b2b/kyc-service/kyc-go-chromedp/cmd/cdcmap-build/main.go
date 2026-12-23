@@ -37,7 +37,7 @@ func main() {
 // knownLists are other lists CDC has shown for a control, recorded by the nightly walk
 // and checked against the captured one: the same choices, so no change to report.
 //
-// The mailing city (known-issues #546): the captured 405 cities with Tandlianwala's code
+// The mailing city (known-issues #556): the captured 405 cities with Tandlianwala's code
 // written 0401 instead of 401 (2026-12-08, 12-19 to 12-21), and with both (2026-12-22
 // 04:00). On 2026-12-22 12:30 PKT CDC showed the captured list again (2009 and 9899).
 var knownLists = []struct {

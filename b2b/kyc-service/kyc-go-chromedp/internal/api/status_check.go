@@ -83,6 +83,12 @@ func (s *Server) statusCheck(ctx context.Context, a store.Application) *StatusCh
 	if busy || every <= 0 {
 		return out
 	}
+	// A paused test account is not signed in to CDC, on view either (known-issues #558).
+	if paused, err := store.PausedTestAccounts(ctx, s.st); err == nil {
+		if _, ok := paused[store.TestIdentityFingerprint(a.CNIC)]; ok {
+			return out
+		}
+	}
 	claimed, err := s.st.ClaimStatusCheck(ctx, a.ID, time.Now(), every)
 	if err != nil || !claimed {
 		return out

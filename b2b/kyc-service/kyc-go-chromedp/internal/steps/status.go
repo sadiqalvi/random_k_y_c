@@ -144,7 +144,7 @@ var emptyHomeRetry = 5 * time.Second
 // already given. CDC does this now and then (12 of about 590 reads, 2026-12-14 to 12-22,
 // on two applications; the next read has everything again). Stored as it was, it cleared
 // CDC's status and notes, so the partner was told "submitted" and, half an hour later,
-// "needs_correction" again (11 false pairs, known-issues #547). An application CDC really
+// "needs_correction" again (11 false pairs, known-issues #557). An application CDC really
 // closed keeps its row on home (approved, rejected), so an empty home is never news.
 func emptyHome(app store.Application, home cgp.ResumeState) bool {
 	return app.Status == string(ledger.Submitted) && app.CDCStatus != "" &&
@@ -240,8 +240,19 @@ func EnqueueDueStatusScans(ctx context.Context, st store.Store, cadence time.Dur
 		}
 		return 0
 	}
+	// A test account the owner paused is left alone here too (2026-12-23, known-issues #558:
+	// CNIC ...7009's CDC password expired and could not be reset; each scan failed at sign-in
+	// and was mailed as urgent). Not stamped: it is due as soon as it is active again.
+	// Unreadable accounts skip nobody: a real person's status is never missed for this.
+	paused, err := store.PausedTestAccounts(ctx, st)
+	if err != nil && ctx.Err() == nil {
+		log.Printf("[status] paused test accounts not read: %v", err)
+	}
 	n := 0
 	for _, app := range due {
+		if _, ok := paused[store.TestIdentityFingerprint(app.CNIC)]; ok {
+			continue
+		}
 		if err := st.MarkStatusScanned(ctx, app.ID, now); err != nil {
 			continue
 		}

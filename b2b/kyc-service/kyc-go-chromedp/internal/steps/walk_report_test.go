@@ -26,7 +26,7 @@ func TestWalkReportIsMaskedAndBounded(t *testing.T) {
 	}
 	night := &responseNight{Checked: 5, Audited: true, AuditAccount: "someone@example.com", AuditFindings: 2,
 		Wordings: map[string]map[string]int{"iban_wrong": {store.WordingSame: 2}, "email_taken": {store.WordingFirst: 1, store.WordingChanged: 1}, "page_audit": {store.WordingSame: 1}}}
-	out := walkOutcome{MapVersion: "v41", Night: night, Skipped: []walkIdentityRef{
+	out := walkOutcome{MapVersion: "v41", Night: night, Paused: []string{"request-sent-needs-fix", "phone-03001234567"}, Skipped: []walkIdentityRef{
 		{Label: "cnic-4210112345671", LoginFailed: true, Stage: "registered"},
 		{Label: "iban-pending", Stage: "iban_pending"},
 	}}
@@ -34,7 +34,7 @@ func TestWalkReportIsMaskedAndBounded(t *testing.T) {
 	t.Logf("report (%d bytes):\n%s", len(body), body)
 
 	for _, want := range []string{
-		"walk COMPLETED at ", "duration: 47m", "budget", "map: v41", "accounts walked: 2",
+		"walk COMPLETED at ", "duration: 47m", "budget", "map: v41", "accounts walked: 2", "paused by the owner, not walked: request-sent-needs-fix, ",
 		"label | stage | status | pages | hub_forward | proof_item_missing | changes",
 		"1. form-saved | form_saved | OK | 23 | hub_disabled | 1 | 2",
 		"| submitted | OK | 9 | - | 0 | 0",

@@ -147,6 +147,8 @@ type walkOutcome struct {
 	// the night's response checks and page audit (nil before they start).
 	MapVersion string
 	Night      *responseNight
+	// Paused: the test accounts the owner paused, which the walk leaves out.
+	Paused []string
 }
 
 // walkIdentityRef names a skipped account. LoginFailed: CDC did not sign it in;
@@ -192,6 +194,12 @@ func walkAccounts(ctx context.Context, rc RuntimeConfig, path string, only map[s
 		return nil, out, err
 	}
 	out.MapVersion = snapshot.Version()
+	if paused, err := store.PausedTestAccounts(ctx, rc.Store); err == nil { // for the report only
+		for _, label := range paused {
+			out.Paused = append(out.Paused, label)
+		}
+		sort.Strings(out.Paused)
+	}
 	var fixture struct {
 		IDs []walkIdentity `json:"test_ids"`
 	}

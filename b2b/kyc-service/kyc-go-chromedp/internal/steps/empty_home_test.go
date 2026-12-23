@@ -26,7 +26,7 @@ func (h *homesSession) Get(ctx context.Context, url string) (string, error) {
 
 const emptyHomeHTML = `<html><body><a href="/cdc/cgp/r/centralized-gateway-portal/home">Home</a></body></html>`
 
-// known-issues #547: CDC's home now and then opens with nothing on it for a submitted
+// known-issues #557: CDC's home now and then opens with nothing on it for a submitted
 // person. It cleared the status and notes, and the partner got a false "submitted" and
 // then "needs_correction" webhook.
 func TestStatusScan_EmptyHomeKeepsWhatCDCSaid(t *testing.T) {

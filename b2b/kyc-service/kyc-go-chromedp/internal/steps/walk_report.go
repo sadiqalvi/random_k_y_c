@@ -50,6 +50,13 @@ func walkSummary(status string, started time.Time, reports []WalkReport, out wal
 		fmt.Fprintf(&b, "map: %s\n", cdcmap.MaskText(out.MapVersion))
 	}
 	fmt.Fprintf(&b, "accounts walked: %d\n", len(reports))
+	if len(out.Paused) > 0 { // on purpose, so not a failure (known-issues #558)
+		names := make([]string, len(out.Paused))
+		for i, p := range out.Paused {
+			names[i] = mask(p)
+		}
+		fmt.Fprintf(&b, "paused by the owner, not walked: %s\n", strings.Join(names, ", "))
+	}
 	if len(reports) > 0 || len(out.Skipped) > 0 {
 		b.WriteString("\n#  label | stage | status | pages | hub_forward | proof_item_missing | changes\n")
 	}
