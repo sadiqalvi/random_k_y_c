@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"errors"
+	"log"
 	"strings"
 	"time"
 
@@ -95,11 +96,52 @@ func NewPostgres(ctx context.Context, dsn string) (*Postgres, error) {
 	return p, nil
 }
 
-// migrate runs every migration and the map seed under migrationLock, on a
+// migrateTries is how often a start runs the migrations when a deadlock stops them,
+// and migrateRetryWait the wait before the second try (then twice, three times that).
+// On 2026-12-23, with four pollers claiming jobs every 5 ms, 4 of 292 starts were stopped
+// by one, so five in a row is a fault worth stopping for. Postgres takes about a
+// second to see each, so the last error comes within about ten seconds.
+const migrateTries = 5
+
+var migrateRetryWait = 200 * time.Millisecond
+
+// migrate runs the migrations (migrateOnce), again when Postgres stopped them for a
+// deadlock (known-issues #559).
+//
+// Why: the migrations run at every start, while the other KYC process is working. Their
+// idempotent DDL still takes table locks, in another order than a job claim does
+// (ClaimJobFor), and Postgres then stops one of the two with 40P01. A stopped claim is
+// polled again by the worker; a stopped start ended the process. F28 took the operator
+// tools off this path (OpenPostgres); kyc-api and kyc-worker must stay on it.
+//
+// Why again is safe: each file is one transaction (one Exec without arguments), so a
+// stopped file leaves nothing behind, and every file runs again at every start anyway.
+// Only a deadlock is tried again: any other error is a real one, and it ends the start.
+func migrate(ctx context.Context, dsn string, p *Postgres) error {
+	return retryDeadlock(ctx, func() error { return migrateOnce(ctx, dsn, p) })
+}
+
+func retryDeadlock(ctx context.Context, run func() error) error {
+	for try := 1; ; try++ {
+		err := run()
+		var pg *pgconn.PgError
+		if !errors.As(err, &pg) || pg.Code != "40P01" || try == migrateTries {
+			return err
+		}
+		log.Printf("postgres: the migrations met a deadlock with a running query (try %d of %d): trying again", try, migrateTries)
+		select {
+		case <-ctx.Done():
+			return err
+		case <-time.After(time.Duration(try) * migrateRetryWait):
+		}
+	}
+}
+
+// migrateOnce runs every migration and the map seed under migrationLock, on a
 // connection of its own: the lock is a session lock, and closing that connection
 // releases it whatever happened (a pool connection would keep it held after an
 // error). A second process waits at pg_advisory_lock, then finds the schema there.
-func migrate(ctx context.Context, dsn string, p *Postgres) error {
+func migrateOnce(ctx context.Context, dsn string, p *Postgres) error {
 	conn, err := pgx.Connect(ctx, dsn)
 	if err != nil {
 		return err
