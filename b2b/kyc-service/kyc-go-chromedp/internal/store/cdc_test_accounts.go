@@ -54,6 +54,26 @@ type CDCTestAccountStore interface {
 	RecordCDCTestAccountWalk(ctx context.Context, fingerprint string, report json.RawMessage, at time.Time) error
 }
 
+// PausedTestAccounts is the labels of the test accounts the owner paused, by fingerprint
+// (known-issues #558). A store without test accounts has none.
+func PausedTestAccounts(ctx context.Context, st any) (map[string]string, error) {
+	ts, ok := st.(CDCTestAccountStore)
+	if !ok {
+		return nil, nil
+	}
+	accounts, err := ts.CDCTestAccounts(ctx)
+	if err != nil {
+		return nil, err
+	}
+	paused := map[string]string{}
+	for _, a := range accounts {
+		if !a.Active {
+			paused[a.Fingerprint] = a.Label
+		}
+	}
+	return paused, nil
+}
+
 type testAccountSecret struct {
 	CNIC     string `json:"cnic"`
 	Password string `json:"password,omitempty"`

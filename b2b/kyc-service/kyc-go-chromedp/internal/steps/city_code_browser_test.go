@@ -14,7 +14,7 @@ import (
 	"github.com/pypsx/kyc-go-chromedp/internal/testutil"
 )
 
-// known-issues #546: whichever way CDC writes a city's code today, pyPSX sends that one,
+// known-issues #556: whichever way CDC writes a city's code today, pyPSX sends that one,
 // on the province lookup (with CDC's change action) and on the save (quiet).
 func TestCityCodeFollowsCDCsList(t *testing.T) {
 	if os.Getenv("KYC_SKIP_CHROME_TESTS") == "1" {

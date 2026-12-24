@@ -8,7 +8,7 @@ package steps
 //
 // cityCodeFn gives a city's code as the page lists it now. CDC writes one city's code
 // (Tandlianwala) with or without its leading zero, 401 or 0401, and changed it back and
-// forth between 2026-12-08 and 12-22 (known-issues #546). A code the list has is never
+// forth between 2026-12-08 and 12-22 (known-issues #556). A code the list has is never
 // touched; one it has not is matched to the single code that is the same number.
 const cityCodeFn = `(n, v) => {
     const el = document.getElementById(n), want = String(v == null ? '' : v).trim();
