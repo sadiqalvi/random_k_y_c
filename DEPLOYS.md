@@ -6,6 +6,7 @@ for KYC; it goes back there with the code when the product is final.
 
 | When (PKT) | Commit | Image | What |
 |---|---|---|---|
+| 2026-12-24 11:41 | `554f16f` (PRs #15, #16) | `173b73c4a656`; rollback `prev` `68520693681f` | A paused test account is left alone everywhere: no half-hourly status scan, none when its page is opened, and the nightly report names it (#558). A start of `kyc-api` or `kyc-worker` stopped by a database deadlock tries again, up to 5 times (#559) |
 | 2026-12-23 11:34 | `6e9953d` (PR #14) | `68520693681f`; rollback `prev` `588f5ec57c43` | A change to CDC's city list no longer holds page 52 for every applicant, and a city is sent with the form of its code CDC lists (#556); CDC's home opened empty is read again and never stored, so no false `submitted` / `needs_correction` webhooks (#557). In the merged commit the two are numbered #546 and #547, which `pypsx-cleaned` had taken |
 | 2026-12-14 22:58 | `dea9570` (PR #12) | `588f5ec57c43`; rollback `prev` `7ced04d0ec0a` | The silent ops hold (#539, owner D1 to D9): a submission pyPSX must fix is held (`WAITING_PYPSX`), read as "Sending to CDC", told to the team and replayed after the fix; migration 0033; `ops-hold` in the image |
 | 2026-12-14 15:07 | `de6b04f` (PR #10) | `7ced04d0ec0a`; rollback `prev` `6c407169dbdb` | CDC's status and remarks reach partners and the hosted page without HTML codes ("Validated/ Approved", #537); checked that after Submit the person sees "being submitted" until CDC has it, kept by two tests (#538) |
@@ -15,6 +16,52 @@ for KYC; it goes back there with the code when the product is final.
 | 2026-12-09 22:24 | `5f7cb0f` (PR #2) | `ed3dff09d551`; rollback `prev` `0ab58c557f26` | An application CDC asks to correct stays off the brokers' desks (#529); CDC's `\u` escapes read (#530) |
 | 2026-12-09 21:16 | `c15df8d` (PR #1) | `0ab58c557f26`; rollback `prev` `167985474bd6` | A correction CDC lists now is open (#527, owner, replacing D9); the webhook status agrees; GET by the pre-CNIC id names the resolved id on sealed applications (#528) |
 | 2026-12-09 17:19 | `6be9d6d` (pypsx-cleaned `0b912156`) | `pypsx-kyc:prod` `167985474bd6`; rollback `pypsx-kyc:prev` `f597ff4f4d45` | The mailing-province fix (known-issues #525) and the error log naming a refused question (#526) |
+
+## 2026-12-24 11:41 PKT: `554f16f`
+
+Asked by the owner in the chat (2026-12-24: check the night's Healthchecks.io alert first, "and then move to deploy").
+The change is PR #15 (#558) and PR #16 (#559).
+
+The alert: test account `submitted-correction` (CNIC ending 2429) could not sign in at 04:08 PKT nor at its 09:01 try,
+"User Password has Expired", so its tries were used up and the walk sent `/fail`. The same cause as
+`request-sent-needs-fix` (7009) on 12-22, another account; 7009 was left out as paused. The other five accounts were
+walked on the new map (`ce5775305e3e`) with no change found. The owner then set the password again on CDC, the same
+one as before (CDC takes it), so nothing had to be saved here. One read-only walk of that account (`cdc-walk
+-walk-only submitted-correction`, 11:34 to 11:38 PKT, the old image): signed in at once, 28 pages, no change.
+
+Checks: PR #16's KYC CI and the rehearsal's four shards with `rehearsal-ok` on `337695f` (PR #15 merged into it).
+Pre-live gate on `337695f`: PASS (1279 tests passed, 5 skipped, Postgres included; 485 ledger tests, 0 not passing;
+CDC contract); `kyc_parity` and its 9 tests. `554f16f` is its merge, the same tree (`3e105010`). No CDC map page,
+migration, nginx file or Dockerfile changed since `6e9953d`.
+
+By `DEPLOY_SINGAPORE.md`:
+- Step 2: both containers on `68520693681f` (worker `init=true`), unfinished jobs 0, nothing held, breaker not tripped,
+  active map `ce5775305e3e`.
+- Step 3: backup "done." 11:23 PKT (the day's MEGA upload had gone).
+- Step 4: "files with CR: 0".
+- Step 5: `pypsx-kyc:prev` and `prev-202612240638` = `68520693681f`; built `pypsx-kyc:prod` `173b73c4a656`.
+- Step 6: running jobs 0; kyc-api log archived (`kyc-api-20261224T064141Z-68520693681f`), recreated 11:41:42 PKT:
+  "KYC open to 1 partner(s) only", "listening on :8088".
+- Step 7: running jobs 0; kyc-worker log archived (`kyc-worker-20261224T064144Z-68520693681f`, 591 lines), recreated
+  11:41:45 with `--init`.
+
+Checks a to c: both on `173b73c4a656`, worker `init=true`, 0 restarts; "CDC map: the shipped map is active"; daily
+walk, run-log review, repair agent and weekly draft probe enabled; no Fatal, panic or deadlock. Active map
+`ce5775305e3e`, as before.
+
+From outside: hosted page 200, `/` 404, run-log 404, seal-key 404, `registration.924a6da8e5e4.js` 200, `POST
+brokerapi.pypsx.com/v1/kyc/applications` 401, `broker.pypsx.com/health` 200.
+
+#558 seen live: the first status scan after the deploy (12:11:45 PKT) read `10bcfca1` only; `8b5c97b6` (paused), which had
+been scanned and refused with it every half hour until 11:38, had no job. At 12:13 no error, refusal or restart in
+either container. `main`'s KYC CI and rehearsal on `554f16f`: success.
+
+Docs: no partner-facing behaviour changed, so docs.pypsx.com and `go-api` were not redeployed.
+
+To see live: the 2026-12-25 04:00 walk, all six active accounts signed in, which turns the Healthchecks.io check green;
+its report names the paused account.
+
+Rollback: `pypsx-kyc:prev` (`68520693681f`), the same migrations and the same CDC map.
 
 ## 2026-12-23 11:34 PKT: `6e9953d`
 
