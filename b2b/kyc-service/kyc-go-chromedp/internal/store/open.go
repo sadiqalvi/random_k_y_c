@@ -24,7 +24,8 @@ var schemaMarker = struct{ table, column string }{"kyc_ops_audit", "note"} // 00
 // IF NOT EXISTS) still takes table locks. The state-backfill dry run met the live
 // worker's job claim (UPDATE kyc_jobs ... JOIN kyc_applications) and stopped with
 // "deadlock detected (SQLSTATE 40P01)". The #470 advisory lock serialises migrators
-// only, not application queries. kyc-api and kyc-worker keep migrating at start.
+// only, not application queries. kyc-api and kyc-worker keep migrating at start, and
+// try again when a deadlock stops them (migrate, #559).
 func OpenPostgres(ctx context.Context, dsn string) (*Postgres, error) {
 	pool, err := pgxpool.New(ctx, dsn)
 	if err != nil {

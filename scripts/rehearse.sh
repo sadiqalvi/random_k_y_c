@@ -109,6 +109,16 @@ step() {
 ok() { echo "ok    $1"; }
 bad() { echo "FAIL  $1"; failed+=("$1"); }
 compose() { (cd "$DIR" && docker compose "$@"); }
+# restart <what to say when it fails> <service>...: restart them and wait until they are healthy. A
+# service that does not come back prints the end of its log: on 2026-12-23 kyc-api did not, the run
+# said only that, and its containers were gone before anyone could read why (#559).
+restart() {
+  local msg="$1" out; shift
+  if out="$(compose restart "$@" 2>&1 && compose up -d --wait "$@" 2>&1)"; then return; fi
+  bad "$msg"
+  tail -n 3 <<<"$out"
+  compose logs --no-color --tail 15 "$@" 2>&1
+}
 
 cleanup() {
   [ "$KEEP" = 1 ] && { echo "stack left up: cd scripts/kyc-rehearsal && docker compose down -v"; return; }
@@ -386,7 +396,7 @@ want "2.3 MB through the live nginx file is stored" "$(code nginx-direct "${K[@]
 want "2.6 MB reaches kyc-api, which refuses what CDC would" "$(code nginx-direct "${K[@]}" -X PUT --data-binary @/bodies/doc-2600kb.json "$D/documents/cnic_back")" 422 nginx-direct
 row="$(compose exec -T db psql -U kyc -d kyc_rehearsal -At -c "SELECT kind, size, sealed, expires_at > now() + interval '6 days' FROM kyc_draft_documents" | tr -d '\r')"
 [ "$row" = "cnic_front|$((2300 * 1024))|t|t" ] && ok "Postgres holds it once, sealed, for a week: $row" || bad "the stored document: $row"
-compose restart kyc-api-direct >/dev/null 2>&1 && compose up -d --wait kyc-api-direct >/dev/null 2>&1 || bad "kyc-api restart (its migrations run again)"
+restart "kyc-api restart (its migrations run again)" kyc-api-direct
 compose restart nginx-direct >/dev/null 2>&1; sleep 2
 want "the draft after a restart" "$(code nginx-direct "${K[@]}" "$D")" 200 nginx-direct
 body nginx-direct | grep -q '"cnic_front"' && ok "the document is still there" || bad "the document is gone after a restart"
@@ -418,7 +428,7 @@ if [ -n "$r" ]; then
   jrc1=$?
 fi
 case " $SELECTED " in *" 5Abandon "*)
-  compose restart kyc-api-direct kyc-worker >/dev/null 2>&1 && compose up -d --wait kyc-api-direct kyc-worker >/dev/null 2>&1 || bad "kyc-api and kyc-worker did not restart"
+  restart "kyc-api and kyc-worker did not restart" kyc-api-direct kyc-worker
   echo "--- restart of kyc-api-direct and kyc-worker between journey 5's two parts" >>"$RUN/journeys.txt" ;;
 esac
 r="$(picked "$J_AFTER")"
