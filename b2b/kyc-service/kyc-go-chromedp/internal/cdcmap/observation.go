@@ -402,7 +402,7 @@ func Blocking(kind string) bool {
 }
 
 // cityLists are CDC's lists of about 400 cities. A change of one is recorded, assessed
-// and reported, and holds nobody (owner, 2026-12-22, known-issues #546): CDC wrote one
+// and reported, and holds nobody (owner, 2026-12-22, known-issues #556): CDC wrote one
 // city's code (Tandlianwala) as 401, 0401 or both on 2026-12-08, 12-19 and 12-22, and
 // each time every applicant's page 52 would have waited for a list that was right for
 // them. A person whose own city CDC dropped is refused by CDC on their own save. Every

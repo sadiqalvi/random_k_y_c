@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// known-issues #546: CDC wrote Tandlianwala's city code as 401, 0401 or both on
+// known-issues #556: CDC wrote Tandlianwala's city code as 401, 0401 or both on
 // 2026-12-08, 12-19 and 12-22, and page 52 was held for every applicant.
 func TestCityListChangeHoldsNobody(t *testing.T) {
 	s := Baseline()
