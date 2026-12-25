@@ -6,6 +6,7 @@ for KYC; it goes back there with the code when the product is final.
 
 | When (PKT) | Commit | Image | What |
 |---|---|---|---|
+| 2026-12-26 00:39 | `417c36c` (PR #18) | `c62f631a7ffa`; rollback `prev` `173b73c4a656` | The security checklist: 30 wrong API keys in 5 minutes from one address, then `429 PYPSX-2904`; request bodies have a size limit; security headers; chi 5.5.0, Go 1.27.5, gobwas/ws 1.5.0 |
 | 2026-12-24 11:41 | `554f16f` (PRs #15, #16) | `173b73c4a656`; rollback `prev` `68520693681f` | A paused test account is left alone everywhere: no half-hourly status scan, none when its page is opened, and the nightly report names it (#558). A start of `kyc-api` or `kyc-worker` stopped by a database deadlock tries again, up to 5 times (#559) |
 | 2026-12-23 11:34 | `6e9953d` (PR #14) | `68520693681f`; rollback `prev` `588f5ec57c43` | A change to CDC's city list no longer holds page 52 for every applicant, and a city is sent with the form of its code CDC lists (#556); CDC's home opened empty is read again and never stored, so no false `submitted` / `needs_correction` webhooks (#557). In the merged commit the two are numbered #546 and #547, which `pypsx-cleaned` had taken |
 | 2026-12-14 22:58 | `dea9570` (PR #12) | `588f5ec57c43`; rollback `prev` `7ced04d0ec0a` | The silent ops hold (#539, owner D1 to D9): a submission pyPSX must fix is held (`WAITING_PYPSX`), read as "Sending to CDC", told to the team and replayed after the fix; migration 0033; `ops-hold` in the image |
@@ -16,6 +17,17 @@ for KYC; it goes back there with the code when the product is final.
 | 2026-12-09 22:24 | `5f7cb0f` (PR #2) | `ed3dff09d551`; rollback `prev` `0ab58c557f26` | An application CDC asks to correct stays off the brokers' desks (#529); CDC's `\u` escapes read (#530) |
 | 2026-12-09 21:16 | `c15df8d` (PR #1) | `0ab58c557f26`; rollback `prev` `167985474bd6` | A correction CDC lists now is open (#527, owner, replacing D9); the webhook status agrees; GET by the pre-CNIC id names the resolved id on sealed applications (#528) |
 | 2026-12-09 17:19 | `6be9d6d` (pypsx-cleaned `0b912156`) | `pypsx-kyc:prod` `167985474bd6`; rollback `pypsx-kyc:prev` `f597ff4f4d45` | The mailing-province fix (known-issues #525) and the error log naming a refused question (#526) |
+
+## 2026-12-26 00:39 PKT: `417c36c`
+
+Asked by the owner in the chat, with the b2b release of the same night: push, rehearse, then release. The rehearsal (4 of 4 parts)
+and the pre-live gate passed on GitHub on `8db9d2f`, the same tree. No unfinished job and none held; logs archived; both
+containers on one image, no migration, the CDC map unchanged (`ce5775305e3e`), so no walk after the release.
+
+Postgres (16.16), Redis (7.4.12) and nginx under it were updated the same night. The new nginx file refuses plain HTTP and
+everybody but Cloudflare. Every KYC address was asked from outside after it: the hosted page and its files 200, the API without a key
+401 on the three hosts, internal routes 404. **Left:** this repository's `pypsx.running.conf` and `tools/dev/kyc_parity.py` still
+describe the nginx file before it, so the rehearsal runs behind the old rules (known-issues #568 in pypsx-cleaned). Do that before the next deploy.
 
 ## 2026-12-24 11:41 PKT: `554f16f`
 
