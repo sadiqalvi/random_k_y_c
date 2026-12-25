@@ -50,7 +50,7 @@ git -c core.autocrlf=false archive --format=tar HEAD:b2b/kyc-service | \
 
 # 5. Image (VM): keep the running one for rollback, build the new one (arm64, a few minutes).
 sudo docker tag pypsx-kyc:prod pypsx-kyc:prev-$(date +%Y%m%d%H%M) && sudo docker tag pypsx-kyc:prod pypsx-kyc:prev
-sudo docker build -q -t pypsx-kyc:prod ~/kyc-build/kyc-go-chromedp
+sudo docker build --pull --no-cache -q -t pypsx-kyc:prod ~/kyc-build/kyc-go-chromedp
 
 # 6. kyc-api (VM; a few seconds down). The -v line (KYC_SEAL_KEY_FILE, SECRETS.md §5.12) was required until
 #    Step 2b (2026-12-08); a build with it no longer reads the key, so the line is harmless until the key is retired.
@@ -351,7 +351,7 @@ Add each name B2 did not list. Values that are keys are copied from this machine
 ```bash
 # E1. Keep today's image for rollback (two names), then build the new one (arm64, on the VM).
 sudo docker tag pypsx-kyc:prod pypsx-kyc:prev-$(date +%Y%m%d) && sudo docker tag pypsx-kyc:prod pypsx-kyc:prev
-sudo docker build -t pypsx-kyc:prod ~/kyc-build/kyc-go-chromedp
+sudo docker build --pull --no-cache -t pypsx-kyc:prod ~/kyc-build/kyc-go-chromedp
 
 # E2. Replace kyc-api (a few seconds down). It applies migrations 0016-0022 on start
 #     (new tables and columns only). NET is B1's network.
@@ -529,7 +529,7 @@ with `sudo sed -i` instead of adding one, showing the line before and after.
 
 ```bash
 sudo docker tag pypsx-kyc:prod pypsx-kyc:prev-$(date +%Y%m%d) && sudo docker tag pypsx-kyc:prod pypsx-kyc:prev
-sudo docker build -t pypsx-kyc:prod ~/kyc-build/kyc-go-chromedp
+sudo docker build --pull --no-cache -t pypsx-kyc:prod ~/kyc-build/kyc-go-chromedp
 NET=broker-api_default   # 3a's network
 sudo docker rm -f kyc-api
 sudo docker run -d --name kyc-api --network "$NET" --restart unless-stopped --env-file ~/kyc.env \
