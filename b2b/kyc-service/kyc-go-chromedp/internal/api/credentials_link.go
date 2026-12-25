@@ -152,7 +152,7 @@ func (s *Server) linkCredential(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req linkCredentialReq
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, smallBody)).Decode(&req); err != nil {
 		writeErr(w, http.StatusBadRequest, "PYPSX-2401", "invalid body")
 		return
 	}

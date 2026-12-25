@@ -47,7 +47,7 @@ Every code the code returns, where, and the kind a partner's error log gives it 
 | `PYPSX-2433` | refused | yes | internal/api/unbound.go |
 | `PYPSX-2901` | pypsx_fault | yes | internal/api/agents.go, internal/api/api.go, internal/api/canonical.go, internal/api/credentials_link.go, internal/api/draft.go, internal/api/email_studio.go, internal/api/error_log.go, internal/api/hosted_actions.go, internal/api/internal.go, internal/api/journey.go, internal/api/legal_pages.go, internal/api/managed.go, internal/api/managed_brokers.go, internal/api/ops_hold.go, internal/api/own_app_retired.go, internal/api/partner_settings.go, internal/api/run_log.go, internal/api/test_accounts.go, internal/api/test_code_runs.go, internal/api/trading_key.go, internal/api/unbound.go, internal/errlog/errlog.go |
 | `PYPSX-2903` | verification_needed | yes | internal/api/api.go, internal/api/credentials_link.go, internal/errlog/errlog.go |
-| `PYPSX-2904` | too_many_tries | yes | internal/api/code_timing.go, internal/api/credentials_link.go, internal/api/managed.go, internal/api/partner_settings.go, internal/api/unbound.go, internal/errlog/errlog.go |
+| `PYPSX-2904` | too_many_tries | yes | internal/api/code_timing.go, internal/api/credentials_link.go, internal/api/guard.go, internal/api/managed.go, internal/api/partner_settings.go, internal/api/unbound.go, internal/errlog/errlog.go |
 
 ## Partner error-log kinds (`internal/errlog`)
 

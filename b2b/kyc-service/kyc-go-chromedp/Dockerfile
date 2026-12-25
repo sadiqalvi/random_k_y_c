@@ -9,7 +9,8 @@
 # Two operator tools ride along (docker exec into kyc-worker): cdc-walk, one
 # read-only walk of the test accounts (the first check after a deploy), and
 # cdcmap-release, which releases a reviewed CDC map change (AI_AGENT_OPERATIONS.md).
-FROM golang:1.27-bookworm AS build
+# The exact release: 1.27.5 fixes the net/http, crypto and mime holes govulncheck names before it (2026-12-25).
+FROM golang:1.27.5-bookworm AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

@@ -103,6 +103,7 @@ type Server struct {
 	internalToken string
 	creds         CredentialStasher
 	links         *linkGuard
+	wrongKeys     wrongKeys
 	// openPartners: the partners KYC is open to while it is not public (owner,
 	// 2026-10-31: only the owner's own account, until the agents have handled a
 	// few CDC changes). Empty: every partner (local development).
@@ -162,7 +163,7 @@ func (s *Server) WithKeyMinting(token string, m KeyMinter) *Server {
 // Router builds the chi mux.
 func (s *Server) Router() http.Handler {
 	r := chi.NewRouter()
-	r.Use(middleware.RequestID, middleware.RealIP, middleware.Recoverer)
+	r.Use(middleware.RequestID, middleware.Recoverer, baseline)
 
 	r.Get("/kyc/hosted/", s.hosted)
 	r.Get(hostedAssetPrefix+"{file}", s.hostedAsset) // hosted_assets.go: before /kyc/hosted/{action}, which takes one segment only
@@ -322,7 +323,7 @@ type mintKeyResp struct {
 
 func (s *Server) mintKey(w http.ResponseWriter, r *http.Request) {
 	var req mintKeyReq
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, smallBody)).Decode(&req); err != nil {
 		writeErr(w, http.StatusBadRequest, "PYPSX-2401", "invalid body")
 		return
 	}
@@ -380,8 +381,15 @@ func (s *Server) authMiddleware(next http.Handler) http.Handler {
 			writeErr(w, http.StatusUnauthorized, "PYPSX-2005", "missing API credentials")
 			return
 		}
+		ip := visitor(r)
+		if s.wrongKeys.refused(w, ip) { // guard.go
+			return
+		}
 		p, err := s.auth.Authenticate(keyID, secret)
 		if err != nil {
+			if errors.Is(err, ErrUnauthorized) { // not a database that did not answer
+				s.wrongKeys.add(ip, time.Now())
+			}
 			writeErr(w, http.StatusUnauthorized, "PYPSX-2006", "invalid API credentials")
 			return
 		}
@@ -432,7 +440,7 @@ type createAppReq struct {
 func (s *Server) createApplication(w http.ResponseWriter, r *http.Request) {
 	p, _ := principalFrom(r)
 	var req createAppReq
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, smallBody)).Decode(&req); err != nil {
 		writeErr(w, http.StatusBadRequest, "PYPSX-2401", "invalid body")
 		return
 	}
@@ -1213,7 +1221,7 @@ func (s *Server) putCredential(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req putCredentialReq
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, smallBody)).Decode(&req); err != nil {
 		writeErr(w, http.StatusBadRequest, "PYPSX-2401", "invalid body")
 		return
 	}
