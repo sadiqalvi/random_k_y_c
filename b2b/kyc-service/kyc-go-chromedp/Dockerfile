@@ -24,7 +24,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/server ./cmd/serve
     CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/ops-hold ./cmd/ops-hold
 
 FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         chromium fonts-liberation ca-certificates tzdata && \
     rm -rf /var/lib/apt/lists/* && \
     useradd -m -u 10001 app
