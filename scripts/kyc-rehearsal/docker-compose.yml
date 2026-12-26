@@ -32,7 +32,9 @@ x-api: &api
 
 x-nginx: &nginx
   <<: *sealed
-  image: ${REHEARSAL_NGINX:-nginx:1.31-alpine}
+  # Production's nginx to the byte (1.31.11): pypsx-cleaned's b2b/broker-api/deploy/oracle-vm/docker-compose.images.yml.
+  # Change the two together.
+  image: ${REHEARSAL_NGINX:-nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8}
   depends_on:
     kyc-api: { condition: service_healthy }
     kyc-api-direct: { condition: service_healthy }
@@ -72,8 +74,8 @@ services:
     depends_on:
       kyc-api: { condition: service_healthy }
 
-  # The repo's copy of the live file, unchanged. /etc/ssl/cloudflare holds kyc.pypsx.com's certificate
-  # (production: the Cloudflare Origin certificate, 2026-12-08; here: rehearse.sh's throwaway pair).
+  # The repo's copy of the live file, unchanged. /etc/ssl/cloudflare holds the certificate of every host but the test
+  # sites', which read /etc/nginx/certs (production: the Cloudflare Origin certificate; here: rehearse.sh's throwaway pair).
   nginx:
     <<: *nginx
     volumes:
@@ -92,7 +94,8 @@ services:
       - ./.run/bodies:/bodies:ro
 
   # As nginx-direct with nginx's default 1 MB body: the upload test must fail here (#447), or it
-  # proves nothing.
+  # proves nothing. The private networks are also off its list of addresses that get an answer, so another
+  # container is to it what anybody past Cloudflare is to production (step 5).
   nginx-447:
     <<: *nginx
     volumes:

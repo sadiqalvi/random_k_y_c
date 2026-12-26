@@ -188,8 +188,9 @@ fi
 # (No sealing key since Step 2b, 2026-12-08: the secure fields and KYC_SEAL_KEY_FILE are gone.)
 openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=rehearsal" -addext "subjectAltName=DNS:kyc.pypsx.com,DNS:brokerapi.pypsx.com" \
   -keyout "$RUN/certs/privkey.pem" -out "$RUN/certs/fullchain.pem" 2>/dev/null || bad "certificate"
-# Since 2026-12-08 the live file's kyc.pypsx.com block reads the Cloudflare Origin certificate from
-# /etc/ssl/cloudflare (HOSTED_ROADMAP Step 1c); the stack mounts this same throwaway pair there.
+# The live file reads the Cloudflare Origin certificate from /etc/ssl/cloudflare (kyc.pypsx.com since
+# 2026-12-08, HOSTED_ROADMAP Step 1c; the API and partner hosts since 2026-12-26); the stack mounts this
+# same throwaway pair there.
 cp "$RUN/certs/fullchain.pem" "$RUN/cloudflare/pypsx-origin.pem" && cp "$RUN/certs/privkey.pem" "$RUN/cloudflare/pypsx-origin.key" ||
   bad "certificate for /etc/ssl/cloudflare"
 rand() { openssl rand -hex "$1"; }
@@ -270,7 +271,8 @@ REHEARSAL_INTERNAL_DIRECT=http://kyc-api-direct:8088
 REHEARSAL_INTERNAL_TOKEN=$INTERNAL_TOKEN
 ENV
 sed 's/kyc-api:8088/kyc-api-direct:8088/g' "$CONF" >"$RUN/nginx-direct.conf"
-sed -E 's/client_max_body_size [^;]+;/client_max_body_size 1m;/g' "$RUN/nginx-direct.conf" >"$RUN/nginx-447.conf"
+sed -E -e 's/client_max_body_size [^;]+;/client_max_body_size 1m;/g' -e '/^ *(10\.0\.0\.0\/8|172\.16\.0\.0\/12|192\.168\.0\.0\/16) 1;/d' \
+  "$RUN/nginx-direct.conf" >"$RUN/nginx-447.conf"
 "$PY" - "$RUN/bodies" <<'PYEOF' || bad "test bodies"
 import base64, json, os, sys
 out = sys.argv[1]
@@ -378,7 +380,21 @@ want "sealing key removed" "$(code nginx $H/v1/kyc-elements/seal-key)" 404
 want "kyc.pypsx.com root" "$(code nginx $H/)" 404
 want "internal routes are not public" "$(code nginx $H/v1/internal/kyc/run-log)" 404
 want "partner API without a key, :443" "$(code nginx -X POST -H 'Content-Type: application/json' -d '{}' $B/v1/kyc/applications)" 401
-want "partner API without a key, :80" "$(code nginx -X POST -H 'Content-Type: application/json' -d '{}' -H 'Host: brokerapi.pypsx.com' http://127.0.0.1/v1/kyc/applications)" 401
+want "internal routes are not public on the API host" "$(code nginx $B/v1/internal/kyc/run-log)" 404
+# Since 2026-12-26 (pypsx-cleaned's known issues #105, #568) nginx refuses plain HTTP and answers Cloudflare only.
+want "partner API over plain HTTP is refused, key or not" "$(code nginx -X POST -H 'Content-Type: application/json' -d '{}' -H 'Host: brokerapi.pypsx.com' http://127.0.0.1/v1/kyc/applications)" 403
+body nginx | grep -q 'Use https' && ok "and the answer says why" || bad "the plain HTTP answer does not say to use https"
+want "the hosted page over plain HTTP goes to https" "$(code nginx -w '%{redirect_url} %{http_code}' -H 'Host: kyc.pypsx.com' http://127.0.0.1/kyc/hosted/)" "$H/kyc/hosted/ 301"
+want "a name nobody uses gets no answer, :443" "$(code nginx --resolve nobody.example:443:127.0.0.1 https://nobody.example/v1/kyc/applications)" 000
+want "a name nobody uses gets no answer, :80" "$(code nginx -H 'Host: nobody.example' http://127.0.0.1/v1/kyc/applications)" 000
+# The container's own health check (docker-compose.prod.yml) asks this. A refusal (000) made autoheal restart
+# production's nginx (2026-12-26). It is passed to go-api, which this stack does not have: 502 is the right answer here.
+want "nginx's own health check is not refused" "$(code nginx http://127.0.0.1/health)" 502
+# From another container nginx-447 is asked past Cloudflare (its file has no private networks); nginx-direct is
+# the control. The page asked is nginx's own 404, so no other service decides the answer.
+past() { code nginx --resolve "kyc.pypsx.com:443:$(compose exec -T "$1" hostname -i | awk '{print $1}' | tr -d '\r')" $H/; }
+want "control: another container reaches nginx-direct" "$(past nginx-direct)" 404
+want "past Cloudflare there is no answer" "$(past nginx-447)" 000
 c="$(code nginx -X POST -H 'Content-Type: application/octet-stream' --data-binary @/bodies/sealed-5700kb $H/v1/kyc-elements/request)"
 case "$c" in 413 | 5?? | 000) bad "a sealed 5.7 MB document on kyc.pypsx.com: $c" ;; *) ok "a sealed 5.7 MB body reaches kyc-api (refused there without a session: $c)" ;; esac
 c="$(code nginx -X POST -H 'Content-Type: application/json' -H "Origin: $H" --data-binary @/bodies/sealed-5700kb $H/kyc/hosted/document)"

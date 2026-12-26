@@ -263,7 +263,7 @@ on `kyc/partner-boundary`; nothing deployed.
 | D9 | Canonical `submitted` is right for 10bcfca1; the notes become history | `correctionsOpen`, `Remark.History`, catalog `corrections_left_after_resubmit` |
 | D10 | OpenAPI from the route table, checked in CI, served and merged into the Broker API's | `openapi.go`, `TestOpenAPICoversEveryRoute`, `TestOpenAPIFilesAreCurrent`, `tools/dev/kyc_openapi_merge.py` |
 | D11 | `legacySafeJourney` stays until journey 10 and the owner's live walkthrough | unchanged |
-| D12 | nginx :80 unchanged until the owner has read Cloudflare's SSL mode | unchanged (#497) |
+| D12 | nginx :80 unchanged until the owner has read Cloudflare's SSL mode | closed 2026-12-26 with the b2b release: the mode is Full, `:80` no longer reaches kyc-api (#497) |
 
 What the work found:
 
