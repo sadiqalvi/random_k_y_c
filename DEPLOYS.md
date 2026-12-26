@@ -26,8 +26,9 @@ containers on one image, no migration, the CDC map unchanged (`ce5775305e3e`), s
 
 Postgres (16.16), Redis (7.4.12) and nginx under it were updated the same night. The new nginx file refuses plain HTTP and
 everybody but Cloudflare. Every KYC address was asked from outside after it: the hosted page and its files 200, the API without a key
-401 on the three hosts, internal routes 404. **Left:** this repository's `pypsx.running.conf` and `tools/dev/kyc_parity.py` still
-describe the nginx file before it, so the rehearsal runs behind the old rules (known-issues #568 in pypsx-cleaned). Do that before the next deploy.
+401 on the three hosts, internal routes 404. This repository's `pypsx.running.conf`,
+`tools/dev/kyc_parity.py` and the rehearsal follow that file since the same day (PR #20, known-issues #568 in pypsx-cleaned): the
+rehearsal of `417c36c` itself had run behind the rules before it.
 
 ## 2026-12-24 11:41 PKT: `554f16f`
 

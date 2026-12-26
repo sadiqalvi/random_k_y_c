@@ -28,8 +28,9 @@ RUNBOOK = ROOT / "b2b/kyc-service/kyc-go-chromedp/docs/DEPLOY_SINGAPORE.md"
 MIN_BODY = 10 * 1024 * 1024
 # kyc-api answers within its own timeouts; below 90 s nginx would cut a slow answer first.
 MIN_TIMEOUT = 90
-# What production serves: /v1/kyc/ on :80 and :443, and kyc.pypsx.com's two paths.
-MIN_LOCATIONS = {"/v1/kyc/": 2, "/kyc/": 1, "/v1/kyc-elements/": 1}
+# What production serves: /v1/kyc/ on :443, and kyc.pypsx.com's two paths. /v1/kyc/ was on :80 as well until
+# 2026-12-26: plain HTTP is refused now (#105).
+MIN_LOCATIONS = {"/v1/kyc/": 1, "/kyc/": 1, "/v1/kyc-elements/": 1}
 
 
 def strip_comments(text: str) -> str:
